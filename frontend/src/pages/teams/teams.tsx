@@ -83,6 +83,7 @@ type TeamActionError = {
   message: string;
   targets?: string[];
   moveFocus?: boolean;
+  suggestion?: string;
 };
 
 type DialogState =
@@ -195,6 +196,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   const [actionError, setActionError] = useState<TeamActionError>();
   const [achievementStatus, setAchievementStatus] = useState("");
+  const [actionStatus, setActionStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const operation = useRef<AbortController | null>(null);
   const operationTrigger = useRef<HTMLElement | null>(null);
@@ -314,6 +316,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       : triggerRef.current ?? (active instanceof HTMLElement ? active : null);
     setBusy(true);
     setActionError(undefined);
+    setActionStatus("");
     try {
       await action(controller.signal);
     } catch (error) {
@@ -322,6 +325,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       setActionError({
         message: error instanceof Error ? error.message : "The operation failed.",
         targets: triggerId ? [triggerId] : undefined,
+        suggestion: triggerId === "team-load" ? "Select a valid TrainerForge team file, such as one created with Export JSON." : undefined,
       });
     } finally {
       operation.current = null;
@@ -338,7 +342,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       const { id } = chosen;
       const team = await getCompleteTeam(id, token, signal, username);
       if (signal.aborted) return;
-      replace({ draft: team.draft, origin: { kind: "saved", id }, dirty: false });
+      if (replace({ draft: team.draft, origin: { kind: "saved", id }, dirty: false })) setActionStatus("Team loaded.");
     });
   }
 
@@ -347,6 +351,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       setActionError({
         message: "The Pokémon, move and item catalogues must be loaded before importing a team.",
         targets: ["team-load"],
+        suggestion: "Wait for the catalogues to load or retry a failed catalogue before selecting the file again.",
       });
       return;
     }
@@ -368,12 +373,13 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
         const question = working?.dirty ? " Replace the draft and discard your unsaved changes?" : " Open this team?";
         if (!window.confirm(warning + question)) return;
       } else if (!confirmReplacement()) return;
-      replace({ draft: imported.draft, origin: { kind: "import" }, dirty: true });
+      if (replace({ draft: imported.draft, origin: { kind: "import" }, dirty: true })) setActionStatus("Team imported.");
     }, "team-load");
   }
 
   function saveTeam() {
     if (!working) return;
+    setActionStatus("");
     const slot = incompleteSlot(draft);
     let error: TeamActionError | undefined;
     if (!draft.name.trim()) {
@@ -387,7 +393,11 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       if (!member?.moves[0].trim()) targets.push(`team-slot-${slot + 1}-move-1`);
       error = { message: `Slot ${slot + 1} needs an ability and a move in its first move slot.`, targets };
     } else if (draft.modality === "MONOTYPE" && commonMonotypeTypes(draft.members, pokemonById)?.length === 0) {
-      error = { message: "All Pokémon in a Monotype team must share a type.", targets: ["team-modality"] };
+      error = {
+        message: "All Pokémon in a Monotype team must share a type.",
+        targets: ["team-modality"],
+        suggestion: "Choose another modality or change the roster so all members share a type.",
+      };
     }
     if (error) {
       setActionError({ ...error, moveFocus: true });
@@ -407,9 +417,15 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           pokedex: pokemonById,
           moves: moveState.status === "success" ? moveState.moves : undefined,
         }, token, signal);
-        if (!signal.aborted) setAchievementStatus(achievementNotice(unlocked));
+        if (signal.aborted) return;
+        const notice = achievementNotice(unlocked);
+        setAchievementStatus(notice);
+        setActionStatus(notice ? `Team saved. ${notice}` : "Team saved.");
       } catch {
-        if (!signal.aborted) setAchievementStatus("Team saved. Could not check achievements. Save again to retry.");
+        if (signal.aborted) return;
+        const notice = "Team saved. Could not check achievements. Save again to retry.";
+        setAchievementStatus(notice);
+        setActionStatus(notice);
       }
     });
   }
@@ -423,12 +439,17 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       setProfile(current => current.status === "ready"
         ? { ...current, teams: current.teams.filter(team => team.id !== savedId) } : current);
       setProfileAttempt(previous => previous + 1);
+      setActionStatus("Saved team deleted.");
     });
   }
 
   function changeModality(modality: Modality) {
     if (modality === "MONOTYPE" && commonMonotypeTypes(draft.members, pokemonById)?.length === 0) {
-      setActionError({ message: "All Pokémon in a Monotype team must share a type.", targets: ["team-modality"] });
+      setActionError({
+        message: "All Pokémon in a Monotype team must share a type.",
+        targets: ["team-modality"],
+        suggestion: "Choose another modality or change the roster so all members share a type.",
+      });
       return;
     }
     setDraft({ ...draft, modality });
@@ -602,6 +623,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           <h1 id="teams-title">Team <span>Editor</span></h1>
         </div>
 
+        <span className="visually-hidden" role="status">{busy ? "" : actionStatus}</span>
         <div className="teams-page__workspace" inert={busy}>
           <section
             className="team-roster"
@@ -851,9 +873,10 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
             {actionError && (
               <p id={ACTION_ERROR_ID} className="teams-page__action-error" role={actionError.moveFocus ? undefined : "alert"}>
                 {actionError.message}
+                {actionError.suggestion && <span className="visually-hidden"> {actionError.suggestion}</span>}
               </p>
             )}
-            {achievementStatus && <p role="status">{achievementStatus}</p>}
+            {achievementStatus && <p aria-hidden={actionStatus.includes(achievementStatus) || undefined}>{achievementStatus}</p>}
           </aside>
         </div>
       </main>
@@ -926,7 +949,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                   deleteTeam();
                   return;
                 }
-                replace({ draft: emptyDraft(), origin: { kind: "new" }, dirty: false });
+                if (replace({ draft: emptyDraft(), origin: { kind: "new" }, dirty: false })) setActionStatus("Draft cleared.");
                 setActionError(undefined);
                 closeDialog();
               }}

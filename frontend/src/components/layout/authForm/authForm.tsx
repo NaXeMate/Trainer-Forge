@@ -27,7 +27,7 @@ type AuthFormProps = {
 };
 
 type FieldName = "username" | "email" | "password" | "confirmPassword" | "realName";
-type FormError = { message: string; field?: FieldName };
+type FormError = { message: string; field?: FieldName; suggestion?: string };
 
 const AuthErrorContext = createContext<{ error: FormError | null; id: string } | null>(null);
 
@@ -50,7 +50,8 @@ export function AuthField({
 }: AuthFieldProps) {
   const feedback = useContext(AuthErrorContext);
   const errorId = feedback?.error?.field === name ? feedback.id : undefined;
-  const description = [helpId, errorId].filter(Boolean).join(" ");
+  const suggestionId = errorId && feedback?.error?.suggestion ? `${errorId}-suggestion` : undefined;
+  const description = [helpId, errorId, suggestionId].filter(Boolean).join(" ");
 
   return (
     <label className="auth-field">
@@ -80,10 +81,12 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
   const submitting = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<FormError | null>(null);
+  const [announceError, setAnnounceError] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLParagraphElement>(null);
   const errorId = useId();
   const checking = session.status === "checking";
+  const suggestionId = `${errorId}-suggestion`;
 
   useLayoutEffect(() => {
     if (!error || pending) return;
@@ -91,6 +94,12 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
     if (field instanceof HTMLInputElement && !field.disabled) field.focus();
     else summaryRef.current?.focus();
   }, [error, pending]);
+
+  function reportError(next: FormError) {
+    const field = next.field && formRef.current?.elements.namedItem(next.field);
+    setAnnounceError(field === document.activeElement);
+    setError(next);
+  }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -102,18 +111,23 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
     const password = String(form.get("password") ?? "");
 
     if (!username.trim() || !password.trim()) {
-      setError({ message: "Enter your username and password.", field: !username.trim() ? "username" : "password" });
+      reportError({ message: "Enter your username and password.", field: !username.trim() ? "username" : "password" });
       return;
     }
     if (isRegister && form.get("confirmPassword") !== password) {
-      setError({ message: "The passwords do not match.", field: "confirmPassword" });
+      reportError({
+        message: "The passwords do not match.",
+        field: "confirmPassword",
+        suggestion: "Enter the same password in both fields.",
+      });
       return;
     }
 
     if (isRegister && new TextEncoder().encode(password).length > 72) {
-      setError({
+      reportError({
         message: "The password must be at most 72 bytes in UTF-8. Some characters use more than one byte.",
         field: "password",
+        suggestion: "Use a shorter password.",
       });
       return;
     }
@@ -139,7 +153,17 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
       const message = failure instanceof ApiError && failure.status < 500
         ? failure.message
         : "Could not reach the service. Please try again.";
-      setError({ message, field: isRegister ? registrationErrorField(message) : undefined });
+      const field = isRegister ? registrationErrorField(message) : undefined;
+      let suggestion: string | undefined;
+      if (isRegister && /already exists/i.test(message)) {
+        if (field === "username") suggestion = "Choose another username.";
+        if (field === "email") suggestion = "Enter a different email address, or log in to the existing account.";
+      } else if (field === "email" && /format/i.test(message)) {
+        suggestion = "Use an address in the form name@example.com.";
+      } else if (!isRegister && failure instanceof ApiError && failure.status === 401) {
+        suggestion = "Check your username and password and try again.";
+      }
+      reportError({ message, field, suggestion });
     } finally {
       submitting.current = false;
       setPending(false);
@@ -192,12 +216,27 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
               <img src={continueArrow} width="18" height="16" alt="" />
             </button>
           </div>
-          {pending && <p className="auth-card__status" role="status">Sending…</p>}
-          {checking && <p className="auth-card__status" role="status">Checking your session…</p>}
+          <span className="visually-hidden" role="status">
+            {pending ? "Sending…" : checking ? "Checking your session…" : ""}
+          </span>
+          <span className="visually-hidden" role="alert">
+            {error && announceError && [error.message, error.suggestion].filter(Boolean).join(" ")}
+          </span>
+          {pending && <p className="auth-card__status" aria-hidden="true">Sending…</p>}
+          {checking && <p className="auth-card__status" aria-hidden="true">Checking your session…</p>}
           {error && session.status === "guest" && (
-            <p ref={summaryRef} id={errorId} className="auth-card__status" tabIndex={-1}>
-              {error.message}
-            </p>
+            <>
+              <p
+                ref={summaryRef}
+                id={errorId}
+                className="auth-card__status"
+                tabIndex={-1}
+                aria-describedby={error.suggestion ? suggestionId : undefined}
+              >
+                {error.message}
+              </p>
+              {error.suggestion && <span id={suggestionId} className="visually-hidden">{error.suggestion}</span>}
+            </>
           )}
           {session.status === "error" && (
             <div className="auth-card__status">

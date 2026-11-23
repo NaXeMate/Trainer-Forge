@@ -7,6 +7,7 @@ import favoritePokemon from "../../assets/icons/favorite-pokemon.svg";
 import pokeBallSeparator from "../../assets/icons/poke-ball-separator.svg";
 import { trainerSpriteCredits } from "../../utils/trainerSpriteCredits";
 import Combobox from "../../components/common/combobox";
+import SearchResultStatus from "../../components/common/searchResultStatus";
 import PokemonPicker, { type PickerPanel } from "../../components/common/pokemonPicker";
 import Footer from "../../components/layout/footer";
 import Header from "../../components/layout/header";
@@ -235,7 +236,8 @@ export default function Trainer() {
   return (
     <div className="trainer-page">
       <Header />
-      <main id="main-content" tabIndex={-1} className="trainer-page__main" aria-label="Trainer Card">
+      <main id="main-content" tabIndex={-1} className="trainer-page__main" aria-labelledby="trainer-title">
+        <h1 id="trainer-title" className="visually-hidden">Trainer Card</h1>
         {session.status === "checking" ? <p role="status">Checking your session…</p> : (
           <div className="trainer-page__session-error">
             <p role="alert">Could not load your profile.</p>
@@ -257,6 +259,7 @@ function TrainerCard({ profile, token, updateProfile }: {
   const [draft, setDraft] = useState<EditableTrainerProfile | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const [saved, setSaved] = useState(false);
   const savingRequest = useRef(false);
 
   const [picker, setPicker] = useState<Picker | null>(null);
@@ -299,6 +302,8 @@ function TrainerCard({ profile, token, updateProfile }: {
   const imageMatches = picker === "game" || picker === "sprite"
     ? (picker === "game" ? games : sprites).filter(option => searchKey(option.name).includes(imageQuery))
     : [];
+
+  const imageCount = `${imageMatches.length} ${picker === "game" ? "games" : "sprites"} found`;
 
   useLayoutEffect(() => {
     const identity = identityRef.current;
@@ -378,10 +383,12 @@ function TrainerCard({ profile, token, updateProfile }: {
 
     savingRequest.current = true;
     setSaving(true);
+    setSaved(false);
     setSaveError("");
 
     try {
       await updateProfile(changes);
+      setSaved(true);
       finishEditing();
     } catch (error) {
       setSaveError(error instanceof ApiError && error.status < 500
@@ -446,7 +453,7 @@ function TrainerCard({ profile, token, updateProfile }: {
 
             {draft && (
               <div className="trainer-card__fields">
-                <p className="trainer-card__username">{profile.username}</p>
+                <h2 className="trainer-card__username">{profile.username}</h2>
                 <label>
                   Real name
                   <input
@@ -454,6 +461,8 @@ function TrainerCard({ profile, token, updateProfile }: {
                     aria-invalid={nameError || undefined}
                     aria-describedby={nameError ? "trainer-save-error" : undefined}
                     value={draft.realName ?? ""}
+                    name="realName"
+                    autoComplete="name"
                     maxLength={50}
                     placeholder="Real name"
                     autoFocus
@@ -510,7 +519,15 @@ function TrainerCard({ profile, token, updateProfile }: {
               </button>
             </div>
           )}
-          {saveError && <p id="trainer-save-error" className="trainer-card__save-error" role="alert">{saveError}</p>}
+          <span className="visually-hidden" role="status">
+            {saving ? "Saving profile…" : saved ? "Profile saved." : ""}
+          </span>
+          {saveError && (
+            <p id="trainer-save-error" className="trainer-card__save-error" role={nameError ? undefined : "alert"}>
+              {saveError}
+              {nameError && <span className="visually-hidden"> Use up to 50 characters for your real name.</span>}
+            </p>
+          )}
         </section>
       </main>
       <Footer />
@@ -590,6 +607,7 @@ function TrainerCard({ profile, token, updateProfile }: {
           }}
         />
 
+        <SearchResultStatus message={picker === "game" || picker === "sprite" ? imageCount : ""} />
         {(picker === "game" || picker === "sprite") && (
           <>
             <div className="team-dialog__search">
@@ -601,7 +619,7 @@ function TrainerCard({ profile, token, updateProfile }: {
                 placeholder={picker === "game" ? "Search games…" : "Search trainer sprites…"}
               />
             </div>
-            <p className="team-dialog__count" role="status">{imageMatches.length} {picker === "game" ? "games" : "sprites"} found</p>
+            <p className="team-dialog__count" aria-hidden="true">{imageCount}</p>
             <div
               className="team-dialog__results team-dialog__pokemon trainer-picker__images"
               data-picker={picker}

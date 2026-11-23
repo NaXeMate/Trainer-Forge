@@ -12,6 +12,7 @@ import { getPokemonTypes, type PokemonType } from "../../../utils/typeEffectiven
 import Combobox from "../combobox";
 import PokemonTypeBadge from "../pokemonTypeBadge";
 import PokemonTypeCombobox from "../pokemonTypeCombobox";
+import SearchResultStatus from "../searchResultStatus";
 import SortOptions from "../sortOptions";
 
 import "../../../styles/pokemonTypeColors.css";
@@ -47,8 +48,10 @@ export default function PokemonPicker({
   const eligible = requiredTypes ? entries.filter(pokemon => getPokemonTypes(pokemon).some(type => requiredTypes.includes(type))) : entries;
   const matches = getTeamPickerPokemon(eligible, query, requiredTypes ? { ...filters, type: "" } : filters, sort);
 
+  const countMessage = `${matches.length} Pokémon found`;
   return (
     <>
+      <SearchResultStatus message={status === "success" ? countMessage : ""} />
       <div className="team-dialog__search">
         <label htmlFor={id + "-search"}>Search Pokémon by name or ID</label>
         <div className="team-dialog__search-row--tools">
@@ -155,7 +158,7 @@ export default function PokemonPicker({
       )}
       {status === "success" && (
         <>
-          <p className="team-dialog__count" role="status">{matches.length} Pokémon found</p>
+          <p className="team-dialog__count" aria-hidden="true">{countMessage}</p>
           <div className="team-dialog__results team-dialog__pokemon">
             {matches.map(pokemon => {
               const types = getPokemonTypes(pokemon);

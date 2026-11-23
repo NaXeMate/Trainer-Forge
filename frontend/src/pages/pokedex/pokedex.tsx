@@ -170,6 +170,7 @@ export default function Pokedex() {
   const pendingCardFocus = useRef(savedViewState.returnCardId);
   const resultsRef = useRef<HTMLElement>(null);
   const sortContainerRef = useRef<HTMLDivElement>(null);
+  const sortPanelRef = useRef<HTMLDivElement>(null);
   const sortButtonRef = useRef<HTMLButtonElement>(null);
   const saveViewState = useEffectEvent((entryKey: string) => {
     try {
@@ -200,6 +201,14 @@ export default function Pokedex() {
   const visibleEntries = sortedEntries.slice(firstEntryIndex, firstEntryIndex + POKEMON_PER_PAGE);
   const hasAppliedFilters = appliedTypeFilters.length > 0 || appliedFilters.some(filter => filter.enabled) ||
     Object.values(appliedTextFilters).some(value => value.trim());
+
+  let resultMessage = "";
+  if (loadState.status === "loading") resultMessage = "Loading Pokémon…";
+  if (loadState.status === "success") {
+    resultMessage = visibleEntries.length
+      ? `${firstEntryIndex + 1}-${firstEntryIndex + visibleEntries.length} of ${entries.length} Pokémon`
+      : hasAppliedFilters ? "No Pokémon match the selected filters." : "No Pokémon available.";
+  }
 
   useEffect(() => () => {
     saveViewState(location.key);
@@ -407,8 +416,17 @@ export default function Pokedex() {
             tabIndex={-1}
             aria-label="Pokémon species"
           >
+            <span className="visually-hidden" role="status">{resultMessage}</span>
             <div className="pokedex-results__toolbar">
-              <div className="pokedex-sort" ref={sortContainerRef}>
+              <div
+                className="pokedex-sort"
+                ref={sortContainerRef}
+                onBlur={event => {
+                  if (!event.relatedTarget || event.currentTarget.contains(event.relatedTarget)) return;
+                  if (nativeSortPanel) sortPanelRef.current?.hidePopover();
+                  else setSortOpen(false);
+                }}
+              >
                 <button
                   ref={sortButtonRef}
                   className="pokedex-button pokedex-button--sort"
@@ -425,6 +443,7 @@ export default function Pokedex() {
                 <div
                   className="pokedex-sort__panel"
                   id={SORT_PANEL_ID}
+                  ref={sortPanelRef}
                   role="region"
                   aria-label="Sort Pokémon"
                   popover={nativeSortPanel ? "auto" : undefined}
@@ -444,7 +463,7 @@ export default function Pokedex() {
             </div>
 
             {loadState.status === "loading" && (
-              <p className="pokedex-results__message" role="status">Loading Pokémon…</p>
+              <p className="pokedex-results__message" aria-hidden="true">{resultMessage}</p>
             )}
 
             {loadState.status === "error" && (
@@ -461,16 +480,12 @@ export default function Pokedex() {
             )}
 
             {loadState.status === "success" && loadState.entries.length === 0 && (
-              <p className="pokedex-results__message" role="status">
-                {hasAppliedFilters ? "No Pokémon match the selected filters." : "No Pokémon available."}
-              </p>
+              <p className="pokedex-results__message" aria-hidden="true">{resultMessage}</p>
             )}
 
             {loadState.status === "success" && loadState.entries.length > 0 && (
               <>
-                <p className="pokedex-results__summary" role="status">
-                  {firstEntryIndex + 1}-{firstEntryIndex + visibleEntries.length} of {entries.length} Pokémon
-                </p>
+                <p className="pokedex-results__summary" aria-hidden="true">{resultMessage}</p>
                 <ul className="pokedex-results__grid">
                   {visibleEntries.map((pokemon) => (
                     <li key={pokemon.id} className="pokedex-results__slot">

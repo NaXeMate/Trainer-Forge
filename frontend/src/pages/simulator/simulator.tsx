@@ -340,6 +340,9 @@ function Matchup({ token, catalogue, initialStart }: {
 
   const activeBattle = battle?.key === battleKey ? battle : undefined;
   const result = activeBattle && "result" in activeBattle ? activeBattle.result : undefined;
+  const achievementMessage = activeBattle && "result" in activeBattle ? activeBattle.achievementStatus : undefined;
+  const loadingMatch = one && two && !ready && !hint && !loadError;
+  const battleMessage = result?.summary ?? (pending ? "Simulating battle…" : loadingMatch ? "Loading Pokémon…" : hint);
   const groups = [
     { title: "My saved teams", choices: own },
     { title: "Session draft", choices: local },
@@ -369,9 +372,11 @@ function Matchup({ token, catalogue, initialStart }: {
         />;
       })}
       <div className="simulator-arena__battle">
+        <span className="visually-hidden" role="status">{battleMessage}</span>
+        <span className="visually-hidden" role="status">{achievementMessage}</span>
         <BattleButton buttonRef={battleButton} onBattle={ready && !pending ? startBattle : undefined} />
         {!options.one.length && <Link to="/teams">Create or load a team</Link>}
-        {hint && <p className="simulator-arena__status">{hint}</p>}
+        {hint && <p className="simulator-arena__status" aria-hidden={battleMessage === hint || undefined}>{hint}</p>}
         {!storageAvailable && (one?.key === "draft" || two?.key === "draft") && <p className="simulator-arena__status">
           The temporary draft is in memory because browser storage is unavailable.
         </p>}
@@ -391,11 +396,10 @@ function Matchup({ token, catalogue, initialStart }: {
             Retry
           </button>
         </p>}
-        {one && two && !ready && !hint && !loadError && <p role="status">Loading Pokémon…</p>}
-        {pending && !result && <p role="status">Simulating battle…</p>}
-        {result && <p className="simulator-arena__status" role="status">{result.summary}</p>}
-        {activeBattle && "result" in activeBattle && activeBattle.achievementStatus &&
-          <p className="simulator-arena__status" role="status">{activeBattle.achievementStatus}</p>}
+        {loadingMatch && <p aria-hidden="true">Loading Pokémon…</p>}
+        {pending && !result && <p aria-hidden="true">Simulating battle…</p>}
+        {result && <p className="simulator-arena__status" aria-hidden="true">{result.summary}</p>}
+        {achievementMessage && <p className="simulator-arena__status" aria-hidden="true">{achievementMessage}</p>}
         {activeBattle && "error" in activeBattle && <p className="simulator-arena__error" role="alert">{activeBattle.error}</p>}
       </div>
       <dialog

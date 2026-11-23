@@ -456,6 +456,10 @@ button.trainer-card__choice:hover span {
   }
 }
 
+.trainer-achievements__slot[data-tooltip-dismissed] > .trainer-achievements__tooltip {
+  visibility: hidden;
+}
+
 .trainer-card__actions {
   display: flex;
   justify-content: space-between;

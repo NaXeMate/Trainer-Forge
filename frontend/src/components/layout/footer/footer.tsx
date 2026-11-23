@@ -76,8 +76,8 @@ function Footer() {
 
         <hr className="site-footer__divider" />
 
-        <nav className="site-footer__technical" aria-label="Technical links">
-          <h2 className="site-footer__technical-title">TECHNICAL LINKS</h2>
+        <nav className="site-footer__technical" aria-labelledby="technical-links-title">
+          <h2 id="technical-links-title" className="site-footer__technical-title">TECHNICAL LINKS</h2>
           <ul className="site-footer__technical-list">
             {technicalLinks.map(({ label, href }, index) => (
               <li key={href}>
