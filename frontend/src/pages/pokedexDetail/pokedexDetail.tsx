@@ -1,5 +1,5 @@
-import { useEffect, useState, type CSSProperties } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 
 import ArrowButton from "../../components/common/arrowButton";
 import Footer from "../../components/layout/footer";
@@ -8,6 +8,7 @@ import TypeBadge from "../../components/common/pokemonTypeBadge";
 import { getTypeColor } from "../../utils/pokemonPresentation";
 import { ApiError } from "../../services/api";
 import { getPokedexEntryById } from "../../services/pokedexService";
+import { usePageTitle } from "../../routes/usePageTitle";
 import type { PokedexEntry } from "../../types/pokedexTypes";
 
 import "./pokedexDetail.css";
@@ -114,13 +115,10 @@ function BaseStatsChart({ pokemon }: { pokemon: PokedexEntry }) {
                   className={shouldShowGlow
                     ? "pokedex-detail__stat-bar pokedex-detail__stat-bar--glow"
                     : "pokedex-detail__stat-bar"}
-                  role="progressbar"
-                  aria-label={label}
-                  aria-valuemin={0}
-                  aria-valuemax={255}
-                  aria-valuenow={animatedValue}
+                  aria-hidden="true"
                 />
-                <span className="pokedex-detail__stat-value">{animatedValue}</span>
+                <span className="pokedex-detail__stat-value" aria-hidden="true">{animatedValue}</span>
+                <span className="visually-hidden">{value}</span>
               </div>
             </li>
           );
@@ -143,16 +141,18 @@ function BaseStatsChart({ pokemon }: { pokemon: PokedexEntry }) {
 function DetailMessage({
   title,
   description,
+  onBack,
 }: {
   title: string;
   description: string;
+  onBack: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   return (
     <section className="pokedex-detail__message" aria-live="polite">
-      <h1>{title}</h1>
+      <h1 id="pokedex-detail-title">{title}</h1>
       <p>{description}</p>
       <div className="pokedex-detail__actions">
-        <Link className="pokedex-detail__action pokedex-detail__action--secondary" to="/pokedex">
+        <Link className="pokedex-detail__action pokedex-detail__action--secondary" to="/pokedex" onClick={onBack}>
           Back to Pokédex
         </Link>
       </div>
@@ -163,6 +163,8 @@ function DetailMessage({
 export default function PokedexDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const fromPokedex = (state as { fromPokedex?: boolean } | null)?.fromPokedex === true;
   const entryId = id === undefined ? Number.NaN : Number(id);
   const [loadState, setLoadState] = useState<DetailLoadState>({ entryId, status: "loading" });
   const [retryKey, setRetryKey] = useState(0);
@@ -195,6 +197,12 @@ export default function PokedexDetail() {
     : loadState.entryId === entryId
       ? loadState
       : { status: "loading" as const };
+  const title = {
+    loading: "PokéDex",
+    "not-found": "Pokémon not found",
+    error: "Could not load this Pokémon",
+  };
+  usePageTitle(detailLoadState.status === "success" ? detailLoadState.pokemon.name : title[detailLoadState.status]);
   const currentPokemonId = detailLoadState.status === "success" ? detailLoadState.pokemon.id : undefined;
 
   useEffect(() => {
@@ -218,7 +226,20 @@ export default function PokedexDetail() {
     return () => controller.abort();
   }, [currentPokemonId]);
 
+  function backToPokedex() {
+    if (fromPokedex) navigate(-1);
+    else navigate("/pokedex");
+  }
+
+  function followBackLink(event: MouseEvent<HTMLAnchorElement>) {
+    if (fromPokedex && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      event.preventDefault();
+      navigate(-1);
+    }
+  }
+
   function retry() {
+    document.getElementById("main-content")?.focus({ preventScroll: true });
     setLoadState({ entryId, status: "loading" });
     setRetryKey(previous => previous + 1);
   }
@@ -240,14 +261,14 @@ export default function PokedexDetail() {
   const content = detailLoadState.status === "loading" ? (
     <p className="pokedex-detail__message" role="status">Loading Pokémon…</p>
   ) : detailLoadState.status === "not-found" ? (
-    <DetailMessage title="Pokémon not found" description="This Pokédex entry is unavailable." />
+    <DetailMessage title="Pokémon not found" description="This Pokédex entry is unavailable." onBack={followBackLink} />
   ) : detailLoadState.status === "error" ? (
     <section className="pokedex-detail__message" aria-live="polite">
-      <h1>Could not load this Pokémon</h1>
+      <h1 id="pokedex-detail-title">Could not load this Pokémon</h1>
       <p>Please check your connection and try again.</p>
       <div className="pokedex-detail__actions">
         <button className="pokedex-detail__action" type="button" onClick={retry}>Try again</button>
-        <Link className="pokedex-detail__action pokedex-detail__action--secondary" to="/pokedex">
+        <Link className="pokedex-detail__action pokedex-detail__action--secondary" to="/pokedex" onClick={followBackLink}>
           Back to Pokédex
         </Link>
       </div>
@@ -255,7 +276,7 @@ export default function PokedexDetail() {
   ) : (
     <div className="pokedex-detail__content">
       <div className="pokedex-detail__back">
-        <ArrowButton aria-label="Back to PokeDex" onClick={() => navigate(-1)} />
+        <ArrowButton aria-label="Back to PokeDex" onClick={backToPokedex} />
         <span>Back to PokeDex</span>
       </div>
 
@@ -320,9 +341,10 @@ export default function PokedexDetail() {
                     .map(({ name, hidden }) => (
                       <li
                         className={hidden ? "pokedex-detail__ability--hidden" : undefined}
-                        key={name}
+                        key={hidden ? "hidden" : name}
                       >
                         {name}
+                        {hidden && <span className="visually-hidden"> (hidden ability)</span>}
                       </li>
                     ))}
                 </ul>
@@ -339,6 +361,7 @@ export default function PokedexDetail() {
             className="pokedex-detail__pokemon-link pokedex-detail__pokemon-link--previous"
             to={`/pokedex/${adjacentPokemon.previous.id}`}
             replace
+            state={state}
             aria-label={`Previous Pokémon: ${adjacentPokemon.previous.name} #${String(adjacentPokemon.previous.id).padStart(3, "0")}`}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -370,6 +393,7 @@ export default function PokedexDetail() {
             className="pokedex-detail__pokemon-link pokedex-detail__pokemon-link--next"
             to={`/pokedex/${adjacentPokemon.next.id}`}
             replace
+            state={state}
             aria-label={`Next Pokémon: ${adjacentPokemon.next.name} #${String(adjacentPokemon.next.id).padStart(3, "0")}`}
           >
             <span className="pokedex-detail__pokemon-link-label">
@@ -402,7 +426,7 @@ export default function PokedexDetail() {
   return (
     <div className="pokedex-detail-page">
       <Header />
-      <main className="pokedex-detail__main" aria-busy={detailLoadState.status === "loading"}>
+      <main id="main-content" tabIndex={-1} className="pokedex-detail__main" aria-labelledby={detailLoadState.status === "loading" ? undefined : "pokedex-detail-title"} aria-label={detailLoadState.status === "loading" ? "PokéDex" : undefined}>
         {content}
       </main>
       <Footer />

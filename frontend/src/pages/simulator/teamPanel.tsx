@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router";
 
 import type { PokedexEntry } from "../../types/pokedexTypes";
@@ -16,8 +17,11 @@ export default function TeamPanel({ side, name = "No team selected", draft, poke
   pokedex?: Map<number, PokedexEntry>;
   edit?: string;
   outcome?: PanelOutcome;
-  onChoose?: (side: Side) => void;
+  onChoose?: (trigger: HTMLButtonElement) => void;
 }) {
+  const rosterId = useId();
+  const roster = (draft?.members ?? emptySlots).map(member => member ? pokedex?.get(member.pokedexId) : undefined);
+  const members = roster.flatMap((pokemon, index) => pokemon ? [`slot ${index + 1}: ${pokemon.name}`] : []);
   const sideLabel = sideLabels[side];
   const resultLabel = outcome === "win" ? "Victory" : outcome === "loss" ? "Defeat" : "Draw";
   return (
@@ -28,19 +32,20 @@ export default function TeamPanel({ side, name = "No team selected", draft, poke
         type="button"
         aria-label={`Choose team for ${sideLabel}: ${name}`}
         aria-haspopup={onChoose ? "dialog" : undefined}
+        aria-describedby={members.length ? rosterId : undefined}
         disabled={!onChoose}
-        onClick={() => onChoose?.(side)}
+        onClick={event => onChoose?.(event.currentTarget)}
       >
-        {(draft?.members ?? emptySlots).map((member, index) => {
-          const pokemon = member ? pokedex?.get(member.pokedexId) : undefined;
-          return (
-            <span className="simulator-team__slot" key={index}>
-              {pokemon ? <img src={pokemon.imageUrl} alt={pokemon.name} />
-                : <span aria-hidden="true" className="simulator-team__empty-slot">—</span>}
-            </span>
-          );
-        })}
+        {roster.map((pokemon, index) => (
+          <span className="simulator-team__slot" key={index} aria-hidden="true">
+            {pokemon ? <img src={pokemon.imageUrl} alt="" />
+              : <span className="simulator-team__empty-slot">—</span>}
+          </span>
+        ))}
       </button>
+      {members.length > 0 && (
+        <span id={rosterId} className="visually-hidden">Pokémon in this team: {members.join("; ")}.</span>
+      )}
       <div className="simulator-team__identity">
         <p className="simulator-team__role">{sideLabel}</p>
         <h2 className="simulator-team__name">{name}</h2>

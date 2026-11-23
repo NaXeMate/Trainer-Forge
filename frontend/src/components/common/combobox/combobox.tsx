@@ -21,6 +21,8 @@ export type ComboboxOption = {
 
 type ComboboxProps = {
   inputId?: string;
+  errorId?: string;
+  descriptionId?: string;
   name?: string;
   className?: string;
   inputClassName?: string;
@@ -49,6 +51,8 @@ function normalize(text: string) {
 
 export default function Combobox({
   inputId,
+  errorId,
+  descriptionId,
   name,
   className,
   inputClassName = "combobox__input--default",
@@ -72,6 +76,7 @@ export default function Combobox({
 }: ComboboxProps) {
   const generatedId = useId();
   const id = inputId ?? generatedId;
+  const originalValue = useRef(value);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
@@ -90,6 +95,7 @@ export default function Combobox({
   const excluded = excludedValue === undefined ? undefined : normalize(excludedValue);
   const visibleOptions = options.filter(option => normalize(option.value) !== excluded && normalize(option.label).includes(query));
   if (createOption && query) visibleOptions.push({ value: createValue, label: createOption.label });
+  const description = [descriptionId, errorId, error && `${id}-error`].filter(Boolean).join(" ");
   const activeIndex = visibleOptions.findIndex(option => option.value === activeValue);
 
   useEffect(() => {
@@ -167,7 +173,11 @@ export default function Combobox({
       else commit();
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
-      commit();
+      event.stopPropagation();
+      cancelSelection();
+      if (draftText !== null && onInputChange) onChange(originalValue.current);
+      setError("");
+      close();
     }
   }
 
@@ -175,7 +185,7 @@ export default function Combobox({
     <div
       className={className ? `combobox ${className}` : "combobox"}
       onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) commit();
+        if (!pendingSelection && !event.currentTarget.contains(event.relatedTarget)) commit();
       }}
     >
       <div className="combobox__control">
@@ -192,7 +202,8 @@ export default function Combobox({
           aria-expanded={open}
           aria-controls={open ? `${id}-options` : undefined}
           aria-activedescendant={open && activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={description || undefined}
+          aria-invalid={errorId ? true : undefined}
           placeholder={placeholder}
           maxLength={maxLength}
           autoComplete="off"
@@ -204,6 +215,7 @@ export default function Combobox({
           onFocus={() => setOpen(true)}
           onClick={() => setOpen(true)}
           onChange={event => {
+            if (draftText === null) originalValue.current = value;
             const text = uppercaseInput(event.currentTarget);
             setDraftText(text);
             onInputChange?.(text);
@@ -274,7 +286,7 @@ export default function Combobox({
                   id={`${id}-option-${index}`}
                   role="option"
                   style={option.color ? { "--combobox-option-color": option.color, ...feedback.style } as CSSProperties : feedback.style}
-                  aria-selected={selected?.value === option.value}
+                  aria-selected={normalize(value) === normalize(option.value)}
                   className={index === activeIndex ? `${feedback.className} combobox__option--active` : feedback.className}
                   onPointerDown={event => event.preventDefault()}
                   onClick={() => choose(option)}

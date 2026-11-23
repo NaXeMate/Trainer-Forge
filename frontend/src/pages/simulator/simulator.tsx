@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 
 import simulatorIcon from "../../assets/brand/sections/simulator_icon.png";
@@ -42,9 +42,10 @@ type BattleState = { key: string; result: BattleResult; achievementStatus?: stri
 const otherSide: Record<Side, Side> = { one: "two", two: "one" };
 const sides: Side[] = ["one", "two"];
 
-function BattleButton({ onBattle }: { onBattle?: () => void }) {
+function BattleButton({ onBattle, buttonRef }: { onBattle?: () => void; buttonRef?: Ref<HTMLButtonElement> }) {
   return (
     <button
+      ref={buttonRef}
       className="simulator-arena__start"
       type="button"
       aria-label="Start battle"
@@ -145,12 +146,29 @@ function Matchup({ token, catalogue, initialStart }: {
   const { working, storageAvailable } = useSessionTeamDraft();
   const [params, setParams] = useSearchParams();
 
-  const [pickerSide, setPickerSide] = useState<Side>("one");
+  const [activePicker, setActivePicker] = useState<Side | null>(null);
+  const pickerSide = activePicker ?? "one";
+  const pickerTrigger = useRef<HTMLButtonElement | null>(null);
   const picker = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = picker.current;
+    if (!activePicker || !dialog || dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLElement>("h2")?.focus();
+  }, [activePicker]);
 
   const [battle, setBattle] = useState<BattleState>();
   const [pending, setPending] = useState(false);
   const battleRequest = useRef<AbortController | null>(null);
+  const battleButton = useRef<HTMLButtonElement>(null);
+  const returnBattleFocus = useRef(false);
+
+  useLayoutEffect(() => {
+    if (pending || !returnBattleFocus.current) return;
+    returnBattleFocus.current = false;
+    if (document.activeElement === document.body) battleButton.current?.focus();
+  }, [pending]);
 
   const [details, setDetails] = useState(new Map<number, Detail>());
   const completed = useRef(new Map<number, Detail>());
@@ -262,13 +280,20 @@ function Matchup({ token, catalogue, initialStart }: {
     return !current || options[otherSide[side]].some(option => option.key === current.key);
   }
 
+  function closeTeamPicker() {
+    picker.current?.close();
+    setActivePicker(null);
+    pickerTrigger.current?.focus();
+    pickerTrigger.current = null;
+  }
+
   function choose(choice: Choice) {
     if (!canSwap(choice, pickerSide)) return;
     const opposite = otherSide[pickerSide];
     const next = new URLSearchParams(matchup);
     if (choice.key === selected[opposite]?.key) next.set(opposite, selected[pickerSide]?.key ?? "none");
     next.set(pickerSide, choice.key);
-    picker.current?.close();
+    closeTeamPicker();
     setBattle(undefined);
     setParams(next, { replace: true, preventScrollReset: true });
   }
@@ -281,6 +306,7 @@ function Matchup({ token, catalogue, initialStart }: {
     const controller = new AbortController();
     const { signal } = controller;
     battleRequest.current = controller;
+    returnBattleFocus.current = document.activeElement === battleButton.current;
     setPending(true);
     setBattle(undefined);
     try {
@@ -336,14 +362,14 @@ function Matchup({ token, catalogue, initialStart }: {
           pokedex={catalogue.pokedex}
           edit={edit}
           outcome={panelOutcome(result, side)}
-          onChoose={!pending && options[side].length ? side => {
-            setPickerSide(side);
-            picker.current?.showModal();
+          onChoose={!pending && options[side].length ? trigger => {
+            pickerTrigger.current = trigger;
+            setActivePicker(side);
           } : undefined}
         />;
       })}
       <div className="simulator-arena__battle">
-        <BattleButton onBattle={ready && !pending ? startBattle : undefined} />
+        <BattleButton buttonRef={battleButton} onBattle={ready && !pending ? startBattle : undefined} />
         {!options.one.length && <Link to="/teams">Create or load a team</Link>}
         {hint && <p className="simulator-arena__status">{hint}</p>}
         {!storageAvailable && (one?.key === "draft" || two?.key === "draft") && <p className="simulator-arena__status">
@@ -372,7 +398,15 @@ function Matchup({ token, catalogue, initialStart }: {
           <p className="simulator-arena__status" role="status">{activeBattle.achievementStatus}</p>}
         {activeBattle && "error" in activeBattle && <p className="simulator-arena__error" role="alert">{activeBattle.error}</p>}
       </div>
-      <dialog ref={picker} className="simulator-picker" aria-labelledby="simulator-picker-title">
+      <dialog
+        ref={picker}
+        className="simulator-picker"
+        aria-labelledby="simulator-picker-title"
+        onCancel={event => {
+          event.preventDefault();
+          closeTeamPicker();
+        }}
+      >
         <TeamPicker
           side={pickerSide}
           groups={groups}
@@ -380,6 +414,7 @@ function Matchup({ token, catalogue, initialStart }: {
           oppositeKey={selected[otherSide[pickerSide]]?.key}
           canSwap={choice => canSwap(choice, pickerSide)}
           onChoose={choose}
+          onCancel={closeTeamPicker}
         />
       </dialog>
     </>
@@ -393,9 +428,9 @@ export default function Simulator() {
   return (
     <div className="simulator-page">
       <Header />
-      <main className="simulator-page__main">
+      <main id="main-content" tabIndex={-1} className="simulator-page__main" aria-labelledby="simulator-title">
         <div className="simulator-arena">
-          <h1>Battle <span>Simulator</span></h1>
+          <h1 id="simulator-title">Battle <span>Simulator</span></h1>
           {session.status === "authenticated" && accessToken
             ? <SavedArena
               key={`${session.profile.id}:${draftRevision}`}

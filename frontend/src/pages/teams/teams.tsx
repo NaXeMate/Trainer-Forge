@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -75,6 +76,14 @@ const LOAD_OPTIONS = [
 ];
 
 const blankTeam = emptyDraft();
+const ACTION_ERROR_ID = "team-action-error";
+const IMPORT_HELP_ID = "team-import-help";
+
+type TeamActionError = {
+  message: string;
+  targets?: string[];
+  moveFocus?: boolean;
+};
 
 type DialogState =
   | { kind: "pokemon"; slot: number }
@@ -128,8 +137,8 @@ function TeamStatus({ children }: { children: ReactNode }) {
   return (
     <div className="teams-page">
       <Header />
-      <main className="teams-page__main teams-page__saved-status">
-        <h1>Team Editor</h1>
+      <main id="main-content" tabIndex={-1} className="teams-page__main teams-page__saved-status" aria-labelledby="teams-title">
+        <h1 id="teams-title">Team Editor</h1>
         {children}
       </main>
       <Footer />
@@ -184,10 +193,11 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const { logout } = useAuth();
   const draft = working?.draft ?? blankTeam;
 
-  const [actionError, setActionError] = useState<string>();
+  const [actionError, setActionError] = useState<TeamActionError>();
   const [achievementStatus, setAchievementStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const operation = useRef<AbortController | null>(null);
+  const operationTrigger = useRef<HTMLElement | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   const [profileAttempt, setProfileAttempt] = useState(0);
@@ -209,6 +219,17 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const returnSlot = useRef<number | null>(null);
+
+  function errorFor(controlId: string) {
+    return actionError?.targets?.includes(controlId) ? ACTION_ERROR_ID : undefined;
+  }
+
+  useLayoutEffect(() => {
+    if (busy || !actionError?.moveFocus) return;
+    const target = actionError.targets?.[0];
+    if (target) document.getElementById(target)?.focus();
+  }, [actionError, busy]);
 
   const pokemonById = useMemo(() => new Map(entries.map(pokemon => [pokemon.id, pokemon])), [entries]);
   const selected = draft.members.map(member => member ? pokemonById.get(member.pokedexId) : undefined);
@@ -284,10 +305,13 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
     setActionError(undefined);
   }
 
-  async function runOperation(action: (signal: AbortSignal) => Promise<void>) {
+  async function runOperation(action: (signal: AbortSignal) => Promise<void>, triggerId?: string) {
     if (operation.current) return;
     const controller = new AbortController();
     operation.current = controller;
+    const active = document.activeElement;
+    operationTrigger.current = triggerId ? document.getElementById(triggerId)
+      : triggerRef.current ?? (active instanceof HTMLElement ? active : null);
     setBusy(true);
     setActionError(undefined);
     try {
@@ -295,7 +319,10 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
     } catch (error) {
       if (controller.signal.aborted) return;
       if (error instanceof ApiError && error.status === 401) logout();
-      setActionError(error instanceof Error ? error.message : "The operation failed.");
+      setActionError({
+        message: error instanceof Error ? error.message : "The operation failed.",
+        targets: triggerId ? [triggerId] : undefined,
+      });
     } finally {
       operation.current = null;
       if (!controller.signal.aborted) setBusy(false);
@@ -317,7 +344,10 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   function importFile(file: File) {
     if (loadStatus !== "success" || moveState.status !== "success" || itemCatalogue.status !== "success") {
-      setActionError("The Pokémon, move and item catalogues must be loaded before importing a team.");
+      setActionError({
+        message: "The Pokémon, move and item catalogues must be loaded before importing a team.",
+        targets: ["team-load"],
+      });
       return;
     }
     const moves = new Set(moveState.moves.map(move => move.name));
@@ -339,21 +369,28 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
         if (!window.confirm(warning + question)) return;
       } else if (!confirmReplacement()) return;
       replace({ draft: imported.draft, origin: { kind: "import" }, dirty: true });
-    });
+    }, "team-load");
   }
 
   function saveTeam() {
     if (!working) return;
-    let message = "";
     const slot = incompleteSlot(draft);
-    if (!draft.name.trim()) message = "Enter a team name.";
-    else if (draft.gameId === null) message = "Choose a game before saving.";
-    else if (slot !== -1) message = `Slot ${slot + 1} needs an ability and a move in its first move slot.`;
-    else if (draft.modality === "MONOTYPE" && commonMonotypeTypes(draft.members, pokemonById)?.length === 0) {
-      message = "All Pokémon in a Monotype team must share a type.";
+    let error: TeamActionError | undefined;
+    if (!draft.name.trim()) {
+      error = { message: "Enter a team name.", targets: ["team-name"] };
+    } else if (draft.gameId === null) {
+      error = { message: "Choose a game before saving.", targets: ["team-game"] };
+    } else if (slot !== -1) {
+      const member = draft.members[slot];
+      const targets = [];
+      if (!member?.ability.trim()) targets.push(`team-slot-${slot + 1}-ability`);
+      if (!member?.moves[0].trim()) targets.push(`team-slot-${slot + 1}-move-1`);
+      error = { message: `Slot ${slot + 1} needs an ability and a move in its first move slot.`, targets };
+    } else if (draft.modality === "MONOTYPE" && commonMonotypeTypes(draft.members, pokemonById)?.length === 0) {
+      error = { message: "All Pokémon in a Monotype team must share a type.", targets: ["team-modality"] };
     }
-    if (message) {
-      setActionError(message);
+    if (error) {
+      setActionError({ ...error, moveFocus: true });
       return;
     }
     const id = working.origin.kind === "saved" ? working.origin.id : null;
@@ -391,25 +428,50 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   function changeModality(modality: Modality) {
     if (modality === "MONOTYPE" && commonMonotypeTypes(draft.members, pokemonById)?.length === 0) {
-      setActionError("All Pokémon in a Monotype team must share a type.");
+      setActionError({ message: "All Pokémon in a Monotype team must share a type.", targets: ["team-modality"] });
       return;
     }
     setDraft({ ...draft, modality });
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const element = dialogRef.current;
+    if (!element) return;
     if (dialog) {
-      dialogRef.current?.showModal();
-      dialogRef.current?.querySelector<HTMLInputElement>("input:not([hidden])")?.focus();
+      if (!element.open) element.showModal();
+      const input = element.querySelector<HTMLInputElement>("input");
+      const cancel = element.querySelector<HTMLButtonElement>(".team-dialog__erase-actions button");
+      const close = element.querySelector<HTMLButtonElement>(".team-dialog__header button");
+      (input ?? cancel ?? close)?.focus();
+      return;
     }
-    else if (dialogRef.current?.open) {
-      dialogRef.current.close();
-      if (triggerRef.current?.disabled) document.getElementById("team-name")?.focus();
-    }
+
+    if (element.open) element.close();
+    const trigger = triggerRef.current;
+    if (!trigger && returnSlot.current === null) return;
+    const slot = returnSlot.current;
+    const slotControl = slot === null ? null : document.getElementById(`team-slot-${slot + 1}`)
+      ?.querySelector<HTMLButtonElement>(".team-pokemon__species, .team-slot__add, .team-slot__unavailable button");
+    const destination = trigger?.isConnected && !trigger.disabled ? trigger : slotControl;
+    (destination ?? document.getElementById("team-name"))?.focus();
+    triggerRef.current = null;
+    returnSlot.current = null;
   }, [dialog]);
+
+  useLayoutEffect(() => {
+    if (!busy && document.activeElement === document.body) {
+      const trigger = operationTrigger.current;
+      if (trigger && trigger !== document.body) {
+        const destination = trigger.isConnected && !trigger.matches(":disabled") ? trigger : document.getElementById("team-name");
+        destination?.focus();
+      }
+    }
+    if (!busy) operationTrigger.current = null;
+  }, [busy]);
 
   function openDialog(state: NonNullable<DialogState>, trigger: HTMLButtonElement) {
     triggerRef.current = trigger;
+    returnSlot.current = "slot" in state ? state.slot : null;
     setQuery("");
     setPickerPanel(null);
     if (state.kind === "stat-points") {
@@ -420,7 +482,6 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   function closeDialog() {
     setDialog(null);
-    triggerRef.current?.focus();
   }
 
   function chooseLoadSource(source: string) {
@@ -442,7 +503,11 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   }
 
   function removeMember(slot: number) {
+    if (operation.current) return;
     setDraft(previous => ({ ...previous, members: previous.members.map((value, index) => index === slot ? null : value) }));
+    requestAnimationFrame(() => {
+      document.getElementById(`team-slot-${slot + 1}`)?.querySelector<HTMLButtonElement>(".team-slot__add")?.focus();
+    });
   }
 
   function retryItemCatalogue() {
@@ -531,10 +596,10 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   return (
     <div className="teams-page">
       <Header />
-      <main className="teams-page__main">
+      <main id="main-content" tabIndex={-1} className="teams-page__main" aria-labelledby="teams-title">
         <div className="teams-page__heading">
           <img src={teamsIcon} alt="" />
-          <h1>Team <span>Editor</span></h1>
+          <h1 id="teams-title">Team <span>Editor</span></h1>
         </div>
 
         <div className="teams-page__workspace" inert={busy}>
@@ -563,6 +628,8 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                     moves={member.moves}
                     ability={member.ability}
                     item={member.item}
+                    abilityErrorId={errorFor(`team-slot-${slot + 1}-ability`)}
+                    firstMoveErrorId={errorFor(`team-slot-${slot + 1}-move-1`)}
                     itemCatalogue={itemCatalogue}
                     onRetryItems={retryItemCatalogue}
                     statPoints={member.statPoints}
@@ -602,7 +669,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
               }
 
               return (
-                <div className={`team-slot${member ? " team-slot--filled" : ""}`} key={slot}>
+                <div id={`team-slot-${slot + 1}`} className={`team-slot${member ? " team-slot--filled" : ""}`} key={slot}>
                   {content}
                 </div>
               );
@@ -615,6 +682,8 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
               <Combobox
                 inputId="team-name"
+                descriptionId="team-name-help"
+                errorId={errorFor("team-name")}
                 label="Team name"
                 placeholder="NAME"
                 maxLength={100}
@@ -626,7 +695,13 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                 invalidMessage="Choose a saved team or select New Team to use this name."
                 onChange={loadFromProfile}
               />
+              <span id="team-name-help" className="visually-hidden">
+                Choose a saved team, or enter up to 100 characters and select New Team.
+              </span>
               <Combobox
+                inputId="team-game"
+                descriptionId="team-game-help"
+                errorId={errorFor("team-game")}
                 label="Game"
                 placeholder="GAME"
                 inputClassName="team-control"
@@ -636,8 +711,11 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                 clearLabel="Clear game"
                 onChange={value => setDraft({ ...draft, gameId: value ? Number(value) : null })}
               />
+              <span id="team-game-help" className="visually-hidden">Choose a game before saving the team.</span>
               <div className="team-data__last-row">
                 <Combobox
+                  inputId="team-modality"
+                  descriptionId={errorFor("team-modality")}
                   label="Modality"
                   inputClassName="team-control"
                   value={draft.modality}
@@ -685,7 +763,9 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
               <button
                 className="teams-page__action"
                 type="button"
+                id="team-load"
                 aria-label="Load team"
+                aria-describedby={[IMPORT_HELP_ID, errorFor("team-load")].filter(Boolean).join(" ")}
                 title="Load team"
                 disabled={busy}
                 aria-haspopup="dialog"
@@ -765,7 +845,14 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                 </svg>
               </button>
             </div>
-            {actionError && <p className="teams-page__action-error" role="alert">{actionError}</p>}
+            <span className="visually-hidden" id={IMPORT_HELP_ID}>
+              To import, choose From JSON and select a TrainerForge team file up to 256 KB.
+            </span>
+            {actionError && (
+              <p id={ACTION_ERROR_ID} className="teams-page__action-error" role={actionError.moveFocus ? undefined : "alert"}>
+                {actionError.message}
+              </p>
+            )}
             {achievementStatus && <p role="status">{achievementStatus}</p>}
           </aside>
         </div>
@@ -789,15 +876,14 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
         aria-labelledby="team-dialog-title"
         aria-describedby={isConfirmation ? "team-erase-description" : undefined}
         onCancel={event => {
+          event.preventDefault();
           if (!isPicker || !pickerPanel) {
             closeDialog();
             return;
           }
-          event.preventDefault();
           event.currentTarget.querySelector<HTMLButtonElement>(".team-dialog__tool[aria-expanded=true]")?.focus();
           setPickerPanel(null);
         }}
-        onClose={closeDialog}
         onClick={event => { if (event.target === event.currentTarget) closeDialog(); }}
       >
         <div className="team-dialog__header">
@@ -831,7 +917,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
             ? `Delete “${draft.name}” from your profile and clear this draft? This cannot be undone.`
             : "This will clear all Pokémon and team settings from your draft."}</p>
           <div className="team-dialog__erase-actions">
-            <button className="team-dialog__secondary" type="button" autoFocus onClick={closeDialog}>CANCEL</button>
+            <button className="team-dialog__secondary" type="button" onClick={closeDialog}>CANCEL</button>
             <button
               className="team-dialog__primary"
               type="button"
@@ -910,7 +996,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
         {dialog?.kind === "stat-points" && (
           <form onSubmit={saveStatPoints} className="team-dialog__stat-points">
             <div className="team-dialog__stat-budget">
-              <p role="status">
+              <p id="team-stat-budget" role="status">
                 <strong>{remainingPoints < 0 ? `${-remainingPoints} SP over budget` : `${remainingPoints} SP remaining`}</strong>
                 {" "}<span>{spentPoints} / {STAT_POINT_BUDGET} used</span>
               </p>
@@ -938,6 +1024,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                     <input
                       id={`team-stat-${stat}`}
                       type="number"
+                      aria-describedby="team-stat-budget"
                       min={0}
                       max={limit}
                       step={1}

@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="not-found">
 
-      <main className="not-found__main" aria-labelledby="not-found-title">
+      <main id="main-content" tabIndex={-1} className="not-found__main" aria-labelledby="not-found-title">
         <section className="not-found__panel">
           <p className="not-found__code" aria-hidden="true">404</p>
           <p className="not-found__eyebrow">Error 404</p>

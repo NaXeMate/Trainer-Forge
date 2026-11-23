@@ -9,6 +9,7 @@ type TeamPickerProps<Choice extends TeamChoice> = {
   oppositeKey?: string;
   canSwap: (choice: Choice) => boolean;
   onChoose: (choice: Choice) => void;
+  onCancel: () => void;
 };
 
 export default function TeamPicker<Choice extends TeamChoice>({
@@ -18,10 +19,11 @@ export default function TeamPicker<Choice extends TeamChoice>({
   oppositeKey,
   canSwap,
   onChoose,
+  onCancel,
 }: TeamPickerProps<Choice>) {
   return (
     <>
-      <h2 id="simulator-picker-title">Choose team for {sideLabels[side]}</h2>
+      <h2 id="simulator-picker-title" tabIndex={-1}>Choose team for {sideLabels[side]}</h2>
 
       {groups.map(({ title, choices }) => {
         if (choices.length === 0) return null;
@@ -51,7 +53,10 @@ export default function TeamPicker<Choice extends TeamChoice>({
         );
       })}
 
-      <form method="dialog">
+      <form method="dialog" onSubmit={event => {
+        event.preventDefault();
+        onCancel();
+      }}>
         <button className="simulator-picker__cancel" type="submit">Cancel</button>
       </form>
     </>

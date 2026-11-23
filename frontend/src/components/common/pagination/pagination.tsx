@@ -39,6 +39,7 @@ function PageIndicator({
   const [value, setValue] = useState(String(page));
   const [invalid, setInvalid] = useState(false);
   const errorId = useId();
+  const instructionsId = useId();
 
   function reset() {
     setValue(String(page));
@@ -69,7 +70,7 @@ function PageIndicator({
         aria-current="page"
         aria-controls={controlsId}
         aria-invalid={invalid || undefined}
-        aria-describedby={invalid ? errorId : undefined}
+        aria-describedby={invalid ? errorId : instructionsId}
         title={`Enter a page from 1 to ${totalPages} and press Enter`}
         style={{ width: `${Math.max(2, String(totalPages).length) + 1}ch` }}
         value={value}
@@ -85,6 +86,9 @@ function PageIndicator({
           }
         }}
       />
+      <span id={instructionsId} className="visually-hidden">
+        Enter a page from 1 to {totalPages} and press Enter.
+      </span>
       {invalid && (
         <span id={errorId} className="pagination__error" role="alert">
           Enter a page from 1 to {totalPages}.

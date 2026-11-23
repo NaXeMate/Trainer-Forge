@@ -22,6 +22,8 @@
 
 .login-button:hover {
   background: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
 }
 
 .login-button:active {

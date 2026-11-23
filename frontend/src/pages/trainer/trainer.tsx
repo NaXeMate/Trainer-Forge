@@ -204,7 +204,7 @@ function ProfileArtwork({ kind, image, name, onChoose }: {
       className={className}
       type="button"
       aria-haspopup="dialog"
-      aria-label={name ? `${label}: ${name}` : undefined}
+      aria-label={name ? `${label}: ${name}` : label}
       onClick={event => onChoose(kind, event.currentTarget)}
     >
       {artwork || <span>{name || label}</span>}
@@ -235,7 +235,7 @@ export default function Trainer() {
   return (
     <div className="trainer-page">
       <Header />
-      <main className="trainer-page__main">
+      <main id="main-content" tabIndex={-1} className="trainer-page__main" aria-label="Trainer Card">
         {session.status === "checking" ? <p role="status">Checking your session…</p> : (
           <div className="trainer-page__session-error">
             <p role="alert">Could not load your profile.</p>
@@ -269,6 +269,15 @@ function TrainerCard({ profile, token, updateProfile }: {
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const saveButtonRef = useRef<HTMLButtonElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const nameError = /\breal name\b/i.test(saveError);
+
+  useLayoutEffect(() => {
+    if (saving || !saveError || document.activeElement !== document.body) return;
+    (nameError ? nameInputRef.current : saveButtonRef.current)?.focus();
+  }, [nameError, saveError, saving]);
+
   const editButtonRef = useRef<HTMLButtonElement>(null);
   const identityRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -347,10 +356,14 @@ function TrainerCard({ profile, token, updateProfile }: {
 
   function closePicker() {
     dialogRef.current?.close();
+    setPicker(null);
+    triggerRef.current?.focus();
+    triggerRef.current = null;
   }
 
   function updateDraft(changes: TrainerProfileChanges) {
     if (savingRequest.current) return;
+    setSaveError("");
     setDraft(previous => previous && { ...previous, ...changes });
   }
 
@@ -382,7 +395,7 @@ function TrainerCard({ profile, token, updateProfile }: {
   return (
     <div className="trainer-page">
       <Header />
-      <main className="trainer-page__main" aria-labelledby="trainer-title">
+      <main id="main-content" tabIndex={-1} className="trainer-page__main" aria-labelledby="trainer-title">
         <div className="trainer-page__heading">
           <img src={trainerIcon} alt="" width={78} height={78} />
           <h1 id="trainer-title">Trainer <span>Card</span></h1>
@@ -437,6 +450,9 @@ function TrainerCard({ profile, token, updateProfile }: {
                 <label>
                   Real name
                   <input
+                    ref={nameInputRef}
+                    aria-invalid={nameError || undefined}
+                    aria-describedby={nameError ? "trainer-save-error" : undefined}
                     value={draft.realName ?? ""}
                     maxLength={50}
                     placeholder="Real name"
@@ -483,8 +499,10 @@ function TrainerCard({ profile, token, updateProfile }: {
             <div className="trainer-card__actions">
               <button type="button" onClick={finishEditing} disabled={saving}>CANCEL</button>
               <button
+                ref={saveButtonRef}
                 className="trainer-card__save"
                 type="button"
+                aria-describedby={saveError && !nameError ? "trainer-save-error" : undefined}
                 disabled={!hasChanges || saving}
                 onClick={saveProfile}
               >
@@ -492,7 +510,7 @@ function TrainerCard({ profile, token, updateProfile }: {
               </button>
             </div>
           )}
-          {saveError && <p className="trainer-card__save-error" role="alert">{saveError}</p>}
+          {saveError && <p id="trainer-save-error" className="trainer-card__save-error" role="alert">{saveError}</p>}
         </section>
       </main>
       <Footer />
@@ -501,13 +519,12 @@ function TrainerCard({ profile, token, updateProfile }: {
         ref={dialogRef}
         className="team-dialog team-dialog--picker trainer-picker"
         aria-labelledby="trainer-picker-title"
-        onClose={() => {
-          setPicker(null);
-          triggerRef.current?.focus();
-        }}
         onCancel={event => {
-          if (!panel) return;
           event.preventDefault();
+          if (!panel) {
+            closePicker();
+            return;
+          }
           event.currentTarget.querySelector<HTMLButtonElement>(".team-dialog__tool[aria-expanded=true]")?.focus();
           setPanel(null);
         }}

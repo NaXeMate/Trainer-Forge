@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import trainerForgeLogo from "../../../assets/brand/logo/logo_dark_header.png";
 import LoginButton from "../../common/loginButton";
@@ -14,13 +14,8 @@ const navigationItems = [
 ] as const;
 
 function Header() {
-  const navigate = useNavigate();
   const { pathname, search, hash } = useLocation();
   const { session, logout } = useAuth();
-
-  const handleLogin = () => {
-    navigate("/login", { state: { from: pathname + search + hash } });
-  };
 
   return (
     <header className="site-header">
@@ -49,9 +44,9 @@ function Header() {
         <span className="site-header__login site-header__account" role="status">Checking session…</span>
       ) : (
         <LoginButton
-          aria-label="Log in"
+          to="/login"
+          state={{ from: pathname + search + hash }}
           className="site-header__login"
-          onClick={handleLogin}
         />
       )}
     </header>

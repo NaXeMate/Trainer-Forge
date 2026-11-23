@@ -105,7 +105,9 @@ function Footer() {
           <button
             className="site-footer__mode"
             type="button"
-            aria-label="Change color mode"
+            aria-label="Mode"
+            aria-disabled="true"
+            tabIndex={-1}
           >
             <ModeIcon />
             <span>MODE</span>

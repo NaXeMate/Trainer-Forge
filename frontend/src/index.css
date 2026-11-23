@@ -234,6 +234,10 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 
+#main-content:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

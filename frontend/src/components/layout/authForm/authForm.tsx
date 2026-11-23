@@ -1,4 +1,8 @@
 import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
   useRef,
   useState,
   type InputHTMLAttributes,
@@ -22,22 +26,46 @@ type AuthFormProps = {
   onReset?: ReactEventHandler<HTMLFormElement>;
 };
 
+type FieldName = "username" | "email" | "password" | "confirmPassword" | "realName";
+type FormError = { message: string; field?: FieldName };
+
+const AuthErrorContext = createContext<{ error: FormError | null; id: string } | null>(null);
+
+function registrationErrorField(message: string): FieldName | undefined {
+  const field = /\b(username|email|password|real name)\b/i.exec(message)?.[1]?.toLowerCase();
+  if (field === "real name") return "realName";
+  if (field === "username" || field === "email" || field === "password") return field;
+}
+
 type AuthFieldProps = Pick<InputHTMLAttributes<HTMLInputElement>,
   "type" | "autoComplete" | "maxLength" | "value" | "onChange" | "aria-describedby"> & {
   label: string;
-  name: string;
+  name: FieldName;
   optional?: boolean;
 };
 
 /** Editable form field shared by the login and registration screens. */
-export function AuthField({ label, name, optional = false, ...inputProps }: AuthFieldProps) {
+export function AuthField({
+  label, name, optional = false, "aria-describedby": helpId, ...inputProps
+}: AuthFieldProps) {
+  const feedback = useContext(AuthErrorContext);
+  const errorId = feedback?.error?.field === name ? feedback.id : undefined;
+  const description = [helpId, errorId].filter(Boolean).join(" ");
+
   return (
     <label className="auth-field">
       <span className="auth-field__label">
         {label}
         {optional && <span className="auth-field__optional">(Optional)</span>}
       </span>
-      <input className="auth-field__input" name={name} required={!optional} {...inputProps} />
+      <input
+        className="auth-field__input"
+        name={name}
+        required={!optional}
+        aria-invalid={errorId ? true : undefined}
+        aria-describedby={description || undefined}
+        {...inputProps}
+      />
     </label>
   );
 }
@@ -51,8 +79,18 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
   const destination = typeof from === "string" && /^\/(?:trainer|simulator|teams)\/?(?:[?#]|$)/i.test(from) ? from : "/";
   const submitting = useRef(false);
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<FormError | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const summaryRef = useRef<HTMLParagraphElement>(null);
+  const errorId = useId();
   const checking = session.status === "checking";
+
+  useLayoutEffect(() => {
+    if (!error || pending) return;
+    const field = error.field && formRef.current?.elements.namedItem(error.field);
+    if (field instanceof HTMLInputElement && !field.disabled) field.focus();
+    else summaryRef.current?.focus();
+  }, [error, pending]);
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,17 +102,25 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
     const password = String(form.get("password") ?? "");
 
     if (!username.trim() || !password.trim()) {
-      setError("Enter your username and password.");
+      setError({ message: "Enter your username and password.", field: !username.trim() ? "username" : "password" });
       return;
     }
     if (isRegister && form.get("confirmPassword") !== password) {
-      setError("The passwords do not match.");
+      setError({ message: "The passwords do not match.", field: "confirmPassword" });
+      return;
+    }
+
+    if (isRegister && new TextEncoder().encode(password).length > 72) {
+      setError({
+        message: "The password must be at most 72 bytes in UTF-8. Some characters use more than one byte.",
+        field: "password",
+      });
       return;
     }
 
     submitting.current = true;
     setPending(true);
-    setError("");
+    setError(null);
 
     try {
       if (isRegister) {
@@ -90,9 +136,10 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
       }
       formElement.reset();
     } catch (failure) {
-      setError(failure instanceof ApiError && failure.status < 500
+      const message = failure instanceof ApiError && failure.status < 500
         ? failure.message
-        : "Could not reach the service. Please try again.");
+        : "Could not reach the service. Please try again.";
+      setError({ message, field: isRegister ? registrationErrorField(message) : undefined });
     } finally {
       submitting.current = false;
       setPending(false);
@@ -102,20 +149,33 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
   if (session.status === "authenticated") return <Navigate to={destination} replace />;
 
   return (
-    <main className={`auth-page auth-page--${mode}`} aria-labelledby="auth-title">
+    <main id="main-content" tabIndex={-1} className={`auth-page auth-page--${mode}`} aria-labelledby="auth-title">
       <section className="auth-card">
         <header className="auth-card__heading">
           <img src={logo} width="77" height="77" alt="" />
           <h1 id="auth-title">{isRegister ? "Sign " : "Log "}<span>{isRegister ? "up" : "in"}</span></h1>
         </header>
 
-        <form method="post" onSubmit={handleSubmit} onReset={onReset}>
+        <form
+          ref={formRef}
+          method="post"
+          onSubmit={handleSubmit}
+          onReset={onReset}
+          onInput={event => {
+            const name = (event.target as HTMLInputElement).name;
+            if (!error?.field || error.field === name || (error.field === "confirmPassword" && name === "password")) {
+              setError(null);
+            }
+          }}
+        >
           <fieldset
             className="auth-card__fields"
             disabled={pending || session.status !== "guest"}
             aria-label="Account details"
           >
-            {children}
+            <AuthErrorContext.Provider value={{ error, id: errorId }}>
+              {children}
+            </AuthErrorContext.Provider>
           </fieldset>
 
           <div className="auth-card__actions">
@@ -134,7 +194,11 @@ export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
           </div>
           {pending && <p className="auth-card__status" role="status">Sending…</p>}
           {checking && <p className="auth-card__status" role="status">Checking your session…</p>}
-          {error && session.status === "guest" && <p className="auth-card__status" role="alert">{error}</p>}
+          {error && session.status === "guest" && (
+            <p ref={summaryRef} id={errorId} className="auth-card__status" tabIndex={-1}>
+              {error.message}
+            </p>
+          )}
           {session.status === "error" && (
             <div className="auth-card__status">
               <p role="alert">Could not load your profile.</p>

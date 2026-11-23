@@ -25,6 +25,8 @@ type TeamCardProps = {
   moves: readonly [string, string, string, string];
   ability: string;
   item: string;
+  abilityErrorId?: string;
+  firstMoveErrorId?: string;
   itemCatalogue: ItemCatalogue;
   onRetryItems: () => void;
   statPoints: StatPoints;
@@ -86,6 +88,8 @@ export default function TeamCard({
   moves,
   ability,
   item,
+  abilityErrorId,
+  firstMoveErrorId,
   itemCatalogue,
   onRetryItems,
   statPoints,
@@ -98,6 +102,7 @@ export default function TeamCard({
   onEditStatPoints,
 }: TeamCardProps) {
   const itemInputId = useId();
+  const itemTypeId = useId();
   const { name, imageUrl, type1, type2, ability1, ability2, hiddenAbility } = pokemon;
   const abilityOptions = [...new Set([ability1, ability2, hiddenAbility])]
     .filter((entry): entry is string => Boolean(entry))
@@ -105,6 +110,8 @@ export default function TeamCard({
   const itemOptions = itemCatalogue.status === "success" ? itemCatalogue.options : [];
   const itemName = item.trim().toLowerCase();
   const selectedItemType = itemOptions.find(option => option.value.toLowerCase() === itemName)?.type;
+  const itemTypeDescription = selectedItemType === "MEGASTONE" ? "Mega Stone"
+    : selectedItemType === "Z_CRYSTAL" ? "Z-Crystal" : undefined;
   let itemEmptyMessage: ReactNode = "No matching items.";
   if (itemCatalogue.status === "loading") itemEmptyMessage = "Loading items…";
   if (itemCatalogue.status === "error") {
@@ -132,6 +139,7 @@ export default function TeamCard({
         className="team-pokemon__species"
         type="button"
         aria-label={`Replace ${name} in slot ${slotNumber}`}
+        aria-haspopup="dialog"
         onClick={event => onReplace(event.currentTarget)}
       >
         <img src={imageUrl} alt="" />
@@ -143,8 +151,10 @@ export default function TeamCard({
             <span className="team-pokemon__field-label">MOVE {index + 1}</span>
             <div className="team-pokemon__clearable">
               <button
+                id={`team-slot-${slotNumber}-move-${index + 1}`}
                 className="team-control"
                 type="button"
+                aria-describedby={index === 0 ? firstMoveErrorId : undefined}
                 data-empty={!move}
                 aria-label={`${name}, move ${index + 1}${move ? `: ${move}` : ""}`}
                 aria-haspopup="dialog"
@@ -163,6 +173,8 @@ export default function TeamCard({
           <span className="team-pokemon__field-label">ABILITY</span>
           <Combobox
             inputClassName="team-control"
+            inputId={`team-slot-${slotNumber}-ability`}
+            errorId={abilityErrorId}
             label={`${name}, ability`}
             placeholder="—"
             value={ability}
@@ -177,6 +189,7 @@ export default function TeamCard({
           <label className="team-pokemon__field-label" htmlFor={itemInputId}>EQUIPPED ITEM</label>
           <Combobox
             inputId={itemInputId}
+            descriptionId={itemTypeDescription ? itemTypeId : undefined}
             inputClassName="team-control"
             label={`${name}, equipped item`}
             placeholder="—"
@@ -194,6 +207,7 @@ export default function TeamCard({
             }
             onChange={onItemChange}
           />
+          {itemTypeDescription && <span id={itemTypeId} className="visually-hidden">{itemTypeDescription}</span>}
         </div>
         <div className="team-pokemon__field">
           <span className="team-pokemon__field-label">STAT POINTS</span>

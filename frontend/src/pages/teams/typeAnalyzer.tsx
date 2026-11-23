@@ -37,7 +37,9 @@ export default function TypeAnalyzer({ members, pokedex, moveState, onRetry }: T
     [moveState],
   );
   const team = getTeamTypeProfiles(members, pokedex, attackTypesByName);
-  const coverageUnavailable = moveState.status === "error" && members.some(member => member?.moves.some(Boolean));
+  const hasMoves = members.some(member => member?.moves.some(Boolean));
+  const coveragePending = hasMoves && moveState.status !== "success";
+  const coverageUnavailable = coveragePending && moveState.status === "error";
 
   return (
     <section className="type-analyzer" aria-labelledby="type-analyzer-title">
@@ -63,12 +65,14 @@ export default function TypeAnalyzer({ members, pokedex, moveState, onRetry }: T
                 style={{ "--type-color": getTypeColor(type) } as CSSProperties}
                 title={type}
               >
-                <img src={TYPE_ICONS[`../../assets/icons/pokemonTypes/${type.toLowerCase()}.svg`]} alt={type} />
+                <img src={TYPE_ICONS[`../../assets/icons/pokemonTypes/${type.toLowerCase()}.svg`]} alt="" />
               </span>
               <div
                 className={`type-analyzer__marks${denseClass}`}
                 role="img"
-                aria-label={`${type}: ${uncovered} weak, ${covered} covered, ${superEffective} super effective`}
+                aria-label={coveragePending
+                  ? `${type}: ${weak} weaknesses. Move coverage is unavailable.`
+                  : `${type}: ${weak} weaknesses, ${uncovered} uncovered, ${covered} covered, ${superEffective} super-effective attackers`}
                 title={`${uncovered} weak · ${covered} covered · ${superEffective} super effective`}
               >
                 {marks.map((mark, index) => (

@@ -40,6 +40,7 @@ export default function StatisticSlider<Filter extends SliderFilter>({
   label, min, max, filter, showHelp = false, applyHint = "Check to apply this filter.", onChange,
 }: StatisticSliderProps<Filter>) {
   const instructionsId = useId();
+  const applyHintId = useId();
   const pointerStart = useRef<{ x: number; y: number; onThumb: boolean } | null>(null);
   const mode = modes[filter.mode];
   const position = (filter.value - min) / (max - min) * 100;
@@ -77,6 +78,7 @@ export default function StatisticSlider<Filter extends SliderFilter>({
         <AccentCheckbox
           className="statistic-slider__enabled"
           aria-label={`Apply ${label} filter`}
+          aria-describedby={applyHintId}
           checked={filter.enabled}
           onCheckedChange={enabled => onChange({ ...filter, enabled })}
         />
@@ -90,8 +92,9 @@ export default function StatisticSlider<Filter extends SliderFilter>({
           title="Check a statistic to include it in SEARCH. Click its slider icon to switch between exactly, at least and at most."
         />
       )}
+      <span id={applyHintId} className="visually-hidden">{applyHint}</span>
       <span id={instructionsId} className="visually-hidden">
-        {applyHint} Drag or use arrow keys to change the value.
+        Use the arrow keys to change the value.
         Click the slider icon, or press Enter or Space, to cycle exactly, at least and at most.
       </span>
       <div className="statistic-slider__scale">
@@ -119,7 +122,7 @@ export default function StatisticSlider<Filter extends SliderFilter>({
             onKeyDown={event => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
-                cycleMode();
+                if (!event.repeat) cycleMode();
               }
             }}
           />

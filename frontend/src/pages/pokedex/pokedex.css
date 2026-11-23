@@ -153,6 +153,28 @@
   width: min(24rem, calc(100vw - 2rem));
 }
 
+/* Keep the native top layer aligned to the same corner as the inline panel. */
+.pokedex-button--sort[popovertarget] {
+  anchor-name: --pokedex-sort;
+}
+
+.pokedex-sort__panel[popover] {
+  inset: auto;
+  position-anchor: --pokedex-sort;
+  top: calc(anchor(bottom) + 0.625rem);
+  right: anchor(right);
+  margin: 0;
+  padding: 0;
+}
+
+.pokedex-sort__panel[hidden] {
+  display: none;
+}
+
+.pokedex-sort__panel[popover]:not(:popover-open) {
+  display: none;
+}
+
 .pokedex-sort__header {
   align-items: flex-start;
   display: flex;

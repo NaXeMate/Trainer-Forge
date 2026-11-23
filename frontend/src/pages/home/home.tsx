@@ -1,5 +1,3 @@
-import { useNavigate } from "react-router";
-
 import heroLogo from "../../assets/brand/logo/logo_extended_no_background.png";
 import pokedexIcon from "../../assets/brand/sections/pokedex_icon.png";
 import simulatorIcon from "../../assets/brand/sections/simulator_icon.png";
@@ -17,7 +15,6 @@ const sections = [
     description:
       "The greatest Pokemon enciclopedia that reunites all its available knowledge",
     image: pokedexIcon,
-    imageAlt: "PokeDex",
     href: "/pokedex",
   },
   {
@@ -25,7 +22,6 @@ const sections = [
     description:
       "Build your dream-teams with every detail and precise data for excellent viability results",
     image: teamsIcon,
-    imageAlt: "Teams",
     href: "/teams",
   },
   {
@@ -33,7 +29,6 @@ const sections = [
     description:
       "Try your teams in simulated battles and take note of your victory chances",
     image: simulatorIcon,
-    imageAlt: "Simulator",
     href: "/simulator",
   },
   {
@@ -41,19 +36,16 @@ const sections = [
     description:
       "Create your own TrainerForge profile. See your stats, achievements and much more",
     image: trainerIcon,
-    imageAlt: "Trainer Card",
     href: "/trainer",
   },
 ] as const;
 
 export default function Home() {
-  const navigate = useNavigate();
-
   return (
     <div className="home-page">
       <Header />
 
-      <main className="home-page__main">
+      <main id="main-content" tabIndex={-1} className="home-page__main" aria-labelledby="home-title">
         <section className="home-page__hero" aria-labelledby="home-title">
           <h1 id="home-title" className="visually-hidden">
             TrainerForge
@@ -61,7 +53,7 @@ export default function Home() {
           <img
             className="home-page__hero-image"
             src={heroLogo}
-            alt="TrainerForge"
+            alt=""
           />
         </section>
 
@@ -74,7 +66,7 @@ export default function Home() {
               key={href}
               {...section}
               className="home-page__section-card"
-              onAccess={() => navigate(href)}
+              href={href}
             />
           ))}
         </section>

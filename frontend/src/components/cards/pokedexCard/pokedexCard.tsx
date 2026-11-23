@@ -7,7 +7,7 @@ import { getPokedexCardPresentation } from "../../../utils/pokemonPresentation";
 
 import "./pokedexCard.css";
 
-export default function PokedexCard({ pokemon }: { pokemon: PokedexEntry }) {
+export default function PokedexCard({ pokemon, onOpen }: { pokemon: PokedexEntry; onOpen: () => void }) {
   const nameRef = useRef<HTMLHeadingElement>(null);
   const presentation = getPokedexCardPresentation(pokemon);
 
@@ -57,9 +57,15 @@ export default function PokedexCard({ pokemon }: { pokemon: PokedexEntry }) {
 
   return (
     <Link
+      id={`pokedex-card-${pokemon.id}`}
       className="pokedex-card-link"
       to={`/pokedex/${pokemon.id}`}
+      state={{ fromPokedex: true }}
       aria-label={`View ${pokemon.name} details`}
+      aria-describedby={`pokedex-card-${pokemon.id}-numbers`}
+      onClick={event => {
+        if (!event.defaultPrevented && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) onOpen();
+      }}
     >
       <article className={presentation.className} style={presentation.style}>
         <img className="pokedex-card__decoration" src={cardRing} alt="" />
@@ -69,7 +75,7 @@ export default function PokedexCard({ pokemon }: { pokemon: PokedexEntry }) {
         <img
           className="pokedex-card__image"
           src={pokemon.imageUrl}
-          alt={pokemon.name}
+          alt=""
           loading="lazy"
         />
         <div className="pokedex-card__caption">
@@ -78,6 +84,9 @@ export default function PokedexCard({ pokemon }: { pokemon: PokedexEntry }) {
           </span>
           <h2 ref={nameRef}>{pokemon.name}</h2>
         </div>
+        <span id={`pokedex-card-${pokemon.id}-numbers`} className="visually-hidden">
+          Entry number {pokemon.id}. National Dex number {pokemon.nationalPokedex}.
+        </span>
       </article>
     </Link>
   );

@@ -1,4 +1,4 @@
-import type { HTMLAttributes, MouseEventHandler } from "react";
+import type { HTMLAttributes } from "react";
 
 import AccessButton from "../../common/accessButton";
 
@@ -8,16 +8,14 @@ export type SectionCardProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   title: string;
   description: string;
   image?: string;
-  imageAlt?: string;
-  onAccess?: MouseEventHandler<HTMLButtonElement>;
+  href: string;
 };
 
 export default function SectionCard({
   title,
   description,
   image,
-  imageAlt = "",
-  onAccess,
+  href,
   className,
   ...props
 }: SectionCardProps) {
@@ -33,13 +31,13 @@ export default function SectionCard({
         aria-hidden={image ? undefined : true}
         className="section-card__image-frame"
       >
-        {image && <img className="section-card__image" src={image} alt={imageAlt} />}
+        {image && <img className="section-card__image" src={image} alt="" />}
       </div>
 
       <AccessButton
         aria-label={`Enter ${title}`}
         className="section-card__access-button"
-        onClick={onAccess}
+        to={href}
       />
     </article>
   );

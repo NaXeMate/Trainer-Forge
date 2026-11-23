@@ -64,14 +64,13 @@ export default function SortOptions<Key extends string>({ groups, criteria, onCh
                     </label>
                     {selected && (
                       <div className="pokedex-sort__selection">
-                        <span
-                          className="pokedex-sort__priority"
-                          aria-label={`Priority ${index + 1}`}
-                        >{index + 1}</span>
+                        <span className="pokedex-sort__priority">
+                          <span className="visually-hidden">Priority </span>{index + 1}
+                        </span>
                         <button
                           type="button"
                           className="pokedex-sort__direction"
-                          aria-label={`${option.label}: ${directionLabel}. Change direction`}
+                          aria-label={`${directionText}, ${option.label}: ${directionLabel}. Change direction`}
                           title={`${directionLabel} · Change direction`}
                           onClick={() => toggleDirection(option.key)}
                         >

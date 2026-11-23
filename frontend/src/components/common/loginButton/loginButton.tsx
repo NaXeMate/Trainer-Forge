@@ -1,14 +1,14 @@
-import type { ButtonHTMLAttributes } from "react";
+import { Link, type LinkProps } from "react-router";
 
 import "./loginButton.css";
 
-export type LoginButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type">;
+export type LoginButtonProps = Omit<LinkProps, "children">;
 
 export default function LoginButton({ className, ...props }: LoginButtonProps) {
   const buttonClassName = ["login-button", className].filter(Boolean).join(" ");
 
   return (
-    <button {...props} className={buttonClassName} type="button">
+    <Link {...props} className={buttonClassName}>
       <svg
         aria-hidden="true"
         className="login-button__icon"
@@ -26,6 +26,6 @@ export default function LoginButton({ className, ...props }: LoginButtonProps) {
       </svg>
 
       <span className="login-button__label">LOGIN</span>
-    </button>
+    </Link>
   );
 }

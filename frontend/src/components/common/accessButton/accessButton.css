@@ -21,6 +21,8 @@
 
 .access-button:hover {
   background-color: var(--color-accent-hover);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
 }
 
 .access-button:active {

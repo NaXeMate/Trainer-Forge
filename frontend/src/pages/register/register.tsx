@@ -7,6 +7,7 @@ import PasswordStrength from "./passwordStrength";
 export default function Register() {
   const [password, setPassword] = useState("");
   const strengthId = useId();
+  const passwordLimitId = useId();
 
   return (
     <AuthForm mode="register" onReset={() => setPassword("")}>
@@ -20,8 +21,11 @@ export default function Register() {
           autoComplete="new-password"
           value={password}
           onChange={event => setPassword(event.currentTarget.value)}
-          aria-describedby={strengthId}
+          aria-describedby={`${passwordLimitId} ${strengthId}`}
         />
+        <span id={passwordLimitId} className="visually-hidden">
+          Use up to 72 UTF-8 bytes. Some characters use more than one byte.
+        </span>
         <PasswordStrength id={strengthId} password={password} />
       </div>
       <AuthField

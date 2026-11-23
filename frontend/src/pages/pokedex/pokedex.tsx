@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router";
 
 import pokedexIcon from "../../assets/brand/sections/pokedex_icon.png";
@@ -30,6 +30,7 @@ import {
 
 const POKEMON_PER_PAGE = 16;
 const EMPTY_POKEDEX_ENTRIES: PokedexEntry[] = [];
+const SORT_PANEL_ID = "pokedex-sort-panel";
 const POKEDEX_VIEW_STATE_KEY = "trainerforge:pokedex-view:";
 const POKEDEX_SORT_KEYS = new Set<string>(
   POKEDEX_SORT_GROUPS.flatMap(group => group.options.map(option => option.key)),
@@ -59,6 +60,7 @@ type PokedexLoadState =
 
 interface PokedexViewState {
   currentPage: number;
+  returnCardId: number | null;
   draftFilters: PokedexStatFilter[];
   appliedFilters: PokedexStatFilter[];
   draftTextFilters: PokedexTextFilters;
@@ -118,6 +120,10 @@ function readSavedViewState(entryKey: string): Partial<PokedexViewState> {
       state.currentPage = saved.currentPage;
     }
 
+    if (typeof saved.returnCardId === "number" && Number.isSafeInteger(saved.returnCardId) && saved.returnCardId > 0) {
+      state.returnCardId = saved.returnCardId;
+    }
+
     const draftFilters = readStatFilters(saved.draftFilters);
     const appliedFilters = readStatFilters(saved.appliedFilters);
     if (draftFilters) state.draftFilters = draftFilters;
@@ -156,6 +162,12 @@ export default function Pokedex() {
   const [typeFilterReset, setTypeFilterReset] = useState(0);
   const [sortCriteria, setSortCriteria] = useState<PokedexSortCriterion[]>(() => savedViewState.sortCriteria ?? []);
   const [sortOpen, setSortOpen] = useState(false);
+  const [nativeSortPanel] = useState(() =>
+    "popover" in HTMLElement.prototype && "popoverTargetElement" in HTMLButtonElement.prototype &&
+    CSS.supports("top", "anchor(bottom)") && CSS.supports("anchor-name", "--pokedex-sort"),
+  );
+  const returnCardId = useRef<number | null>(null);
+  const pendingCardFocus = useRef(savedViewState.returnCardId);
   const resultsRef = useRef<HTMLElement>(null);
   const sortContainerRef = useRef<HTMLDivElement>(null);
   const sortButtonRef = useRef<HTMLButtonElement>(null);
@@ -165,6 +177,7 @@ export default function Pokedex() {
         `${POKEDEX_VIEW_STATE_KEY}${entryKey}`,
         JSON.stringify({
           currentPage,
+          returnCardId: returnCardId.current,
           draftFilters,
           appliedFilters,
           draftTextFilters,
@@ -212,27 +225,40 @@ export default function Pokedex() {
     return () => controller.abort();
   }, [attempt, appliedFilters, appliedTypeFilters, appliedTextFilters]);
 
-  useEffect(() => {
-    if (!sortOpen) return;
+  useLayoutEffect(() => {
+    const cardId = pendingCardFocus.current;
+    if (cardId === undefined || loadState.status !== "success") return;
+    pendingCardFocus.current = undefined;
+    if (document.activeElement?.id === "main-content") {
+      document.getElementById(`pokedex-card-${cardId}`)?.focus();
+    }
+  }, [loadState.status]);
 
-    function closeOnOutsideClick(event: PointerEvent) {
+  useEffect(() => {
+    if (nativeSortPanel || !sortOpen) return;
+
+    function closeOnOutsideClick(event: MouseEvent) {
       if (!sortContainerRef.current?.contains(event.target as Node)) setSortOpen(false);
     }
     function closeOnEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !event.defaultPrevented) {
         setSortOpen(false);
         sortButtonRef.current?.focus();
       }
     }
-    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("click", closeOnOutsideClick);
     document.addEventListener("keydown", closeOnEscape);
     return () => {
-      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("click", closeOnOutsideClick);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [sortOpen]);
+  }, [nativeSortPanel, sortOpen]);
 
   function search() {
+    if (loadState.status === "loading") return;
+    if (document.activeElement?.matches(".pokedex-button--search")) {
+      resultsRef.current?.focus({ preventScroll: true });
+    }
     setLoadState({ status: "loading" });
     setCurrentPage(1);
     setAppliedFilters(draftFilters.map(filter => ({ ...filter })));
@@ -254,6 +280,7 @@ export default function Pokedex() {
   }
 
   function retry() {
+    resultsRef.current?.focus({ preventScroll: true });
     setLoadState({ status: "loading" });
     setAttempt((previous) => previous + 1);
   }
@@ -273,14 +300,14 @@ export default function Pokedex() {
     <div className="pokedex-page">
       <Header />
 
-      <main className="pokedex-page__main">
+      <main id="main-content" tabIndex={-1} className="pokedex-page__main" aria-labelledby="pokedex-title">
         <div className="pokedex-page__heading">
-          <h1 aria-label="Pokedex">
+          <h1 id="pokedex-title" aria-label="PokeDex">
             <button
               className="pokedex-page__reset"
               type="reset"
               form="pokedex-filters"
-              aria-label="Reset Pokedex search"
+              aria-label="PokeDex: reset search"
               title="Reset Pokedex search"
             >
               <img className="pokedex-page__logo" src={pokedexIcon} alt="" />
@@ -321,6 +348,7 @@ export default function Pokedex() {
                       name={name}
                       type="text"
                       placeholder={placeholder}
+                      aria-describedby={name === "generation" ? "pokedex-generation-help" : undefined}
                       autoComplete="off"
                       autoCapitalize="characters"
                       value={draftTextFilters[name]}
@@ -332,6 +360,9 @@ export default function Pokedex() {
                   </label>
                 )
               ))}
+              <span id="pokedex-generation-help" className="visually-hidden">
+                Enter a number from 1 to 9 or a Roman numeral from I to IX.
+              </span>
             </div>
 
             <div
@@ -375,7 +406,6 @@ export default function Pokedex() {
             className="pokedex-results"
             tabIndex={-1}
             aria-label="Pokémon species"
-            aria-busy={loadState.status === "loading"}
           >
             <div className="pokedex-results__toolbar">
               <div className="pokedex-sort" ref={sortContainerRef}>
@@ -384,30 +414,32 @@ export default function Pokedex() {
                   className="pokedex-button pokedex-button--sort"
                   type="button"
                   aria-expanded={sortOpen}
-                  aria-controls="pokedex-sort-panel"
-                  onClick={() => setSortOpen(previous => !previous)}
+                  aria-controls={SORT_PANEL_ID}
+                  popoverTarget={nativeSortPanel ? SORT_PANEL_ID : undefined}
+                  onClick={nativeSortPanel ? undefined : () => setSortOpen(previous => !previous)}
                 >
                   <span>SORT</span>
                   <img src={sortIcon} alt="" />
                 </button>
 
-                {sortOpen && (
-                  <div
-                    className="pokedex-sort__panel"
-                    id="pokedex-sort-panel"
-                    role="region"
-                    aria-label="Sort Pokémon"
-                  >
-                    <SortOptions
-                      groups={POKEDEX_SORT_GROUPS}
-                      criteria={sortCriteria}
-                      onChange={criteria => {
-                        setSortCriteria(criteria);
-                        setCurrentPage(1);
-                      }}
-                    />
-                  </div>
-                )}
+                <div
+                  className="pokedex-sort__panel"
+                  id={SORT_PANEL_ID}
+                  role="region"
+                  aria-label="Sort Pokémon"
+                  popover={nativeSortPanel ? "auto" : undefined}
+                  hidden={!nativeSortPanel && !sortOpen}
+                  onToggle={nativeSortPanel ? event => setSortOpen(event.newState === "open") : undefined}
+                >
+                  <SortOptions
+                    groups={POKEDEX_SORT_GROUPS}
+                    criteria={sortCriteria}
+                    onChange={criteria => {
+                      setSortCriteria(criteria);
+                      setCurrentPage(1);
+                    }}
+                  />
+                </div>
               </div>
             </div>
 
@@ -442,7 +474,7 @@ export default function Pokedex() {
                 <ul className="pokedex-results__grid">
                   {visibleEntries.map((pokemon) => (
                     <li key={pokemon.id} className="pokedex-results__slot">
-                      <PokedexCard pokemon={pokemon} />
+                      <PokedexCard pokemon={pokemon} onOpen={() => { returnCardId.current = pokemon.id; }} />
                     </li>
                   ))}
                 </ul>

@@ -1,14 +1,22 @@
+import { useLayoutEffect } from "react";
 import { Link } from "react-router";
+
+import { usePageTitle } from "../../routes/usePageTitle";
 
 import "./error.css";
 
 export default function ErrorPage() {
+  usePageTitle("Something went wrong");
+  useLayoutEffect(() => {
+    document.getElementById("main-content")?.focus({ preventScroll: true });
+  }, []);
+
   const handleRetry = () => {
     window.location.reload();
   };
 
   return (
-    <main className="error-page" aria-labelledby="error-page-title">
+    <main id="main-content" tabIndex={-1} className="error-page" aria-labelledby="error-page-title">
       <section className="error-page__panel">
         <p className="error-page__code" aria-hidden="true">
           500

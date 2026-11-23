@@ -1,14 +1,14 @@
-import type { ButtonHTMLAttributes } from "react";
+import { Link, type LinkProps } from "react-router";
 
 import "./accessButton.css";
 
-export type AccessButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "type">;
+export type AccessButtonProps = Omit<LinkProps, "children">;
 
 export default function AccessButton({ className, ...props }: AccessButtonProps) {
   const buttonClassName = ["access-button", className].filter(Boolean).join(" ");
 
   return (
-    <button {...props} className={buttonClassName} type="button">
+    <Link {...props} className={buttonClassName}>
       <span className="access-button__label">ENTER</span>
       <svg
         aria-hidden="true"
@@ -26,6 +26,6 @@ export default function AccessButton({ className, ...props }: AccessButtonProps)
           strokeWidth="1.5"
         />
       </svg>
-    </button>
+    </Link>
   );
 }
