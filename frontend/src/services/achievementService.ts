@@ -169,7 +169,7 @@ async function battleCandidates(event: BattleFinished, signal: AbortSignal) {
   const { player, opponent, opponentKey, pokedex } = event;
   const candidates: number[] = [];
 
-  if (opponentKey === "3" || opponentKey === "5") candidates.push(ids.risingVoltTackler);
+  if (opponentKey === "preset:LIKO" || opponentKey === "preset:ROD") candidates.push(ids.risingVoltTackler);
   if (event.result.confidencePercentage <= 10) candidates.push(ids.eiscuesHair);
 
   const playerMembers = player.members.filter(member => member !== null);

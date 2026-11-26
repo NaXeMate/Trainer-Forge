@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "name": "Liko",
+  "modality": "THEMED",
+  "gameId": 36,
+  "publicTeam": true,
+  "members": [
+    {
+      "pokedexId": 235,
+      "moves": ["Flower Trick", "Acrobatics", "Magical Leaf", "Quick Attack"],
+      "ability": "Overgrow",
+      "item": "Miracle Seed",
+      "statPoints": {
+        "hp": 0,
+        "attack": 32,
+        "defense": 0,
+        "special-attack": 0,
+        "special-defense": 2,
+        "speed": 32
+      },
+      "level": 90,
+      "nature": "Adamant",
+      "name": "Meowscarada"
+    },
+    {
+      "pokedexId": 241,
+      "moves": ["Confusion", "Heal Pulse", "Healing Wish", "Psycho Cut"],
+      "ability": "Healer",
+      "item": "Twisted Spoon",
+      "statPoints": {
+        "hp": 32,
+        "attack": 0,
+        "defense": 0,
+        "special-attack": 32,
+        "special-defense": 2,
+        "speed": 0
+      },
+      "level": 70,
+      "nature": "Modest",
+      "name": "Hatterene"
+    },
+    {
+      "pokedexId": 242,
+      "moves": ["Tera Starstorm", "Protect", "Rapid Spin", "Ancient Power"],
+      "ability": "Tera-Shift",
+      "item": "Life Orb",
+      "statPoints": {
+        "hp": 0,
+        "attack": 32,
+        "defense": 2,
+        "special-attack": 0,
+        "special-defense": 32,
+        "speed": 0
+      },
+      "level": 85,
+      "nature": "Relaxed",
+      "name": "Terapagos"
+    },
+    {
+      "pokedexId": 244,
+      "moves": ["Clear Smog", "Armor Cannon", "Take Down", "Fire Spin"],
+      "ability": "Flash-Fire",
+      "item": "Charcoal",
+      "statPoints": {
+        "hp": 0,
+        "attack": 2,
+        "defense": 0,
+        "special-attack": 32,
+        "special-defense": 0,
+        "speed": 32
+      },
+      "level": 75,
+      "nature": "Hardy",
+      "name": "Armarouge"
+    },
+    null,
+    null
+  ]
+}

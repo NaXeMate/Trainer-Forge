@@ -37,9 +37,6 @@ export type BattleResult = {
 
 type EligibleTeams = { own: SavedTeam[]; demo: SavedTeam[] };
 
-// Public seeded teams shown as P2 opponents.
-const demoOwners = new Map([[1, "red"], [3, "liko"], [5, "rod"]]);
-
 function toLineup(draft: Draft): ApiLineup {
   return {
     ...draft,
@@ -97,7 +94,7 @@ export async function getEligibleTeams(username: string, token: string, signal: 
   const teams = await apiRequest<SavedTeam[]>("GET", "/simulator/available-teams", undefined, signal, token);
   return {
     own: teams.filter(team => team.trainerUsername === username),
-    demo: teams.filter(team => !team.hidden && team.trainerUsername !== username && demoOwners.get(team.id) === team.trainerUsername),
+    demo: teams.filter(team => !team.hidden && team.trainerUsername !== username && team.id === 1 && team.trainerUsername === "red"),
   };
 }
 

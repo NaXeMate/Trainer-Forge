@@ -1,9 +1,12 @@
-import { sideLabels, type Side } from "./sides";
+import { useId, type ReactNode, type Ref } from "react";
+
+import "./teamPicker.css";
 
 type TeamChoice = { key: string; name: string };
 
 type TeamPickerProps<Choice extends TeamChoice> = {
-  side: Side;
+  dialogRef: Ref<HTMLDialogElement>;
+  title: ReactNode;
   groups: { title: string; choices: Choice[] }[];
   currentKey?: string;
   oppositeKey?: string;
@@ -13,7 +16,8 @@ type TeamPickerProps<Choice extends TeamChoice> = {
 };
 
 export default function TeamPicker<Choice extends TeamChoice>({
-  side,
+  dialogRef,
+  title,
   groups,
   currentKey,
   oppositeKey,
@@ -21,15 +25,25 @@ export default function TeamPicker<Choice extends TeamChoice>({
   onChoose,
   onCancel,
 }: TeamPickerProps<Choice>) {
+  const titleId = useId();
+
   return (
-    <>
-      <h2 id="simulator-picker-title" tabIndex={-1}>Choose team for {sideLabels[side]}</h2>
+    <dialog
+      ref={dialogRef}
+      className="team-picker"
+      aria-labelledby={titleId}
+      onCancel={event => {
+        event.preventDefault();
+        onCancel();
+      }}
+    >
+      <h2 id={titleId} tabIndex={-1}>{title}</h2>
 
       {groups.map(({ title, choices }) => {
         if (choices.length === 0) return null;
 
         return (
-          <section key={title} className="simulator-picker__group">
+          <section key={title} className="team-picker__group">
             <h3>{title}</h3>
             <ul>
               {choices.map(choice => {
@@ -57,8 +71,8 @@ export default function TeamPicker<Choice extends TeamChoice>({
         event.preventDefault();
         onCancel();
       }}>
-        <button className="simulator-picker__cancel" type="submit">Cancel</button>
+        <button className="team-picker__cancel" type="submit">Cancel</button>
       </form>
-    </>
+    </dialog>
   );
 }

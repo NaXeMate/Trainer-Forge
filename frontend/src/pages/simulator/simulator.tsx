@@ -2,8 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref 
 import { Link, useLocation, useSearchParams } from "react-router";
 
 import simulatorIcon from "../../assets/brand/sections/simulator_icon.png";
+import TeamPanel, { type PanelOutcome } from "../../components/common/teamPanel";
+import TeamPicker from "../../components/common/teamPicker";
 import Header from "../../components/layout/header";
 import Footer from "../../components/layout/footer";
+import { gameCatalogue, teamNatures } from "../../constants/teamCatalogue";
 import { useAuth } from "../../context/useAuth";
 import { useSessionTeamDraft, useSessionTeamDraftRevision } from "../../hooks/useSessionTeamDraft";
 import { achievementNotice, checkAchievements } from "../../services/achievementService";
@@ -19,16 +22,12 @@ import {
   type SavedTeam,
 } from "../../services/teamService";
 import type { PokedexEntry } from "../../types/pokedexTypes";
-import { commonMonotypeTypes, incompleteSlot, type Draft } from "../../utils/teamDraft";
-
-
-import { loadPresetTeams, type PresetTeam } from "./presetTeams";
-import { sideLabels, type Side } from "./sides";
-import TeamPanel, { type PanelOutcome } from "./teamPanel";
-import TeamPicker from "./teamPicker";
+import { commonMonotypeTypes, incompleteSlot, readTeamFile, type Draft } from "../../utils/teamDraft";
 
 import "./simulator.css";
 
+type Side = "one" | "two";
+type PresetTeam = { key: `preset:${string}`; name: string; draft: Draft };
 type Choice = { key: "draft"; name: string } | { key: string; team: SavedTeam; name: string } | PresetTeam;
 type Detail = { team: CompleteTeam } | { error: string };
 type Catalogue = {
@@ -41,7 +40,38 @@ type BattleState = { key: string; result: BattleResult; achievementStatus?: stri
 
 const otherSide: Record<Side, Side> = { one: "two", two: "one" };
 const sides: Side[] = ["one", "two"];
+const sideLabels: Record<Side, string> = {
+  one: "P1 (Player)",
+  two: "P2 (AI)",
+};
 const scoreDifferenceFormat = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 2 });
+
+const legacyPresetKeys = new Map<string, PresetTeam["key"]>([
+  ["3", "preset:LIKO"],
+  ["5", "preset:ROD"],
+]);
+
+const formerDemoKeys = new Set(legacyPresetKeys.values());
+const presetTeamFiles = import.meta.glob<unknown>("./preset-teams/*.json", { eager: true, import: "default" });
+
+function loadPresetTeams(pokedex: Map<number, PokedexEntry>): PresetTeam[] {
+  const presets = Object.entries(presetTeamFiles).flatMap(([path, data]): PresetTeam[] => {
+    const filename = path.slice("./preset-teams/".length);
+    try {
+      const { draft } = readTeamFile(data, { pokedex, games: gameCatalogue, natures: teamNatures });
+      if (!draft.name.trim() || !draft.members.some(Boolean) || incompleteSlot(draft) !== -1) {
+        throw new Error("Preset teams need a name and at least one Pokémon, with an ability and a first move in each occupied slot.");
+      }
+      return [{ key: `preset:${filename.slice(0, -".json".length)}`, name: draft.name, draft }];
+    } catch (error) {
+      console.error(`Could not load preset team ${filename}.`, error);
+      return [];
+    }
+  });
+
+  // Preserve the former demo teams' precedence in the P2 picker and default selection.
+  return presets.sort((left, right) => Number(formerDemoKeys.has(right.key)) - Number(formerDemoKeys.has(left.key)));
+}
 
 function BattleButton({ onBattle, buttonRef }: { onBattle?: () => void; buttonRef?: Ref<HTMLButtonElement> }) {
   return (
@@ -61,8 +91,9 @@ function BattleButton({ onBattle, buttonRef }: { onBattle?: () => void; buttonRe
 function EmptyArena({ children }: { children: ReactNode }) {
   return (
     <>
-      <TeamPanel side="one" />
-      <TeamPanel side="two" />
+      {sides.map(side => (
+        <TeamPanel key={side} sideLabel={sideLabels[side]} className={`simulator-arena__team--${side}`} />
+      ))}
       <div className="simulator-arena__battle"><BattleButton />{children}</div>
     </>
   );
@@ -178,11 +209,16 @@ function Matchup({ token, catalogue, initialStart }: {
   const uptime = useRef<MatchupMeasurement | null>(null);
 
   const own = choices(catalogue.own);
-  const opponents = [...choices(catalogue.demo), ...catalogue.presets];
+  const ownedPresetKeys = new Set(own.map(team => legacyPresetKeys.get(team.key)));
+  const presets = catalogue.presets.filter(team => !ownedPresetKeys.has(team.key));
+  const opponents = [...choices(catalogue.demo), ...presets];
   const local: Choice[] = working ? [{ key: "draft", name: working.draft.name.trim() || "Unnamed team" }] : [];
   const options = { one: [...own, ...local], two: [...own, ...local, ...opponents] };
   const requestedOne = requestedChoice(params, "one");
-  const requestedTwo = requestedChoice(params, "two");
+  const requestedP2 = requestedChoice(params, "two");
+  const requestedTwo = requestedP2 && !own.some(team => team.key === requestedP2)
+    ? legacyPresetKeys.get(requestedP2) ?? requestedP2
+    : requestedP2;
   const one = requestedOne ? options.one.find(team => team.key === requestedOne)
     : options.one.find(team => team.key !== requestedTwo);
   const two = requestedTwo ? options.two.find(team => team.key === requestedTwo && team.key !== one?.key)
@@ -321,7 +357,7 @@ function Matchup({ token, catalogue, initialStart }: {
           result,
           player: left.draft,
           opponent: right.draft,
-          opponentKey: two.key,
+          opponentKey: legacyPresetKeys.get(two.key) ?? two.key,
           pokedex: catalogue.pokedex,
         }, token, signal);
         status = achievementNotice(unlocked);
@@ -353,6 +389,7 @@ function Matchup({ token, catalogue, initialStart }: {
   return (
     <>
       {match.map(({ side, choice, draft }) => {
+        const roster = draft?.members.map(member => member ? catalogue.pokedex.get(member.pokedexId) : undefined);
         let edit: string | undefined;
         if (choice?.key === "draft") edit = "/teams";
         else if (choice && "team" in choice && catalogue.own.some(team => team.id === choice.team.id)) {
@@ -360,10 +397,10 @@ function Matchup({ token, catalogue, initialStart }: {
         }
         return <TeamPanel
           key={side}
-          side={side}
+          sideLabel={sideLabels[side]}
+          className={`simulator-arena__team--${side}`}
           name={draft?.name || choice?.name}
-          draft={draft}
-          pokedex={catalogue.pokedex}
+          roster={roster}
           edit={edit}
           outcome={panelOutcome(result, side)}
           score={side === "one" ? result?.teamOneScore : result?.teamTwoScore}
@@ -408,25 +445,16 @@ function Matchup({ token, catalogue, initialStart }: {
         {achievementMessage && <p className="simulator-arena__status" aria-hidden="true">{achievementMessage}</p>}
         {activeBattle && "error" in activeBattle && <p className="simulator-arena__error" role="alert">{activeBattle.error}</p>}
       </div>
-      <dialog
-        ref={picker}
-        className="simulator-picker"
-        aria-labelledby="simulator-picker-title"
-        onCancel={event => {
-          event.preventDefault();
-          closeTeamPicker();
-        }}
-      >
-        <TeamPicker
-          side={pickerSide}
-          groups={groups}
-          currentKey={selected[pickerSide]?.key}
-          oppositeKey={selected[otherSide[pickerSide]]?.key}
-          canSwap={choice => canSwap(choice, pickerSide)}
-          onChoose={choose}
-          onCancel={closeTeamPicker}
-        />
-      </dialog>
+      <TeamPicker
+        dialogRef={picker}
+        title={<>Choose team for {sideLabels[pickerSide]}</>}
+        groups={groups}
+        currentKey={selected[pickerSide]?.key}
+        oppositeKey={selected[otherSide[pickerSide]]?.key}
+        canSwap={choice => canSwap(choice, pickerSide)}
+        onChoose={choose}
+        onCancel={closeTeamPicker}
+      />
     </>
   );
 }
