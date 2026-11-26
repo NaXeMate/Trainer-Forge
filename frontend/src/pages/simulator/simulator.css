@@ -14,8 +14,7 @@
   display: grid;
   flex: 1 0 auto;
   place-items: center;
-  min-height: 50.375rem;
-  padding: var(--space-12) var(--content-gutter);
+  padding: var(--space-10) var(--content-gutter);
 }
 
 .simulator-arena {
@@ -57,7 +56,13 @@
   font-weight: var(--font-weight-bold);
 }
 
-.simulator-team__outcome--win { color: var(--color-status-success); }
+.simulator-team__outcome--win {
+  color: color-mix(in srgb, var(--color-status-success) 55%, var(--color-body-text));
+}
+.simulator-team__outcome--win,
+.simulator-team__outcome--loss {
+  text-transform: uppercase;
+}
 .simulator-team__outcome--loss { color: var(--color-status-error); }
 .simulator-team__outcome--draw { color: var(--color-secondary-text); }
 
@@ -70,10 +75,13 @@
   aspect-ratio: 350 / 254;
   padding: var(--space-2);
   overflow: hidden;
+  border: var(--border-width-thick) solid transparent;
   border-radius: var(--radius-card);
   background: var(--color-glass-tint);
   transition: background var(--duration-fast), box-shadow var(--duration-fast);
 }
+
+.simulator-team__roster--winner { border-color: var(--color-status-success); }
 
 .simulator-team__roster:hover:not(:disabled) {
   background: color-mix(in srgb, var(--color-glass-tint-base) 30%, transparent);
@@ -111,11 +119,32 @@
   line-height: var(--line-height-label);
 }
 
+.simulator-team__name-and-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.simulator-team__name,
+.simulator-team__score,
+.simulator-arena__difference {
+  color: var(--color-body-text);
+  color: light-dark(#000, var(--color-body-text));
+}
+
 .simulator-team__name {
-  color: var(--color-secondary-text);
   font-size: var(--font-size-section);
   line-height: var(--line-height-label);
   overflow-wrap: anywhere;
+}
+
+.simulator-team__score {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .simulator-team__edit {
@@ -214,11 +243,6 @@
 }
 
 @media (max-width: 48rem) {
-  .simulator-page__main {
-    min-height: auto;
-    padding-block: var(--space-12);
-  }
-
   .simulator-arena {
     grid-template:
       "title title" auto
@@ -229,6 +253,7 @@
   }
 
   .simulator-team__name { font-size: var(--font-size-md); }
+  .simulator-team__score { font-size: var(--font-size-sm); }
   .simulator-team__edit { font-size: var(--font-size-sm); }
   .simulator-arena__start { max-width: 10rem; }
 }

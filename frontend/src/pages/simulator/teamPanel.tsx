@@ -10,25 +10,29 @@ export type PanelOutcome = "win" | "loss" | "draw";
 
 const emptySlots = Array.from({ length: TEAM_SIZE }, () => null);
 
-export default function TeamPanel({ side, name = "No team selected", draft, pokedex, edit, outcome, onChoose }: {
+export default function TeamPanel({ side, name = "No team selected", draft, pokedex, edit, outcome, score, onChoose }: {
   side: Side;
   name?: string;
   draft?: Draft;
   pokedex?: Map<number, PokedexEntry>;
   edit?: string;
   outcome?: PanelOutcome;
+  score?: number;
   onChoose?: (trigger: HTMLButtonElement) => void;
 }) {
   const rosterId = useId();
   const roster = (draft?.members ?? emptySlots).map(member => member ? pokedex?.get(member.pokedexId) : undefined);
   const members = roster.flatMap((pokemon, index) => pokemon ? [`slot ${index + 1}: ${pokemon.name}`] : []);
   const sideLabel = sideLabels[side];
-  const resultLabel = outcome === "win" ? "Victory" : outcome === "loss" ? "Defeat" : "Draw";
+  const resultLabel = outcome === "win" ? "Victory!" : outcome === "loss" ? "Defeat" : "Draw";
+  const rosterClass = outcome === "win"
+    ? "simulator-team__roster simulator-team__roster--winner"
+    : "simulator-team__roster";
   return (
     <section className={`simulator-team simulator-team--${side}`} aria-label={sideLabel}>
       {outcome && <p className={`simulator-team__outcome simulator-team__outcome--${outcome}`}>{resultLabel}</p>}
       <button
-        className="simulator-team__roster"
+        className={rosterClass}
         type="button"
         aria-label={`Choose team for ${sideLabel}: ${name}`}
         aria-haspopup={onChoose ? "dialog" : undefined}
@@ -48,7 +52,14 @@ export default function TeamPanel({ side, name = "No team selected", draft, poke
       )}
       <div className="simulator-team__identity">
         <p className="simulator-team__role">{sideLabel}</p>
-        <h2 className="simulator-team__name">{name}</h2>
+        <div className="simulator-team__name-and-score">
+          <h2 className="simulator-team__name">{name}</h2>
+          {score !== undefined && (
+            <p className="simulator-team__score">
+              <span className="visually-hidden">Battle score: </span>{score.toFixed(2)}
+            </p>
+          )}
+        </div>
       </div>
       {edit && <Link
         className="simulator-team__edit"

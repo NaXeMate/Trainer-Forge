@@ -41,6 +41,7 @@ type BattleState = { key: string; result: BattleResult; achievementStatus?: stri
 
 const otherSide: Record<Side, Side> = { one: "two", two: "one" };
 const sides: Side[] = ["one", "two"];
+const scoreDifferenceFormat = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 2 });
 
 function BattleButton({ onBattle, buttonRef }: { onBattle?: () => void; buttonRef?: Ref<HTMLButtonElement> }) {
   return (
@@ -365,6 +366,7 @@ function Matchup({ token, catalogue, initialStart }: {
           pokedex={catalogue.pokedex}
           edit={edit}
           outcome={panelOutcome(result, side)}
+          score={side === "one" ? result?.teamOneScore : result?.teamTwoScore}
           onChoose={!pending && options[side].length ? trigger => {
             pickerTrigger.current = trigger;
             setActivePicker(side);
@@ -375,6 +377,11 @@ function Matchup({ token, catalogue, initialStart }: {
         <span className="visually-hidden" role="status">{battleMessage}</span>
         <span className="visually-hidden" role="status">{achievementMessage}</span>
         <BattleButton buttonRef={battleButton} onBattle={ready && !pending ? startBattle : undefined} />
+        {result && (
+          <p className="simulator-arena__difference">
+            Score difference: <strong>{scoreDifferenceFormat.format(result.confidencePercentage / 100)}</strong>
+          </p>
+        )}
         {!options.one.length && <Link to="/teams">Create or load a team</Link>}
         {hint && <p className="simulator-arena__status" aria-hidden={battleMessage === hint || undefined}>{hint}</p>}
         {!storageAvailable && (one?.key === "draft" || two?.key === "draft") && <p className="simulator-arena__status">
@@ -398,7 +405,6 @@ function Matchup({ token, catalogue, initialStart }: {
         </p>}
         {loadingMatch && <p aria-hidden="true">Loading Pokémon…</p>}
         {pending && !result && <p aria-hidden="true">Simulating battle…</p>}
-        {result && <p className="simulator-arena__status" aria-hidden="true">{result.summary}</p>}
         {achievementMessage && <p className="simulator-arena__status" aria-hidden="true">{achievementMessage}</p>}
         {activeBattle && "error" in activeBattle && <p className="simulator-arena__error" role="alert">{activeBattle.error}</p>}
       </div>
