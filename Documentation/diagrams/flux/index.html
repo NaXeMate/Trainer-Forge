@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainerForge · Diagrama de actividades</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./diagram.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al diagrama</a>
+<div class="wrap" id="inicio">
+<header>
+  <p class="brand">TrainerForge</p>
+  <h1>Diagrama de actividades</h1>
+  <p class="scope">UML · Flujos del modelo Java y de la API</p>
+</header>
+<nav aria-label="Actividades del diagrama">
+  <a href="#vista-global">Vista global</a>
+  <a href="#acceso">Acceso y registro</a>
+  <a href="#pokedex">Pokédex pública</a>
+  <a href="#cuenta">Perfil, logros y juegos</a>
+  <a href="#equipos">Gestión de equipos</a>
+  <a href="#combate">Simulador de combates</a>
+</nav>
+<aside class="reading-key" aria-label="Leyenda UML">
+  <ul class="symbols">
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><circle class="activity-dot" cx="18" cy="12" r="5"/></svg> Inicio</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><circle class="shape" cx="18" cy="12" r="8"/><circle class="activity-dot" cx="18" cy="12" r="4"/></svg> Fin</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><rect class="shape" x="3" y="4" width="30" height="16" rx="4"/></svg> Acción</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="shape" d="M18 3 32 12 18 21 4 12Z"/></svg> Decisión o unión de alternativas</li>
+    <li><code>[condición]</code> Guarda de una rama</li>
+  </ul>
+  <p>En la vista global, selecciona una acción ramificada para abrir su actividad. Cada actividad incluye una versión en texto y enlaces a su código.</p>
+</aside>
+<main id="contenido">
+<section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
+  <div class="global-header">
+    <h2 id="heading-vista-global">Vista global</h2>
+    <div class="global-controls" role="group" aria-label="Controles de la vista global" hidden>
+      <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+      <output aria-label="Nivel de zoom"></output>
+      <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+      <button type="button" data-zoom="fit">Encajar</button>
+      <button type="button" data-zoom="actual">100 %</button>
+      <button type="button" data-download="trainerforge-actividades.png">Descargar PNG</button>
+    </div>
+  </div>
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del flujo general">
+<svg id="global-svg" width="1240" height="845" viewBox="0 0 1240 845" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="global-title" aria-describedby="global-desc">
+  <title id="global-title">Vista global de TrainerForge</title>
+  <desc id="global-desc">La Pokédex es pública. Para entrar al área privada se requiere una sesión. Desde ella puedes consultar la cuenta, gestionar equipos o simular un combate.</desc>
+  <defs><marker id="global-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M235,730 L235,778" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,754 L620,778" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M1005,730 L1005,778" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,50 L620,78" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,132 L620,168" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M492,209 L282,209" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M163,241 L163,279" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,250 L620,296" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M741,336 L912,336" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,376 L620,444" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M1020,368 L1020,417" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M902,455 L631,455" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M1020,493 L1020,528" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,466 L620,517" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M488,558 L243,558 Q235,558 235,566 L235,664" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M620,599 L620,664" marker-end="url(#global-arrow)"/>
+  <path class="control-flow" d="M752,558 L997,558 Q1005,558 1005,566 L1005,664" marker-end="url(#global-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="620" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="504" y="78" width="232" height="54" rx="8"/><text class="node-name" x="620" y="105">Abrir TrainerForge</text></g>
+  <g class="node decision"><polygon class="shape" points="620,168 748,209 620,250 492,209"/><text class="node-name" x="620" y="209">¿Qué área eliges?</text></g>
+  <a class="node action" href="#pokedex" aria-label="Ver actividad Explorar la Pokédex"><rect class="shape" x="44" y="177" width="238" height="64" rx="8"/><text class="node-name" x="163" y="200">Explorar la Pokédex</text><text class="node-detail" x="163" y="223">Pokedex · PokemonType</text><path class="rake" transform="translate(262 227)" d="M0 -7V0 M-7 5V0H7V5 M0 0V5"/></a>
+  <g class="node end"><circle class="shape" cx="163" cy="293" r="14"/><circle class="activity-dot" cx="163" cy="293" r="8"/></g>
+  <g class="node decision"><polygon class="shape" points="620,296 741,336 620,376 499,336"/><text class="node-name" x="620" y="336">¿Sesión activa?</text></g>
+  <a class="node action" href="#acceso" aria-label="Ver actividad Acceder a la cuenta"><rect class="shape" x="912" y="304" width="216" height="64" rx="8"/><text class="node-name" x="1020" y="327">Acceder a la cuenta</text><text class="node-detail" x="1020" y="350">Trainer · JWT</text><path class="rake" transform="translate(1108 354)" d="M0 -7V0 M-7 5V0H7V5 M0 0V5"/></a>
+  <g class="node decision"><polygon class="shape" points="1020,417 1138,455 1020,493 902,455"/><text class="node-name" x="1020" y="455">¿Acceso concedido?</text></g>
+  <g class="node end"><circle class="shape" cx="1020" cy="542" r="14"/><circle class="activity-dot" cx="1020" cy="542" r="8"/></g>
+  <g class="node merge"><polygon class="shape" points="620,444 631,455 620,466 609,455"/></g>
+  <g class="node decision"><polygon class="shape" points="620,517 752,558 620,599 488,558"/><text class="node-name" x="620" y="558">¿Qué quieres hacer?</text></g>
+  <a class="node action" href="#cuenta" aria-label="Ver actividad Consultar la cuenta"><rect class="shape" x="105" y="664" width="260" height="66" rx="8"/><text class="node-name" x="235" y="688">Consultar la cuenta</text><text class="node-detail" x="235" y="711">Perfil · logros · juegos</text><path class="rake" transform="translate(345 716)" d="M0 -7V0 M-7 5V0H7V5 M0 0V5"/></a>
+  <a class="node action focal" href="#combate" aria-label="Ver actividad Simular un combate">
+    <rect class="shape" x="417" y="664" width="406" height="90" rx="8"/>
+    <text class="node-name" x="620" y="693">Simular un combate</text>
+    <text class="node-detail" x="620" y="723">Team · Pokemon · TypeEffectiveness</text>
+    <path class="rake" transform="translate(799 735)" d="M0 -7V0 M-7 5V0H7V5 M0 0V5"/>
+  </a>
+  <a class="node action" href="#equipos" aria-label="Ver actividad Gestionar equipos"><rect class="shape" x="878" y="664" width="255" height="66" rx="8"/><text class="node-name" x="1005" y="688">Gestionar equipos</text><text class="node-detail" x="1005" y="711">Team · PokemonTeam</text><path class="rake" transform="translate(1112 716)" d="M0 -7V0 M-7 5V0H7V5 M0 0V5"/></a>
+  <g class="node end"><circle class="shape" cx="235" cy="792" r="14"/><circle class="activity-dot" cx="235" cy="792" r="8"/></g>
+  <g class="node end"><circle class="shape" cx="620" cy="792" r="14"/><circle class="activity-dot" cx="620" cy="792" r="8"/></g>
+  <g class="node end"><circle class="shape" cx="1005" cy="792" r="14"/><circle class="activity-dot" cx="1005" cy="792" r="8"/></g>
+  <text class="guard" x="387" y="182" text-anchor="middle">[Pokédex pública]</text>
+  <text class="guard" x="634" y="270" text-anchor="start">[área privada]</text>
+  <text class="guard" x="823" y="321" text-anchor="middle">[no]</text>
+  <text class="guard" x="634" y="395" text-anchor="start">[sí]</text>
+  <text class="guard" x="804" y="440" text-anchor="middle">[sí]</text>
+  <text class="guard" x="1035" y="514" text-anchor="start">[no]</text>
+  <text class="guard" x="353" y="543" text-anchor="middle">[perfil, logros o juegos]</text>
+  <text class="guard" x="634" y="632" text-anchor="start">[simulador]</text>
+  <text class="guard" x="871" y="543" text-anchor="middle">[equipos]</text>
+</svg>
+  </div>
+  <p class="note" id="global-hint" hidden>Al ampliar puedes arrastrar el lienzo o recorrerlo con las flechas del teclado cuando está enfocado.</p>
+  <p class="note" id="download-status" role="status"></p>
+  <details>
+    <summary>Leer el flujo general</summary>
+    <ol class="steps">
+      <li>Al abrir TrainerForge, puedes <a href="#pokedex">explorar la Pokédex pública</a> o entrar en el área privada.</li>
+      <li>Para entrar en el área privada necesitas una sesión. Si aún no tienes una, puedes <a href="#acceso">identificarte o registrarte</a>. Si no obtienes acceso, finaliza ese recorrido.</li>
+      <li>Con una sesión activa, puedes <a href="#cuenta">consultar la cuenta</a>, <a href="#equipos">gestionar equipos</a> o <a href="#combate">simular un combate</a>.</li>
+    </ol>
+  </details>
+</section>
+<section class="chapter" id="acceso" aria-labelledby="heading-acceso">
+  <h2 id="heading-acceso">Acceso y registro</h2>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Registro e inicio de sesión">
+<svg width="1240" height="708" viewBox="0 0 1240 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sesion-title" aria-describedby="sesion-desc">
+  <title id="sesion-title">Registro e inicio de sesión</title>
+  <desc id="sesion-desc">Las credenciales existentes o un nuevo Trainer pueden dar lugar a un JWT. Los datos rechazados devuelven un error y permiten volver a intentarlo.</desc>
+  <defs><marker id="sesion-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M620,50 L620,97" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M495,137 L358,137 Q350,137 350,145 L350,218" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M745,137 L882,137 Q890,137 890,145 L890,218" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M350,282 L350,335" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M890,282 L890,335" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M230,376 L168,376" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M1001,376 L1072,376" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M105,403 L105,453" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M1135,403 L1135,453" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M350,417 L350,485 Q350,493 358,493 L609,493" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M890,417 L890,485 Q890,493 882,493 L631,493" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M620,504 L620,543" marker-end="url(#sesion-arrow)"/>
+  <path class="control-flow" d="M620,603 L620,643" marker-end="url(#sesion-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="620" cy="42" r="8"/></g>
+  <g class="node decision"><polygon class="shape" points="620,97 745,137 620,177 495,137"/><text class="node-name" x="620" y="137">¿Tiene una cuenta?</text></g>
+  <g class="node action"><rect class="shape" x="225" y="218" width="250" height="64" rx="8"/><text class="node-name" x="350" y="241">Enviar credenciales</text><text class="node-detail" x="350" y="264">POST /api/auth/login</text></g>
+  <g class="node action"><rect class="shape" x="765" y="218" width="250" height="64" rx="8"/><text class="node-name" x="890" y="241">Enviar datos de registro</text><text class="node-detail" x="890" y="264">POST /api/auth/register</text></g>
+  <g class="node decision"><polygon class="shape" points="350,335 470,376 350,417 230,376"/><text class="node-name" x="350" y="376">¿Credenciales válidas?</text></g>
+  <g class="node decision"><polygon class="shape" points="890,335 1001,376 890,417 779,376"/><text class="node-name" x="890" y="376">¿Registro válido?</text></g>
+  <g class="node action"><rect class="shape" x="42" y="349" width="126" height="54" rx="8"/><text class="node-name" x="105" y="376">Mostrar error</text></g>
+  <g class="node action"><rect class="shape" x="1072" y="349" width="126" height="54" rx="8"/><text class="node-name" x="1135" y="376">Mostrar error</text></g>
+  <g class="node end"><circle class="shape" cx="105" cy="467" r="14"/><circle class="activity-dot" cx="105" cy="467" r="8"/></g>
+  <g class="node end"><circle class="shape" cx="1135" cy="467" r="14"/><circle class="activity-dot" cx="1135" cy="467" r="8"/></g>
+  <g class="node merge"><polygon class="shape" points="620,482 631,493 620,504 609,493"/></g>
+  <g class="node action focal"><rect class="shape" x="490" y="543" width="260" height="60" rx="8"/><text class="node-name" x="620" y="564">Devolver JWT y usuario</text><text class="node-detail" x="620" y="587">Trainer</text></g>
+  <g class="node end"><circle class="shape" cx="620" cy="657" r="14"/><circle class="activity-dot" cx="620" cy="657" r="8"/></g>
+  <text class="guard" x="424" y="120" text-anchor="middle">[sí]</text>
+  <text class="guard" x="818" y="120" text-anchor="middle">[no]</text>
+  <text class="guard" x="196" y="361" text-anchor="middle">[no]</text>
+  <text class="guard" x="1049" y="361" text-anchor="middle">[no]</text>
+  <text class="guard" x="365" y="449" text-anchor="start">[sí]</text>
+  <text class="guard" x="905" y="449" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/AuthController.java">AuthController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Trainer.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Registro e inicio de sesión</summary>
+    <ol class="steps">
+    <li>Si ya tiene cuenta, el entrenador envía sus credenciales. Si se registra, el backend valida los datos y crea el <code>Trainer</code>.</li>
+    <li>El servidor genera un JWT al iniciar sesión o completar el registro. Si falla la autenticación o el alta, devuelve un error que permite corregir los datos.</li>
+    <li>Cerrar sesión elimina la sesión en el cliente.</li>
+    </ol>
+  </details>
+</section>
+<section class="chapter" id="pokedex" aria-labelledby="heading-pokedex">
+  <h2 id="heading-pokedex">Pokédex pública</h2>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Consulta de la Pokédex">
+<svg width="1120" height="624" viewBox="0 0 1120 624" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="consulta-pokedex-title" aria-describedby="consulta-pokedex-desc">
+  <title id="consulta-pokedex-title">Consulta de la Pokédex</title>
+  <desc id="consulta-pokedex-desc">El usuario puede listar y filtrar especies sin sesión. Si hay coincidencias, selecciona una especie y consulta su ficha de Pokédex.</desc>
+  <defs><marker id="consulta-pokedex-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M420,50 L420,92" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M420,158 L420,208" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M552,249 L743,249" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M420,290 L420,347" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M873,278 L873,328" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M420,407 L420,457" marker-end="url(#consulta-pokedex-arrow)"/>
+  <path class="control-flow" d="M420,523 L420,566" marker-end="url(#consulta-pokedex-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="420" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="279" y="92" width="282" height="66" rx="8"/><text class="node-name" x="420" y="116">Buscar o filtrar especies</text><text class="node-detail" x="420" y="139">GET /api/pokedex · Pokedex</text></g>
+  <g class="node decision"><polygon class="shape" points="420,208 552,249 420,290 288,249"/><text class="node-name" x="420" y="249">¿Hay coincidencias?</text></g>
+  <g class="node action"><rect class="shape" x="743" y="220" width="260" height="58" rx="8"/><text class="node-name" x="873" y="249">Mostrar lista vacía</text></g>
+  <g class="node end"><circle class="shape" cx="873" cy="342" r="14"/><circle class="activity-dot" cx="873" cy="342" r="8"/></g>
+  <g class="node action"><rect class="shape" x="297" y="347" width="246" height="60" rx="8"/><text class="node-name" x="420" y="377">Seleccionar una especie</text></g>
+  <g class="node action focal"><rect class="shape" x="281" y="457" width="278" height="66" rx="8"/><text class="node-name" x="420" y="481">Mostrar la ficha de especie</text><text class="node-detail" x="420" y="504">Pokedex · Ability · PokemonType</text></g>
+  <g class="node end"><circle class="shape" cx="420" cy="580" r="14"/><circle class="activity-dot" cx="420" cy="580" r="8"/></g>
+  <text class="guard" x="647" y="234" text-anchor="middle">[no]</text>
+  <text class="guard" x="436" y="315" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/PokedexController.java">PokedexController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokedex.java">Pokedex.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Consulta de la Pokédex</summary>
+    <ol class="steps">
+    <li>Consulta el catálogo con o sin filtros, como tipo, generación o región. Si no hay coincidencias, el usuario puede ajustar la búsqueda.</li>
+    <li>Al elegir un resultado, el cliente consulta la especie por ID y muestra sus datos, incluidos tipos, habilidades y estadísticas base.</li>
+    </ol>
+  </details>
+</section>
+<section class="chapter" id="cuenta" aria-labelledby="heading-cuenta">
+  <h2 id="heading-cuenta">Perfil, logros y juegos</h2>
+  <h3 class="panel-heading">Consultar y editar el perfil</h3>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Consultar y editar el perfil">
+<svg width="1120" height="650" viewBox="0 0 1120 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="editar-perfil-title" aria-describedby="editar-perfil-desc">
+  <title id="editar-perfil-title">Consultar y editar el perfil</title>
+  <desc id="editar-perfil-desc">Con una sesión activa, se carga el perfil. Si el usuario guarda, se envían los cambios. La API devuelve los datos actualizados o un error.</desc>
+  <defs><marker id="editar-perfil-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M420,50 L420,82" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M420,144 L420,183" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M552,223 L859,223" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M420,263 L420,302" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M420,364 L420,403" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M550,443 L743,443" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M420,483 L420,522" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M873,472 L873,523" marker-end="url(#editar-perfil-arrow)"/>
+  <path class="control-flow" d="M420,582 L420,607" marker-end="url(#editar-perfil-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="420" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="281" y="82" width="278" height="62" rx="8"/><text class="node-name" x="420" y="104">Cargar el perfil propio</text><text class="node-detail" x="420" y="127">GET /api/trainers/me · Trainer</text></g>
+  <g class="node decision"><polygon class="shape" points="420,183 552,223 420,263 288,223"/><text class="node-name" x="420" y="223">¿Guardar cambios?</text></g>
+  <g class="node end"><circle class="shape" cx="873" cy="223" r="14"/><circle class="activity-dot" cx="873" cy="223" r="8"/></g>
+  <g class="node action"><rect class="shape" x="273" y="302" width="294" height="62" rx="8"/><text class="node-name" x="420" y="324">Enviar los campos modificados</text><text class="node-detail" x="420" y="347">PATCH /api/trainers/me</text></g>
+  <g class="node decision"><polygon class="shape" points="420,403 550,443 420,483 290,443"/><text class="node-name" x="420" y="443">¿Cambios válidos?</text></g>
+  <g class="node action"><rect class="shape" x="743" y="414" width="260" height="58" rx="8"/><text class="node-name" x="873" y="443">Mostrar el error</text></g>
+  <g class="node end"><circle class="shape" cx="873" cy="537" r="14"/><circle class="activity-dot" cx="873" cy="537" r="8"/></g>
+  <g class="node action focal"><rect class="shape" x="284" y="522" width="272" height="60" rx="8"/><text class="node-name" x="420" y="552">Mostrar el perfil actualizado</text></g>
+  <g class="node end"><circle class="shape" cx="420" cy="621" r="14"/><circle class="activity-dot" cx="420" cy="621" r="8"/></g>
+  <text class="guard" x="680" y="208" text-anchor="middle">[no]</text>
+  <text class="guard" x="436" y="283" text-anchor="start">[sí]</text>
+  <text class="guard" x="650" y="428" text-anchor="middle">[no]</text>
+  <text class="guard" x="436" y="503" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TrainerController.java">TrainerController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Trainer.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Consultar y editar el perfil</summary>
+    <ol class="steps">
+    <li>Con una sesión activa, el cliente recupera el perfil mediante <code>GET /api/trainers/me</code>.</li>
+    <li>Si el usuario guarda, <code>PATCH /api/trainers/me</code> recibe los campos modificados. Devuelve el perfil actualizado si los acepta y un error si los rechaza.</li>
+    </ol>
+  </details>
+  <h3 class="panel-heading">Consulta y registro de logros</h3>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Consulta y registro de logros">
+<svg width="1240" height="700" viewBox="0 0 1240 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="progreso-logros-title" aria-describedby="progreso-logros-desc">
+  <title id="progreso-logros-title">Consulta y registro de logros</title>
+  <desc id="progreso-logros-desc">La consulta combina Achievement con TrainerAchievement. Al recibir identificadores conocidos, el backend registra los desbloqueos que aún no existen para el entrenador.</desc>
+  <defs><marker id="progreso-logros-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M620,50 L620,87" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M480,128 L348,128 Q340,128 340,136 L340,214" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M760,128 L892,128 Q900,128 900,136 L900,214" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M340,276 L340,321" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M340,379 L340,422" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M340,480 L340,526" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M900,276 L900,317" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M1027,358 L1052,358" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M900,399 L900,443" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M1137,387 L1137,433" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M900,505 L900,547" marker-end="url(#progreso-logros-arrow)"/>
+  <path class="control-flow" d="M900,603 L900,641" marker-end="url(#progreso-logros-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="620" cy="42" r="8"/></g>
+  <g class="node decision"><polygon class="shape" points="620,87 760,128 620,169 480,128"/><text class="node-name" x="620" y="128">¿Qué operación llega?</text></g>
+  <g class="node action"><rect class="shape" x="198" y="214" width="285" height="62" rx="8"/><text class="node-name" x="340" y="236">Cruzar catálogo y progreso</text><text class="node-detail" x="340" y="259">Achievement · TrainerAchievement</text></g>
+  <g class="node action"><rect class="shape" x="210" y="321" width="260" height="58" rx="8"/><text class="node-name" x="340" y="350">Enmascarar logros secretos</text></g>
+  <g class="node action"><rect class="shape" x="210" y="422" width="260" height="58" rx="8"/><text class="node-name" x="340" y="451">Devolver el progreso</text></g>
+  <g class="node end"><circle class="shape" cx="340" cy="540" r="14"/><circle class="activity-dot" cx="340" cy="540" r="8"/></g>
+  <g class="node action"><rect class="shape" x="760" y="214" width="280" height="62" rx="8"/><text class="node-name" x="900" y="236">Resolver IDs y logros ya obtenidos</text><text class="node-detail" x="900" y="259">TrainerAchievementService</text></g>
+  <g class="node decision"><polygon class="shape" points="900,317 1027,358 900,399 773,358"/><text class="node-name" x="900" y="358">¿Hay logros nuevos?</text></g>
+  <g class="node action"><rect class="shape" x="1052" y="329" width="170" height="58" rx="8"/><text class="node-name" x="1137" y="358">Devolver lista vacía</text></g>
+  <g class="node end"><circle class="shape" cx="1137" cy="447" r="14"/><circle class="activity-dot" cx="1137" cy="447" r="8"/></g>
+  <g class="node action focal"><rect class="shape" x="760" y="443" width="280" height="62" rx="8"/><text class="node-name" x="900" y="465">Registrar fecha de obtención</text><text class="node-detail" x="900" y="488">TrainerAchievement.dateObtained</text></g>
+  <g class="node action"><rect class="shape" x="764" y="547" width="273" height="56" rx="8"/><text class="node-name" x="900" y="575">Devolver los nuevos desbloqueos</text></g>
+  <g class="node end"><circle class="shape" cx="900" cy="655" r="14"/><circle class="activity-dot" cx="900" cy="655" r="8"/></g>
+  <text class="guard" x="397" y="113" text-anchor="middle">[GET]</text>
+  <text class="guard" x="839" y="113" text-anchor="middle">[POST · IDs válidos]</text>
+  <text class="guard" x="1038" y="342" text-anchor="middle">[no]</text>
+  <text class="guard" x="916" y="419" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/AchievementController.java">AchievementController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TrainerAchievementService.java">TrainerAchievementService.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Consulta y registro de logros</summary>
+    <ol class="steps">
+    <li>La consulta cruza el catálogo <code>Achievement</code> con los registros <code>TrainerAchievement</code> del entrenador. Los logros secretos pendientes se muestran como <code>???</code>.</li>
+    <li>El registro recibe IDs de logros, rechaza IDs desconocidos y omite los ya obtenidos. Para cada nuevo logro guarda la fecha y devuelve los desbloqueos registrados.</li>
+    </ol>
+  </details>
+  <h3 class="panel-heading">Consultar videojuegos registrados</h3>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Consultar videojuegos registrados">
+<svg width="1120" height="438" viewBox="0 0 1120 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="juegos-registrados-title" aria-describedby="juegos-registrados-desc">
+  <title id="juegos-registrados-title">Consultar videojuegos registrados</title>
+  <desc id="juegos-registrados-desc">La API autenticada devuelve las posesiones GamePossession de un entrenador y el Videogame asociado.</desc>
+  <defs><marker id="juegos-registrados-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M560,50 L560,91" marker-end="url(#juegos-registrados-arrow)"/>
+  <path class="control-flow" d="M560,153 L560,204" marker-end="url(#juegos-registrados-arrow)"/>
+  <path class="control-flow" d="M560,266 L560,312" marker-end="url(#juegos-registrados-arrow)"/>
+  <path class="control-flow" d="M560,372 L560,394" marker-end="url(#juegos-registrados-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="560" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="414" y="91" width="292" height="62" rx="8"/><text class="node-name" x="560" y="113">Solicitar los juegos del entrenador</text><text class="node-detail" x="560" y="136">GET /api/trainers/{trainerId}/games</text></g>
+  <g class="node action"><rect class="shape" x="419" y="204" width="282" height="62" rx="8"/><text class="node-name" x="560" y="226">Recuperar las posesiones</text><text class="node-detail" x="560" y="249">Trainer · GamePossession</text></g>
+  <g class="node action focal"><rect class="shape" x="421" y="312" width="278" height="60" rx="8"/><text class="node-name" x="560" y="333">Devolver los juegos registrados</text><text class="node-detail" x="560" y="356">GamePossession · Videogame</text></g>
+  <g class="node end"><circle class="shape" cx="560" cy="408" r="14"/><circle class="activity-dot" cx="560" cy="408" r="8"/></g>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TrainerController.java">TrainerController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/GamePossession.java">GamePossession.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Consultar videojuegos registrados</summary>
+    <ol class="steps">
+    <li>La API autenticada recibe el ID del entrenador y consulta sus registros <code>GamePossession</code>, vinculados a <code>Videogame</code>.</li>
+    </ol>
+  </details>
+</section>
+<section class="chapter" id="equipos" aria-labelledby="heading-equipos">
+  <h2 id="heading-equipos">Gestión de equipos</h2>
+  <h3 class="panel-heading">Guardar un equipo completo</h3>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Guardar un equipo completo">
+<svg width="1120" height="754" viewBox="0 0 1120 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guardar-equipo-title" aria-describedby="guardar-equipo-desc">
+  <title id="guardar-equipo-title">Guardar un equipo completo</title>
+  <desc id="guardar-equipo-desc">El editor prepara seis posiciones. El backend valida los datos y la propiedad en una edición. Si son válidos, actualiza Team, PokemonTeam y Pokemon en una transacción.</desc>
+  <defs><marker id="guardar-equipo-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M420,50 L420,89" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,151 L420,192" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,254 L420,295" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,357 L420,398" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M568,441 L747,441" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,484 L420,530" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M883,470 L883,521" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,596 L420,640" marker-end="url(#guardar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,696 L420,712" marker-end="url(#guardar-equipo-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="420" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="265" y="89" width="310" height="62" rx="8"/><text class="node-name" x="420" y="111">Configurar el equipo y sus plazas</text><text class="node-detail" x="420" y="134">TeamModality · Pokemon</text></g>
+  <g class="node action"><rect class="shape" x="266" y="192" width="308" height="62" rx="8"/><text class="node-name" x="420" y="214">Enviar alta o edición</text><text class="node-detail" x="420" y="237">POST o PUT · /api/teams/…/complete</text></g>
+  <g class="node action"><rect class="shape" x="256" y="295" width="328" height="62" rx="8"/><text class="node-name" x="420" y="317">Validar equipo, plazas y propiedad</text><text class="node-detail" x="420" y="340">TeamService · PokemonService</text></g>
+  <g class="node decision"><polygon class="shape" points="420,398 568,441 420,484 272,441"/><text class="node-name" x="420" y="441">¿Puede guardarse?</text></g>
+  <g class="node action"><rect class="shape" x="747" y="412" width="272" height="58" rx="8"/><text class="node-name" x="883" y="441">Devolver el error al editor</text></g>
+  <g class="node end"><circle class="shape" cx="883" cy="535" r="14"/><circle class="activity-dot" cx="883" cy="535" r="8"/></g>
+  <g class="node action focal"><rect class="shape" x="259" y="530" width="322" height="66" rx="8"/><text class="node-name" x="420" y="554">Guardar equipo y sincronizar plazas</text><text class="node-detail" x="420" y="577">Team · PokemonTeam · Pokemon</text></g>
+  <g class="node action"><rect class="shape" x="281" y="640" width="278" height="56" rx="8"/><text class="node-name" x="420" y="668">Devolver el equipo completo</text></g>
+  <g class="node end"><circle class="shape" cx="420" cy="726" r="14"/><circle class="activity-dot" cx="420" cy="726" r="8"/></g>
+  <text class="guard" x="655" y="426" text-anchor="middle">[no]</text>
+  <text class="guard" x="436" y="503" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TeamController.java">TeamController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TeamService.java">TeamService.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonTeam.java">PokemonTeam.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Guardar un equipo completo</summary>
+    <ol class="steps">
+    <li>El alta usa <code>POST /api/teams/complete</code> y la edición <code>PUT /api/teams/{id}/complete</code>. Para editar, el equipo debe pertenecer al entrenador autenticado.</li>
+    <li>Se envían seis posiciones que pueden estar vacías. El backend valida el nombre, el videojuego, la modalidad y cada Pokémon configurado. En monotipo, los integrantes deben compartir al menos un tipo.</li>
+    <li>Una transacción guarda <code>Team</code> y sincroniza las posiciones de <code>PokemonTeam</code> con los ejemplares <code>Pokemon</code>. Ante un error de validación, el editor recibe el motivo.</li>
+    </ol>
+  </details>
+  <h3 class="panel-heading">Eliminar un equipo</h3>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Eliminar un equipo">
+<svg width="1120" height="594" viewBox="0 0 1120 594" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="eliminar-equipo-title" aria-describedby="eliminar-equipo-desc">
+  <title id="eliminar-equipo-title">Eliminar un equipo</title>
+  <desc id="eliminar-equipo-desc">Si se confirma la eliminación, se solicita al backend borrar el equipo. El backend comprueba la propiedad y elimina las plazas asociadas.</desc>
+  <defs><marker id="eliminar-equipo-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M420,50 L420,85" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M555,126 L856,126" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,167 L420,215" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,277 L420,315" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M550,355 L740,355" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,395 L420,440" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M870,383 L870,433" marker-end="url(#eliminar-equipo-arrow)"/>
+  <path class="control-flow" d="M420,504 L420,542" marker-end="url(#eliminar-equipo-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="420" cy="42" r="8"/></g>
+  <g class="node decision"><polygon class="shape" points="420,85 555,126 420,167 285,126"/><text class="node-name" x="420" y="126">¿Confirmar eliminación?</text></g>
+  <g class="node end"><circle class="shape" cx="870" cy="126" r="14"/><circle class="activity-dot" cx="870" cy="126" r="8"/></g>
+  <g class="node action"><rect class="shape" x="287" y="215" width="266" height="62" rx="8"/><text class="node-name" x="420" y="237">Solicitar la eliminación</text><text class="node-detail" x="420" y="260">DELETE /api/teams/{id}</text></g>
+  <g class="node decision"><polygon class="shape" points="420,315 550,355 420,395 290,355"/><text class="node-name" x="420" y="355">¿Equipo propio?</text></g>
+  <g class="node action"><rect class="shape" x="740" y="327" width="260" height="56" rx="8"/><text class="node-name" x="870" y="355">Devolver error de acceso</text></g>
+  <g class="node end"><circle class="shape" cx="870" cy="447" r="14"/><circle class="activity-dot" cx="870" cy="447" r="8"/></g>
+  <g class="node action focal"><rect class="shape" x="270" y="440" width="300" height="64" rx="8"/><text class="node-name" x="420" y="463">Eliminar el equipo y sus plazas</text><text class="node-detail" x="420" y="486">Team · PokemonTeam</text></g>
+  <g class="node end"><circle class="shape" cx="420" cy="556" r="14"/><circle class="activity-dot" cx="420" cy="556" r="8"/></g>
+  <text class="guard" x="690" y="111" text-anchor="middle">[no]</text>
+  <text class="guard" x="435" y="191" text-anchor="start">[sí]</text>
+  <text class="guard" x="642" y="340" text-anchor="middle">[no]</text>
+  <text class="guard" x="435" y="419" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TeamController.java">TeamController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TeamService.java">TeamService.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Eliminar un equipo</summary>
+    <ol class="steps">
+    <li>El usuario puede cancelar antes de enviar la solicitud. Si confirma, <code>DELETE /api/teams/{id}</code> comprueba que el equipo sea suyo.</li>
+    <li>El backend elimina el equipo y sus plazas asociadas. Si el equipo no existe o no pertenece al entrenador, devuelve un error.</li>
+    </ol>
+  </details>
+</section>
+<section class="chapter" id="combate" aria-labelledby="heading-combate">
+  <h2 id="heading-combate">Simulador de combates</h2>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Simular un combate">
+<svg width="1240" height="930" viewBox="0 0 1240 930" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="simular-batalla-title" aria-describedby="simular-batalla-desc">
+  <title id="simular-batalla-title">Simular un combate</title>
+  <desc id="simular-batalla-desc">Cada lado aporta un equipo guardado o un borrador. Se validan las selecciones, se comparan alineaciones del mismo tamaño y se devuelve el resultado.</desc>
+  <defs><marker id="simular-batalla-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow-tip" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="control-flow" d="M620,50 L620,83" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M620,147 L620,192" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M482,233 L338,233 Q330,233 330,241 L330,316" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M758,233 L902,233 Q910,233 910,241 L910,316" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M330,380 L330,441 Q330,449 338,449 L609,449" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M910,380 L910,441 Q910,449 902,449 L631,449" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M620,460 L620,509" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M768,550 L908,550" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M620,591 L620,640" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M1045,579 L1045,629" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M620,708 L620,759" marker-end="url(#simular-batalla-arrow)"/>
+  <path class="control-flow" d="M620,823 L620,867" marker-end="url(#simular-batalla-arrow)"/>
+  <g class="node start"><circle class="activity-dot" cx="620" cy="42" r="8"/></g>
+  <g class="node action"><rect class="shape" x="477" y="83" width="286" height="64" rx="8"/><text class="node-name" x="620" y="106">Enviar los dos participantes</text><text class="node-detail" x="620" y="129">POST /api/simulator/battle</text></g>
+  <g class="node decision"><polygon class="shape" points="620,192 758,233 620,274 482,233"/><text class="node-name" x="620" y="233">¿Origen de cada lado?</text></g>
+  <g class="node action"><rect class="shape" x="188" y="316" width="284" height="64" rx="8"/><text class="node-name" x="330" y="339">Preparar el borrador en memoria</text><text class="node-detail" x="330" y="362">Pokemon · TeamModality</text></g>
+  <g class="node action"><rect class="shape" x="765" y="316" width="290" height="64" rx="8"/><text class="node-name" x="910" y="339">Cargar el equipo y revisar el acceso</text><text class="node-detail" x="910" y="362">Team · PokemonTeam · Trainer</text></g>
+  <g class="node merge"><polygon class="shape" points="620,438 631,449 620,460 609,449"/></g>
+  <g class="node decision"><polygon class="shape" points="620,509 768,550 620,591 472,550"/><text class="node-name" x="620" y="550">¿Alineaciones compatibles?</text></g>
+  <g class="node action"><rect class="shape" x="908" y="521" width="274" height="58" rx="8"/><text class="node-name" x="1045" y="550">Devolver el error de simulación</text></g>
+  <g class="node end"><circle class="shape" cx="1045" cy="643" r="14"/><circle class="activity-dot" cx="1045" cy="643" r="8"/></g>
+  <g class="node action focal"><rect class="shape" x="460" y="640" width="320" height="68" rx="8"/><text class="node-name" x="620" y="665">Comparar Pokémon por posición</text><text class="node-detail" x="620" y="688">Pokemon · Pokedex · TypeEffectiveness</text></g>
+  <g class="node action"><rect class="shape" x="459" y="759" width="322" height="64" rx="8"/><text class="node-name" x="620" y="782">Devolver resultado y confianza</text><text class="node-detail" x="620" y="805">Ganador o empate · puntuaciones</text></g>
+  <g class="node end"><circle class="shape" cx="620" cy="881" r="14"/><circle class="activity-dot" cx="620" cy="881" r="8"/></g>
+  <text class="guard" x="410" y="218" text-anchor="middle">[borrador]</text>
+  <text class="guard" x="828" y="218" text-anchor="middle">[equipo guardado]</text>
+  <text class="guard" x="830" y="535" text-anchor="middle">[no]</text>
+  <text class="guard" x="636" y="618" text-anchor="start">[sí]</text>
+</svg>
+    </div>
+    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/service/BattleSimulatorService.java">BattleSimulatorService.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/validator/BattleSimulatorValidator.java">BattleSimulatorValidator.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/TypeEffectiveness.java">TypeEffectiveness.java</a></figcaption>
+  </figure>
+  <details>
+    <summary>Leer el flujo · Simular un combate</summary>
+    <ol class="steps">
+    <li>La petición autenticada selecciona un equipo guardado o un borrador por lado. Los equipos guardados deben ser propios, salvo los equipos públicos de demostración permitidos para P2. Los borradores se preparan en memoria.</li>
+    <li>Ambas alineaciones tienen que contener el mismo número de Pokémon, entre uno y seis por lado. Una selección inválida devuelve un error.</li>
+    <li>El simulador compara las posiciones equivalentes y calcula la puntuación media de cada lado usando estadísticas base, nivel, EV y efectividad de tipos.</li>
+    <li>Si la diferencia de puntuación es menor que 0,01, devuelve un empate. En el resto de casos gana la puntuación mayor. El resultado incluye puntuaciones, confianza y resumen.</li>
+    </ol>
+  </details>
+</section>
+</main>
+<footer>
+  <p>Referencias · <a href="https://www.omg.org/spec/UML/2.5.1/PDF">UML 2.5.1</a> · <a href="https://diagramdesign.dev/">Diagram Design</a></p>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+</div>
+</body>
+</html>
