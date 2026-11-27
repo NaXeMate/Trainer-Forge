@@ -10,19 +10,16 @@ import dev.trainerforge.model.entities.VideogamePokedex;
 import dev.trainerforge.repository.VideogamePokedexRepository;
 import dev.trainerforge.validator.VideogamePokedexValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional
 @Service
+@RequiredArgsConstructor
 public class VideogamePokedexService {
 
     private final VideogamePokedexRepository videogamePokedexRepo;
     private final PokedexService pokedexService;
     private final VideogameService videogameService;
-
-    public VideogamePokedexService(VideogamePokedexRepository videogamePokedexRepo, PokedexService pokedexService, VideogameService videogameService) {
-        this.videogamePokedexRepo = videogamePokedexRepo;
-        this.pokedexService = pokedexService;
-        this.videogameService = videogameService;
-    }
 
     public List<VideogamePokedex> findAll() {
         return videogamePokedexRepo.findAll();

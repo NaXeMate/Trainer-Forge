@@ -23,8 +23,11 @@ import dev.trainerforge.service.MoveService;
 import dev.trainerforge.service.PokemonItemService;
 import dev.trainerforge.service.TeamService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/simulator")
+@RequiredArgsConstructor
 public class BattleSimulatorController {
 
     private final BattleSimulatorService battleSimulatorService;
@@ -34,18 +37,6 @@ public class BattleSimulatorController {
     private final MoveMapper moveMapper;
     private final PokemonItemService pokemonItemService;
     private final PokemonItemMapper pokemonItemMapper;
-
-    public BattleSimulatorController(BattleSimulatorService battleSimulatorService, TeamService teamService,
-            TeamMapper teamMapper, MoveService moveService, MoveMapper moveMapper,
-            PokemonItemService pokemonItemService, PokemonItemMapper pokemonItemMapper) {
-        this.battleSimulatorService = battleSimulatorService;
-        this.teamService = teamService;
-        this.teamMapper = teamMapper;
-        this.moveService = moveService;
-        this.moveMapper = moveMapper;
-        this.pokemonItemService = pokemonItemService;
-        this.pokemonItemMapper = pokemonItemMapper;
-    }
 
     @GetMapping("/moves")
     public ResponseEntity<List<MoveDto>> getMoves() {

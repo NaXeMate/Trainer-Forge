@@ -19,8 +19,11 @@ import dev.trainerforge.model.enumerated.Gender;
 import dev.trainerforge.repository.PokemonRepository;
 import dev.trainerforge.validator.PokemonValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class PokemonService {
 
     private final PokemonRepository pokemonRepo;
@@ -31,24 +34,6 @@ public class PokemonService {
     private final PokemonItemService pokemonItemService;
 
     private final PokemonMapper pokemonMapper;
-
-    public PokemonService(
-        PokemonRepository pokemonRepo,
-        PokedexService pokedexService,
-        AbilityService abilityService,
-        MoveService moveService,
-        NatureService natureService,
-        PokemonItemService pokemonItemService,
-        PokemonMapper pokemonMapper
-    ) {
-        this.pokemonRepo = pokemonRepo;
-        this.pokedexService = pokedexService;
-        this.abilityService = abilityService;
-        this.moveService = moveService;
-        this.natureService = natureService;
-        this.pokemonItemService = pokemonItemService;
-        this.pokemonMapper = pokemonMapper;
-    }
 
     /**
      * Resolves relation fields from DTO identifiers and names into managed entity references.

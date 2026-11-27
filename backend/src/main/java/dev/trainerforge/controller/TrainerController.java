@@ -29,19 +29,16 @@ import dev.trainerforge.model.entities.Trainer;
 import dev.trainerforge.model.enumerated.TrainerClass;
 import dev.trainerforge.service.TrainerService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/trainers")
+@RequiredArgsConstructor
 public class TrainerController {
 
     private final TrainerService trainerService;
     private final TrainerMapper trainerMapper;
     private final GamePossessionMapper gamePossessionMapper;
-
-    public TrainerController(TrainerService trainerService, TrainerMapper trainerMapper, GamePossessionMapper gamePossessionMapper) {
-        this.trainerService = trainerService;
-        this.trainerMapper = trainerMapper;
-        this.gamePossessionMapper = gamePossessionMapper;
-    }
 
     @GetMapping("/me")
     public ResponseEntity<TrainerPrivateDto> getCurrentTrainer(Authentication authentication) {

@@ -23,22 +23,17 @@ import dev.trainerforge.validator.TrainerAchievementValidator;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class TrainerAchievementService {
 
     private final TrainerAchievementRepository trainerAchievementRepo;
     private final TrainerService trainerService;
     private final AchievementService achievementService;
     private final EntityManager entityManager;
-
-    public TrainerAchievementService(TrainerAchievementRepository trainerAchievementRepo, TrainerService trainerService,
-            AchievementService achievementService, EntityManager entityManager) {
-        this.trainerAchievementRepo = trainerAchievementRepo;
-        this.trainerService = trainerService;
-        this.achievementService = achievementService;
-        this.entityManager = entityManager;
-    }
 
     /**
      * Retrieves the full catalogue with the trainer's unlock status.

@@ -21,17 +21,15 @@ import dev.trainerforge.model.entities.Team;
 import dev.trainerforge.model.enumerated.TeamModality;
 import dev.trainerforge.service.TeamService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/teams")
+@RequiredArgsConstructor
 public class TeamController {
 
     private final TeamService teamService;
     private final TeamMapper teamMapper;
-
-    public TeamController(TeamService teamService, TeamMapper teamMapper) {
-        this.teamService = teamService;
-        this.teamMapper = teamMapper;
-    }
 
     @GetMapping
     public ResponseEntity<List<TeamDto>> getAllTeams() {

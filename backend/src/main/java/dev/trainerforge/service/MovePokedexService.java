@@ -11,19 +11,16 @@ import dev.trainerforge.model.enumerated.LearningMethod;
 import dev.trainerforge.repository.MovePokedexRepository;
 import dev.trainerforge.validator.MovePokedexValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class MovePokedexService {
 
     private final MovePokedexRepository movePokedexRepo;
     private final MoveService moveService;
     private final PokedexService pokedexService;
-
-    public MovePokedexService(MovePokedexRepository movePokedexRepo, MoveService moveService, PokedexService pokedexService) {
-        this.movePokedexRepo = movePokedexRepo;
-        this.moveService = moveService;
-        this.pokedexService = pokedexService;
-    }
 
     public List<MovePokedex> findAll() {
         return movePokedexRepo.findAll();

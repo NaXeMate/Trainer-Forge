@@ -29,25 +29,18 @@ import dev.trainerforge.repository.TeamRepository;
 import dev.trainerforge.validator.TeamValidator;
 import dev.trainerforge.validator.ValidationLimits;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class TeamService {
 
     private final TeamRepository teamRepo;
     private final VideogameService videogameService;
     private final TrainerService trainerService;
-    private final PokemonService pokemonService;
-
     private final TeamMapper teamMapper;
-
-    public TeamService(TeamRepository teamRepo, VideogameService videogameService, TrainerService trainerService,
-            TeamMapper teamMapper, PokemonService pokemonService) {
-        this.teamRepo = teamRepo;
-        this.videogameService = videogameService;
-        this.trainerService = trainerService;
-        this.teamMapper = teamMapper;
-        this.pokemonService = pokemonService;
-    }
+    private final PokemonService pokemonService;
 
     @Transactional
     public Complete saveCompleteTeam(Long id, Lineup lineup) {

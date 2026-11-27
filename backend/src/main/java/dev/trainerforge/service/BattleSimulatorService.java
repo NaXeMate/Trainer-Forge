@@ -21,8 +21,11 @@ import dev.trainerforge.repository.TypeEffectivenessRepository;
 import dev.trainerforge.validator.BattleSimulatorValidator;
 import dev.trainerforge.validator.ValidationLimits;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class BattleSimulatorService {
 
     private final TeamService teamService;
@@ -36,11 +39,6 @@ public class BattleSimulatorService {
     private static final double TYPE_ADVANTAGE_BONUS = 0.2;
     // The IDs and owners are the demo pairs inserted by migration V4.
     private static final Map<Long, String> DEMO_OPPONENTS = Map.of(1L, "red", 2L, "leaf", 3L, "liko", 4L, "may", 5L, "rod");
-
-    public BattleSimulatorService(TeamService teamService, TypeEffectivenessRepository typeEffectivenessRepo) {
-        this.teamService = teamService;
-        this.typeEffectivenessRepo = typeEffectivenessRepo;
-    }
 
     // SIMULATION
 

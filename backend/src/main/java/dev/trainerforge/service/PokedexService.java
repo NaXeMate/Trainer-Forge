@@ -16,18 +16,16 @@ import dev.trainerforge.repository.VideogamePokedexRepository;
 import dev.trainerforge.validator.PokedexValidator;
 import dev.trainerforge.validator.ValidationLimits;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class PokedexService {
 
     private final PokedexRepository pokedexRepo;
     private final VideogamePokedexRepository videogamePokedexRepo;
     
-    public PokedexService(PokedexRepository pokedexRepo, VideogamePokedexRepository videogamePokedexRepo) {
-        this.pokedexRepo = pokedexRepo;
-        this.videogamePokedexRepo = videogamePokedexRepo;
-    }
-
     public List<Pokedex> findAll() {
         return pokedexRepo.findAll();
     }

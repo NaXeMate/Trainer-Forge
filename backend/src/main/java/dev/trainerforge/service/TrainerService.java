@@ -30,8 +30,11 @@ import dev.trainerforge.repository.TrainerRepository;
 import dev.trainerforge.repository.VideogameRepository;
 import dev.trainerforge.validator.TrainerValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class TrainerService {
 
     private static final Pattern SPRITE_PATH = Pattern.compile("/trainer-sprites/[A-Za-z0-9_-]+\\.png");
@@ -48,17 +51,6 @@ public class TrainerService {
         int part2 = ThreadLocalRandom.current().nextInt(1000, 10000);
         return "TF-%04d-%04d".formatted(part1, part2);
     } 
-
-    public TrainerService(TrainerRepository trainerRepo, GamePossessionRepository gamePossessionRepo,
-            PokedexRepository pokedexRepo, VideogameRepository videogameRepo, TrainerMapper trainerMapper,
-            PasswordEncoder passwordEncoder) {
-        this.trainerRepo = trainerRepo;
-        this.gamePossessionRepo = gamePossessionRepo;
-        this.pokedexRepo = pokedexRepo;
-        this.videogameRepo = videogameRepo;
-        this.trainerMapper = trainerMapper;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     /**
      * Creates a trainer after validating profile fields and uniqueness constraints.
