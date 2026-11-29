@@ -5,7 +5,6 @@ import "./footer.css";
 const technicalLinks = [
   { label: "Contact and Contributions", href: "/contact" },
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
-  { label: "AI usage", href: "/ai-usage" },
 ] as const;
 
 function WarningIcon() {

@@ -118,6 +118,7 @@
 
   .home-page__sections {
     grid-template-columns: minmax(0, 16.875rem);
+    justify-content: center;
     margin-bottom: 4rem;
   }
 }

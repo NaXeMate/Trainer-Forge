@@ -188,6 +188,36 @@
   }
 }
 
+@media (max-width: 48rem) {
+  body:has(.site-footer),
+  #root:has(.site-footer),
+  #root > :has(> .site-footer) {
+    min-height: 100dvh;
+  }
+
+  .site-footer {
+    flex-shrink: 0;
+    margin-block-start: auto;
+    min-height: 0;
+  }
+
+  .site-footer__bottom {
+    padding-block: var(--space-2);
+  }
+
+  .site-footer__copyright {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .site-footer__mode {
+    flex: 0 0 auto;
+    height: auto;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+}
+
 @media (max-width: 32rem) {
   .site-footer__technical-list {
     flex-direction: column;
@@ -196,10 +226,5 @@
 
   .site-footer__separator {
     display: none;
-  }
-
-  .site-footer__bottom-content {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
