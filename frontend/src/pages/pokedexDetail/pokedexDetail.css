@@ -530,8 +530,44 @@
 }
 
 @media (max-width: 40rem) {
+  .pokedex-detail__main:has(.pokedex-detail__back) {
+    padding-block-start: 2.25rem;
+  }
+
+  .pokedex-detail__layout {
+    row-gap: 0;
+  }
+
+  .pokedex-detail__information {
+    display: contents;
+  }
+
+  .pokedex-detail__heading {
+    grid-row: 1;
+    height: auto;
+    margin-block-end: var(--space-3);
+    width: min(100%, 34rem);
+  }
+
   .pokedex-detail__heading h1 {
     font-size: clamp(1.75rem, 8vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .pokedex-detail__visual {
+    grid-row: 2;
+  }
+
+  .pokedex-detail__types {
+    margin-inline: auto;
+  }
+
+  .pokedex-detail__information > :is(.pokedex-detail__description, .pokedex-detail__facts, .pokedex-detail__stats) {
+    width: 100%;
+  }
+
+  .pokedex-detail__description {
+    margin-top: 1.25rem;
   }
 
   .pokedex-detail__facts {
@@ -562,7 +598,9 @@
   }
 
   .pokedex-detail__stat-list::before {
-    height: calc(100% - 2.5rem);
+    /* Stop at the horizontal axis, above its tick labels and their padding. */
+    bottom: calc(1.1875rem + 1px);
+    height: auto;
   }
 }
 
@@ -572,7 +610,6 @@
   }
 
   .pokedex-detail__types {
-    margin-left: 0.625rem;
     max-width: calc(100% - 0.625rem);
   }
 
