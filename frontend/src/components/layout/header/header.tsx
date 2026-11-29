@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
 import trainerForgeLogo from "../../../assets/brand/logo/logo_dark_header.png";
@@ -14,30 +15,61 @@ const navigationItems = [
   { label: "Trainer Card", href: "/trainer" },
 ] as const;
 
+const compactHeaderQuery = "(max-width: 52rem)";
+
 function Header() {
   const { pathname, search, hash } = useLocation();
   const { session, logout } = useAuth();
+  const [compact, setCompact] = useState(() => window.matchMedia(compactHeaderQuery).matches);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const navigationId = useId();
 
-  return (
-    <header className="site-header">
-      <Link className="site-header__brand" to="/" aria-label="TrainerForge home">
-        <img src={trainerForgeLogo} alt="" />
-      </Link>
+  useEffect(() => {
+    const breakpoint = window.matchMedia(compactHeaderQuery);
+    function updateLayout() {
+      setCompact(breakpoint.matches);
+      setMenuOpen(false);
+    }
 
-      <nav className="site-header__navigation" aria-label="Main navigation">
-        <ul className="site-header__navigation-list">
-          {navigationItems.map(({ label, href }) => (
-            <li key={href}>
-              <Link className="site-header__link" to={href}>
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+    breakpoint.addEventListener("change", updateLayout);
+    return () => breakpoint.removeEventListener("change", updateLayout);
+  }, []);
 
+  function closeMenu() {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }
+
+  const navigation = (
+    <nav
+      key="navigation"
+      id={navigationId}
+      className="site-header__navigation"
+      aria-label="Main navigation"
+      inert={compact && !menuOpen}
+    >
+      <ul className="site-header__navigation-list">
+        {navigationItems.map(({ label, href }) => (
+          <li key={href}>
+            <Link
+              className="site-header__link"
+              to={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={menuOpen ? closeMenu : undefined}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+
+  const controls = (
+    <div key="controls" className="site-header__controls">
       {session.status === "authenticated" ? (
-        <div className="site-header__login site-header__account">
+        <div className="site-header__account">
           <TrainerAvatar
             key={session.profile.profilePictureUrl}
             className="site-header__profile"
@@ -61,14 +93,48 @@ function Header() {
           </button>
         </div>
       ) : session.status === "checking" ? (
-        <span className="site-header__login site-header__session-status" role="status">Checking session…</span>
+        <span className="site-header__session-status" role="status">Checking session…</span>
       ) : (
         <LoginButton
           to="/login"
           state={{ from: pathname + search + hash }}
-          className="site-header__login"
         />
       )}
+
+      {compact && (
+        <button
+          ref={menuButton}
+          className="site-header__menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls={navigationId}
+          onClick={() => setMenuOpen(open => !open)}
+        >
+          <span className="site-header__menu-icon" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        </button>
+      )}
+    </div>
+  );
+
+  return (
+    <header
+      className={compact ? "site-header site-header--compact" : "site-header"}
+      onKeyDown={event => {
+        if (event.key !== "Escape" || !menuOpen) return;
+        event.preventDefault();
+        closeMenu();
+      }}
+    >
+      <Link className="site-header__brand" to="/" aria-label="TrainerForge home">
+        <img src={trainerForgeLogo} alt="" />
+      </Link>
+
+      {compact ? [controls, navigation] : [navigation, controls]}
     </header>
   );
 }
