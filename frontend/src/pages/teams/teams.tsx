@@ -11,6 +11,7 @@ import {
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
 import teamsIcon from "../../assets/brand/sections/teams_icon.png";
+import AchievementToast from "../../components/layout/achievementToast/achievementToast";
 import Header from "../../components/layout/header";
 import Footer from "../../components/layout/footer";
 import TeamCard, { type ItemCatalogue } from "../../components/cards/teamCard";
@@ -21,7 +22,7 @@ import { POKEDEX_STATS } from "../../constants/pokedex";
 import { gameCatalogue, teamNatures } from "../../constants/teamCatalogue";
 import { useAuth } from "../../context/useAuth";
 import { useSessionTeamDraft, useSessionTeamDraftRevision } from "../../hooks/useSessionTeamDraft";
-import { achievementNotice, checkAchievements } from "../../services/achievementService";
+import { checkAchievements, type AchievementProgress } from "../../services/achievementService";
 import { ApiError } from "../../services/api";
 import { getEquippableItems } from "../../services/itemService";
 import { getPokedexEntries } from "../../services/pokedexService";
@@ -196,6 +197,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   const [actionError, setActionError] = useState<TeamActionError>();
   const [achievementStatus, setAchievementStatus] = useState("");
+  const [achievementQueue, setAchievementQueue] = useState<AchievementProgress[]>([]);
   const [actionStatus, setActionStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const operation = useRef<AbortController | null>(null);
@@ -418,9 +420,8 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           moves: moveState.status === "success" ? moveState.moves : undefined,
         }, token, signal);
         if (signal.aborted) return;
-        const notice = achievementNotice(unlocked);
-        setAchievementStatus(notice);
-        setActionStatus(notice ? `Team saved. ${notice}` : "Team saved.");
+        if (unlocked.length) setAchievementQueue(previous => [...previous, ...unlocked]);
+        setActionStatus("Team saved.");
       } catch {
         if (signal.aborted) return;
         const notice = "Team saved. Could not check achievements. Save again to retry.";
@@ -880,6 +881,10 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           </aside>
         </div>
       </main>
+      <AchievementToast
+        achievement={achievementQueue[0]}
+        onDismiss={() => setAchievementQueue(previous => previous.slice(1))}
+      />
       <Footer />
       <input
         ref={fileInput}

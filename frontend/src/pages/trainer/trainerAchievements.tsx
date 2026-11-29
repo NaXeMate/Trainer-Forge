@@ -1,25 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
-import hiddenAchievementIcon from "../../assets/images/achievements/achievement-hidden.png";
 import ArrowButton from "../../components/common/arrowButton";
 import { getAchievementProgress, type AchievementProgress } from "../../services/achievementService";
+import { getAchievementIcon, hiddenAchievementIcon } from "../../utils/achievementIcons";
 
 const ACHIEVEMENT_COLUMNS = 5;
 const ACHIEVEMENT_ROWS = 3;
-
-const achievementIcons = import.meta.glob<string>("../../assets/images/achievements/*.png", {
-  eager: true, import: "default", query: "?url",
-});
-
-function getAchievementIcon(name: string) {
-  const fileName = name.normalize("NFD")
-    .toLowerCase()
-    .replace(/[\p{M}'´]/gu, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-  return achievementIcons[`../../assets/images/achievements/${fileName}.png`] ?? hiddenAchievementIcon;
-}
 
 export default function TrainerAchievements({ token }: { token: string }) {
   const [state, setState] = useState<{ status: "loading" | "error" } |

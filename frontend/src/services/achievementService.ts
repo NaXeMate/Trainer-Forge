@@ -224,11 +224,3 @@ export async function checkAchievements(event: AchievementEvent, token: string, 
 
     return apiRequest<AchievementProgress[]>("POST", endpoint, { achievementIds }, signal, token);
 }
-
-export function achievementNotice(unlocked: AchievementProgress[]) {
-  if (!unlocked.length) return "";
-
-  const label = unlocked.length === 1 ? "Achievement unlocked" : "Achievements unlocked";
-
-  return label + ": " + unlocked.map(achievement => achievement.name).join(", ");
-}

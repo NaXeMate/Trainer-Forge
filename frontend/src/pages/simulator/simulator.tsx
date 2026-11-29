@@ -4,12 +4,13 @@ import { Link, useLocation, useSearchParams } from "react-router";
 import simulatorIcon from "../../assets/brand/sections/simulator_icon.png";
 import TeamPanel, { type PanelOutcome } from "../../components/common/teamPanel";
 import TeamPicker from "../../components/common/teamPicker";
+import AchievementToast from "../../components/layout/achievementToast/achievementToast";
 import Header from "../../components/layout/header";
 import Footer from "../../components/layout/footer";
 import { gameCatalogue, teamNatures } from "../../constants/teamCatalogue";
 import { useAuth } from "../../context/useAuth";
 import { useSessionTeamDraft, useSessionTeamDraftRevision } from "../../hooks/useSessionTeamDraft";
-import { achievementNotice, checkAchievements } from "../../services/achievementService";
+import { checkAchievements, type AchievementProgress } from "../../services/achievementService";
 import { ApiError } from "../../services/api";
 import { getPokedexEntries } from "../../services/pokedexService";
 import {
@@ -99,7 +100,11 @@ function EmptyArena({ children }: { children: ReactNode }) {
   );
 }
 
-function SavedArena({ token, username }: { token: string; username: string }) {
+function SavedArena({ token, username, onAchievements }: {
+  token: string;
+  username: string;
+  onAchievements: (unlocked: AchievementProgress[]) => void;
+}) {
   const { logout } = useAuth();
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{ catalogue: Catalogue; started: number }>();
@@ -128,6 +133,7 @@ function SavedArena({ token, username }: { token: string; username: string }) {
     token={token}
     catalogue={loaded.catalogue}
     initialStart={loaded.started}
+    onAchievements={onAchievements}
   />;
 
   return (
@@ -169,10 +175,11 @@ function beginMeasurement(key: string, start = performance.now()): MatchupMeasur
   return { start, key, requests: 0 };
 }
 
-function Matchup({ token, catalogue, initialStart }: {
+function Matchup({ token, catalogue, initialStart, onAchievements }: {
   token: string;
   catalogue: Catalogue;
-  initialStart: number
+  initialStart: number;
+  onAchievements: (unlocked: AchievementProgress[]) => void;
 }) {
   const { logout } = useAuth();
   const { working, storageAvailable } = useSessionTeamDraft();
@@ -350,7 +357,6 @@ function Matchup({ token, catalogue, initialStart }: {
       const result = await simulateBattle(toSelection(one, left.draft), toSelection(two, right.draft), token, signal);
       if (signal.aborted) return;
       setBattle({ key: battleKey, result });
-      let status: string;
       try {
         const unlocked = await checkAchievements({
           type: "battleFinished",
@@ -360,11 +366,14 @@ function Matchup({ token, catalogue, initialStart }: {
           opponentKey: legacyPresetKeys.get(two.key) ?? two.key,
           pokedex: catalogue.pokedex,
         }, token, signal);
-        status = achievementNotice(unlocked);
+        if (!signal.aborted && unlocked.length) onAchievements(unlocked);
       } catch {
-        status = "Could not check achievements. Simulate the battle again to retry.";
+        if (!signal.aborted) setBattle({
+          key: battleKey,
+          result,
+          achievementStatus: "Could not check achievements. Simulate the battle again to retry.",
+        });
       }
-      if (!signal.aborted) setBattle({ key: battleKey, result, achievementStatus: status });
     } catch (error) {
       if (signal.aborted) return;
       if (error instanceof ApiError && error.status === 401) logout();
@@ -461,6 +470,7 @@ function Matchup({ token, catalogue, initialStart }: {
 
 export default function Simulator() {
   const { session, accessToken, logout, retry } = useAuth();
+  const [achievementQueue, setAchievementQueue] = useState<AchievementProgress[]>([]);
   const draftRevision = useSessionTeamDraftRevision();
   const { pathname, search } = useLocation();
   return (
@@ -474,6 +484,7 @@ export default function Simulator() {
               key={`${session.profile.id}:${draftRevision}`}
               token={accessToken}
               username={session.profile.username}
+              onAchievements={unlocked => setAchievementQueue(previous => [...previous, ...unlocked])}
             />
             : <EmptyArena>
               {session.status === "guest" && <Link to="/login" state={{ from: pathname + search }}>Log in to battle</Link>}
@@ -486,6 +497,12 @@ export default function Simulator() {
             </EmptyArena>}
         </div>
       </main>
+      {session.status === "authenticated" && (
+        <AchievementToast
+          achievement={achievementQueue[0]}
+          onDismiss={() => setAchievementQueue(previous => previous.slice(1))}
+        />
+      )}
       <Footer />
     </div>
   );
