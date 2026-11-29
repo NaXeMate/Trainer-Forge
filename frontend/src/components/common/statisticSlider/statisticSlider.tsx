@@ -15,6 +15,7 @@ export interface StatisticSliderProps<Filter extends SliderFilter> {
   max: number;
   filter: Filter;
   showHelp?: boolean;
+  cycleModeOnTouch?: boolean;
   applyHint?: string;
   onChange: (filter: Filter) => void;
 }
@@ -36,12 +37,25 @@ type SliderStyle = CSSProperties & {
   "--stat-track": string
 };
 
+type SliderPointerStart = {
+  x: number;
+  y: number;
+  onThumb: boolean;
+  value: number;
+  touchPointerId?: number;
+};
+
+function isTouchTap(start: SliderPointerStart, event: PointerEvent<HTMLInputElement>) {
+  return Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8;
+}
+
 export default function StatisticSlider<Filter extends SliderFilter>({
-  label, min, max, filter, showHelp = false, applyHint = "Check to apply this filter.", onChange,
+  label, min, max, filter, showHelp = false, cycleModeOnTouch = false, applyHint = "Check to apply this filter.", onChange,
 }: StatisticSliderProps<Filter>) {
   const instructionsId = useId();
   const applyHintId = useId();
-  const pointerStart = useRef<{ x: number; y: number; onThumb: boolean } | null>(null);
+  const pointerStart = useRef<SliderPointerStart | null>(null);
+  const modeAction = cycleModeOnTouch ? "Tap or click" : "Click";
   const mode = modes[filter.mode];
   const position = (filter.value - min) / (max - min) * 100;
   const accent = "var(--color-accent)";
@@ -55,18 +69,42 @@ export default function StatisticSlider<Filter extends SliderFilter>({
     "--stat-track": track,
   };
 
-  function cycleMode() {
-    onChange({ ...filter, mode: mode.next });
+  function cycleMode(value = filter.value) {
+    onChange({ ...filter, mode: mode.next, value });
   }
 
   function rememberPointer(event: PointerEvent<HTMLInputElement>) {
+    const isTouch = cycleModeOnTouch && event.pointerType === "touch";
+    if (isTouch && !event.isPrimary) {
+      pointerStart.current = null;
+      return;
+    }
+
     const rect = event.currentTarget.getBoundingClientRect();
     const centre = rect.left + rect.height / 2 + position / 100 * (rect.width - rect.height);
     pointerStart.current = {
       x: event.clientX,
       y: event.clientY,
       onThumb: Math.abs(event.clientX - centre) <= rect.height / 2,
+      value: filter.value,
+      touchPointerId: isTouch ? event.pointerId : undefined,
     };
+  }
+
+  function cancelTouchTapOnMove(event: PointerEvent<HTMLInputElement>) {
+    const start = pointerStart.current;
+    if (start?.touchPointerId === event.pointerId && !isTouchTap(start, event)) {
+      pointerStart.current = null;
+    }
+  }
+
+  function finishTouch(event: PointerEvent<HTMLInputElement>) {
+    const start = pointerStart.current;
+    if (start?.touchPointerId !== event.pointerId) return;
+
+    // Native range controls can finish a touch without dispatching a click.
+    pointerStart.current = null;
+    if (start.onThumb && isTouchTap(start, event)) cycleMode(start.value);
   }
 
   return (
@@ -89,13 +127,12 @@ export default function StatisticSlider<Filter extends SliderFilter>({
           className="statistic-slider__help"
           src={statHelp}
           alt=""
-          title="Check a statistic to include it in SEARCH. Click its slider icon to switch between exactly, at least and at most."
+          title={`Check a statistic to include it in SEARCH. ${modeAction} its slider icon to switch between exactly, at least and at most.`}
         />
       )}
       <span id={applyHintId} className="visually-hidden">{applyHint}</span>
       <span id={instructionsId} className="visually-hidden">
-        Use the arrow keys to change the value.
-        Click the slider icon, or press Enter or Space, to cycle exactly, at least and at most.
+        {`Use the arrow keys to change the value. ${modeAction} the slider icon, or press Enter or Space, to cycle exactly, at least and at most.`}
       </span>
       <div className="statistic-slider__scale">
         <span aria-hidden="true">{min}</span>
@@ -112,12 +149,14 @@ export default function StatisticSlider<Filter extends SliderFilter>({
             aria-describedby={instructionsId}
             onChange={event => onChange({ ...filter, value: Number(event.target.value) })}
             onPointerDown={rememberPointer}
+            onPointerMove={cycleModeOnTouch ? cancelTouchTapOnMove : undefined}
+            onPointerUp={cycleModeOnTouch ? finishTouch : undefined}
             onPointerCancel={() => { pointerStart.current = null; }}
             onBlur={() => { pointerStart.current = null; }}
             onClick={event => {
               const start = pointerStart.current;
               pointerStart.current = null;
-              if (start?.onThumb && Math.abs(event.clientX - start.x) < 4 && Math.abs(event.clientY - start.y) < 4) cycleMode();
+              if (start?.onThumb && start.touchPointerId === undefined && Math.abs(event.clientX - start.x) < 4 && Math.abs(event.clientY - start.y) < 4) cycleMode();
             }}
             onKeyDown={event => {
               if (event.key === "Enter" || event.key === " ") {
