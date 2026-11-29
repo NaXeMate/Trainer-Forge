@@ -1,5 +1,6 @@
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 
+import clipboardPencilIcon from "../../assets/icons/clipboard-pencil.svg";
 import type { PokedexEntry } from "../../types/pokedexTypes";
 import { getTypeColor } from "../../utils/pokemonPresentation";
 import { TEAM_SIZE, type Draft } from "../../utils/teamDraft";
@@ -24,14 +25,27 @@ const TYPE_ICONS = import.meta.glob<string>("../../assets/icons/pokemonTypes/*.s
   import: "default",
 });
 
+const TITLE_ID = "type-analyzer-title";
+const PANEL_ID = "type-analyzer-panel";
+const SUMMARY_ID = "type-analyzer-summary";
+
+const SUMMARY_INDICATORS = [
+  { tone: "strong", label: "Super-effective attackers" },
+  { tone: "covered", label: "Covered weaknesses" },
+  { tone: "weak", label: "Uncovered weaknesses" },
+] as const;
+
 type TypeAnalyzerProps = {
+  compact: boolean;
   members: Draft["members"];
   pokedex: ReadonlyMap<number, PokedexEntry>;
   moveState: MoveLoadState;
   onRetry: () => void;
 };
 
-export default function TypeAnalyzer({ members, pokedex, moveState, onRetry }: TypeAnalyzerProps) {
+export default function TypeAnalyzer({ compact, members, pokedex, moveState, onRetry }: TypeAnalyzerProps) {
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const attackTypesByName = useMemo(
     () => getAttackingTypesByMove(moveState.status === "success" ? moveState.moves : []),
     [moveState],
@@ -41,14 +55,25 @@ export default function TypeAnalyzer({ members, pokedex, moveState, onRetry }: T
   const coveragePending = hasMoves && moveState.status !== "success";
   const coverageUnavailable = coveragePending && moveState.status === "error";
 
-  return (
-    <section className="type-analyzer" aria-labelledby="type-analyzer-title">
-      <h2 id="type-analyzer-title">TYPE VIABILITY</h2>
+  const rows = ANALYZER_TYPES.map(type => {
+    const { weak, covered, superEffective } = analyzeTeamTypes(team, type);
+    return { type, weak, covered, superEffective, uncovered: weak - covered };
+  });
+  const totals = rows.reduce((counts, row) => ({
+    strong: counts.strong + row.superEffective,
+    covered: counts.covered + row.covered,
+    weak: counts.weak + row.uncovered,
+  }), { strong: 0, covered: 0, weak: 0 });
 
+  function close() {
+    setOpen(false);
+    toggleRef.current?.focus();
+  }
+
+  const content = (
+    <>
       <div className="type-analyzer__grid">
-        {ANALYZER_TYPES.map(type => {
-          const { weak, covered, superEffective } = analyzeTeamTypes(team, type);
-          const uncovered = weak - covered;
+        {rows.map(({ type, weak, covered, superEffective, uncovered }) => {
           const markCount = Math.max(TEAM_SIZE, weak + superEffective);
           const marks = Array.from({ length: markCount }, (_, index) => {
             if (index < uncovered) return "weak";
@@ -94,6 +119,63 @@ export default function TypeAnalyzer({ members, pokedex, moveState, onRetry }: T
           <button type="button" onClick={onRetry}>Retry</button>
         </p>
       )}
+    </>
+  );
+
+  if (!compact) {
+    return (
+      <section className="type-analyzer" aria-labelledby={TITLE_ID}>
+        <h2 id={TITLE_ID}>TYPE VIABILITY</h2>
+        {content}
+      </section>
+    );
+  }
+
+  return (
+    <section
+      className="type-analyzer type-analyzer--disclosure"
+      aria-labelledby={TITLE_ID}
+      onKeyDown={event => {
+        if (event.key !== "Escape" || event.defaultPrevented || !open) return;
+        event.preventDefault();
+        close();
+      }}
+    >
+      <h2>
+        <button
+          ref={toggleRef}
+          className="type-analyzer__toggle"
+          type="button"
+          aria-labelledby={TITLE_ID}
+          aria-describedby={SUMMARY_ID}
+          aria-expanded={open}
+          aria-controls={PANEL_ID}
+          onClick={() => {
+            if (open) close();
+            else setOpen(true);
+          }}
+        >
+          <span className="type-analyzer__toggle-content">
+            <span id={TITLE_ID} className="type-analyzer__label">
+              <img src={clipboardPencilIcon} alt="" />
+              TYPE VIABILITY
+            </span>
+            <span id={SUMMARY_ID} className="type-analyzer__summary">
+              {SUMMARY_INDICATORS.map(({ tone, label }) => (
+                <span className="type-analyzer__count" key={tone}>
+                  <span className={`type-analyzer__indicator type-analyzer__mark--${tone}`} aria-hidden="true" />
+                  <span className="visually-hidden">{label}: </span>
+                  {totals[tone]}
+                </span>
+              ))}
+            </span>
+          </span>
+          <span className="type-analyzer__chevron" aria-hidden="true" />
+        </button>
+      </h2>
+      <div id={PANEL_ID} className="type-analyzer__panel" inert={!open}>
+        <div className="type-analyzer__body">{content}</div>
+      </div>
     </section>
   );
 }

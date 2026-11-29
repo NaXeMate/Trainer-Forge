@@ -35,7 +35,6 @@ const MOVE_CLASS_OPTIONS = [
 export type MoveLoadState = { status: "loading" | "error" } | { status: "success"; moves: MoveOption[] };
 
 type MovePickerProps = {
-  pokemonName?: string;
   selectedMoves?: readonly string[];
   moveIndex?: number;
   moveState: MoveLoadState;
@@ -48,7 +47,6 @@ type MovePickerProps = {
 };
 
 export default function MovePicker({
-  pokemonName,
   selectedMoves,
   moveIndex,
   moveState,
@@ -72,10 +70,10 @@ export default function MovePicker({
     <>
       <SearchResultStatus message={moveState.status === "success" ? countMessage : ""} />
       <div className="team-dialog__search">
-        <label htmlFor="team-picker-search">Search moves by name</label>
         <div className="team-dialog__search-row--tools">
           <input
             id="team-picker-search"
+            aria-label="Search moves by name"
             value={query}
             onChange={event => onQueryChange(event.target.value)}
             placeholder="Search moves…"
@@ -181,7 +179,6 @@ export default function MovePicker({
         </div>
       )}
 
-      <p className="team-dialog__picker-note">Choose a move for {pokemonName}.</p>
       {moveState.status === "loading" && <p role="status">Loading moves…</p>}
       {moveState.status === "error" && <div role="alert"><p>Could not load moves.</p><button type="button" className="team-dialog__primary" onClick={onRetry}>Retry</button></div>}
       {moveState.status === "success" && <>
@@ -196,7 +193,7 @@ export default function MovePicker({
               disabled={alreadySelected}
               onClick={() => onSelect(move)}
             >
-              <strong className="team-dialog__move-name">{move.name}</strong>
+              <strong className="team-dialog__move-name">{move.name.replace(/ (?=\d+$)/, "\u00a0")}</strong>
               <PokemonTypeBadge type={move.type} as="span" />
               {classIcon && (
                 <span
@@ -206,14 +203,18 @@ export default function MovePicker({
                   style={{ maskImage: `url("${classIcon}")` }}
                 />
               )}
-              <small>Power: {move.power || "—"} · Accuracy: {move.accuracy || "—"} · PP: {move.pp}</small>
-              {alreadySelected && <small>Already selected</small>}
+              {alreadySelected && <small className="team-dialog__move-note">Already selected</small>}
+              <span className="team-dialog__move-stats">
+                <span>Power</span><span>{move.power || "—"}</span>
+                <span>Accuracy</span><span>{move.accuracy || "—"}</span>
+                <span>PP</span><span>{move.pp}</span>
+              </span>
             </button>
           );
         })}</div>
         {!availableMoves.length ? <p>No moves have been recorded in the catalogue.</p> : !matchingMoves.length && <p>No moves match your search.</p>}
       </>}
-      <button className="team-dialog__primary" type="button" onClick={() => onSelect(null)}>Clear move</button>
+      <button className="team-dialog__primary team-dialog__clear-move" type="button" onClick={() => onSelect(null)}>CLEAR MOVE</button>
     </>
   );
 }

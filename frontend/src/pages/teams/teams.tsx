@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type MouseEvent,
   type ReactNode,
   type SubmitEvent,
@@ -58,6 +59,7 @@ import {
   type Modality,
 } from "../../utils/teamDraft";
 import { getPokemonTypes } from "../../utils/typeEffectiveness";
+import { getTypeColor } from "../../utils/pokemonPresentation";
 
 import MovePicker, { type MoveLoadState } from "./movePicker";
 import TypeAnalyzer from "./typeAnalyzer";
@@ -79,6 +81,17 @@ const LOAD_OPTIONS = [
 const blankTeam = emptyDraft();
 const ACTION_ERROR_ID = "team-action-error";
 const IMPORT_HELP_ID = "team-import-help";
+const COMPACT_TEAMS_QUERY = "(max-width: 49rem)";
+
+function subscribeToCompactTeams(onChange: () => void) {
+  const breakpoint = window.matchMedia(COMPACT_TEAMS_QUERY);
+  breakpoint.addEventListener("change", onChange);
+  return () => breakpoint.removeEventListener("change", onChange);
+}
+
+function isCompactTeams() {
+  return window.matchMedia(COMPACT_TEAMS_QUERY).matches;
+}
 
 type TeamActionError = {
   message: string;
@@ -212,6 +225,8 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const [attempt, setAttempt] = useState(0);
 
   const [dialog, setDialog] = useState<DialogState>(null);
+  const compact = useSyncExternalStore(subscribeToCompactTeams, isCompactTeams);
+  const showLoadSourceButtons = compact && dialog?.kind === "load" && !dialog.source;
   const [query, setQuery] = useState("");
   const [pickerPanel, setPickerPanel] = useState<PickerPanel | null>(null);
   const [statPoints, setStatPoints] = useState<StatPoints>(EMPTY_STAT_POINTS);
@@ -463,8 +478,11 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       if (!element.open) element.showModal();
       const input = element.querySelector<HTMLInputElement>("input");
       const cancel = element.querySelector<HTMLButtonElement>(".team-dialog__erase-actions button");
+      const source = element.querySelector<HTMLButtonElement>(
+        ".team-dialog__load-sources button, .team-dialog__profile-teams button",
+      );
       const close = element.querySelector<HTMLButtonElement>(".team-dialog__header button");
-      (input ?? cancel ?? close)?.focus();
+      (input ?? cancel ?? source ?? close)?.focus();
       return;
     }
 
@@ -478,7 +496,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
     (destination ?? document.getElementById("team-name"))?.focus();
     triggerRef.current = null;
     returnSlot.current = null;
-  }, [dialog]);
+  }, [dialog, showLoadSourceButtons]);
 
   useLayoutEffect(() => {
     if (!busy && document.activeElement === document.body) {
@@ -569,6 +587,8 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
 
   const isPokemonPicker = dialog?.kind === "pokemon";
   const moveDialog = dialog?.kind === "move" ? dialog : null;
+  const movePokemon = moveDialog ? selected[moveDialog.slot] : undefined;
+  const [moveType, moveSecondType] = movePokemon ? getPokemonTypes(movePokemon) : [];
   const isPicker = isPokemonPicker || moveDialog !== null;
   const spentPoints = getStatPointTotal(statPoints);
   const remainingPoints = STAT_POINT_BUDGET - spentPoints;
@@ -606,7 +626,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const isConfirmation = dialog?.kind === "clear" || dialog?.kind === "delete";
 
   const dialogTitle = dialog?.kind === "move"
-    ? `Choose move ${dialog.index + 1}`
+    ? `MOVE ${dialog.index + 1}`
     : {
         pokemon: "Choose a Pokémon",
         "stat-points": "Stat Points",
@@ -756,6 +776,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
             </section>
 
             <TypeAnalyzer
+              compact={compact}
               members={draft.members}
               pokedex={pokemonById}
               moveState={moveState}
@@ -915,7 +936,25 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
         onClick={event => { if (event.target === event.currentTarget) closeDialog(); }}
       >
         <div className="team-dialog__header">
-          <h2 id="team-dialog-title">{dialogTitle}</h2>
+          <h2 id="team-dialog-title">
+            {dialogTitle}{movePokemon && " "}
+            {movePokemon && (
+              <span className="team-dialog__move-subtitle">
+                for{" "}
+                <strong
+                  className={moveSecondType ? "team-dialog__move-pokemon--gradient" : undefined}
+                  style={{
+                    color: moveType ? getTypeColor(moveType) : undefined,
+                    backgroundImage: moveSecondType
+                      ? `linear-gradient(to right, ${getTypeColor(moveType)}, ${getTypeColor(moveSecondType)})`
+                      : undefined,
+                  }}
+                >
+                  {movePokemon.name}
+                </strong>
+              </span>
+            )}
+          </h2>
           {!isConfirmation && (
             <button
               type="button"
@@ -967,15 +1006,24 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           {profile.status === "loading" && <p role="status">Loading saved teams…</p>}
           {profile.status === "error" && <p role="alert">Could not load your saved teams.{" "}
             <button type="button" className="team-dialog__primary" onClick={retryProfile}>Retry</button></p>}
-          {profile.status === "ready" && (profileOptions.length ?
-            <Combobox
-              label="Teams from my profile"
-              placeholder="Choose a team"
-              value=""
-              inputClassName="team-control"
-              options={profileOptions}
-              onChange={loadFromProfile}
-            /> : <p>No saved teams.</p>)}
+          {profile.status === "ready" && (
+            profileOptions.length === 0 ? <p>No saved teams.</p> : compact ? (
+              <div className="team-dialog__profile-teams" role="group" aria-label="Teams from my profile">
+                {profileOptions.map(({ value, label }) => (
+                  <button key={value} type="button" onClick={() => loadFromProfile(value)}>{label}</button>
+                ))}
+              </div>
+            ) : (
+              <Combobox
+                label="Teams from my profile"
+                placeholder="Choose a team"
+                value=""
+                inputClassName="team-control"
+                options={profileOptions}
+                onChange={loadFromProfile}
+              />
+            )
+          )}
           <button
             className="team-dialog__secondary team-dialog__load-back"
             type="button"
@@ -983,7 +1031,13 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           >
             Back
           </button>
-        </> :
+        </> : showLoadSourceButtons ? (
+          <div className="team-dialog__load-sources" role="group" aria-label="Load source">
+            {LOAD_OPTIONS.map(({ value, label }) => (
+              <button key={value} type="button" onClick={() => chooseLoadSource(value)}>{label}</button>
+            ))}
+          </div>
+        ) :
           <Combobox
             label="Load source"
             placeholder="Choose a source"
@@ -995,7 +1049,6 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
             onChange={chooseLoadSource}
           />)}
         <MovePicker
-          pokemonName={moveDialog ? selected[moveDialog.slot]?.name : undefined}
           selectedMoves={moveDialog ? draft.members[moveDialog.slot]?.moves : undefined}
           moveIndex={moveDialog?.index}
           moveState={moveState}
@@ -1006,6 +1059,21 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           onRetry={retryMoves}
           onSelect={chooseMove}
         />
+        {moveDialog && (
+          <button
+            className="team-dialog__move-top"
+            type="button"
+            aria-label="Back to top"
+            onClick={() => dialogRef.current?.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+            })}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 19V5m-6 6 6-6 6 6" />
+            </svg>
+          </button>
+        )}
         <PokemonPicker
           active={isPokemonPicker}
           entries={entries}
