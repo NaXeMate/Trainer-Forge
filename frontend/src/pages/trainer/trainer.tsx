@@ -126,16 +126,48 @@ function trimArtwork(image: HTMLImageElement, trimTopOnly = false) {
   canvas.width = cropWidth;
   canvas.height = cropHeight;
   context.drawImage(image, cropLeft, top, cropWidth, cropHeight, 0, 0, cropWidth, cropHeight);
-  return { src: canvas.toDataURL(), heightRatio: cropHeight / height };
+  return {
+    src: canvas.toDataURL(),
+    heightRatio: cropHeight / height,
+    aspectRatio: width / height,
+    topInset: top / height,
+    bottomInset: (height - bottom - 1) / height,
+  };
 }
 
 function TrainerSprite({ image, name }: { image: string; name?: string }) {
-  const [trimmed, setTrimmed] = useState<string>();
+  const [trimmed, setTrimmed] = useState<ReturnType<typeof trimArtwork>>();
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useLayoutEffect(() => {
+    const sprite = imageRef.current;
+    const identity = sprite?.closest<HTMLElement>(".trainer-card__identity");
+    if (!trimmed || !sprite || !identity) return;
+
+    function alignSummary() {
+      if (!trimmed || !sprite || !identity) return;
+      const { width, height } = sprite.getBoundingClientRect();
+      const artworkHeight = Math.min(height, width / trimmed.aspectRatio);
+      const letterbox = (height - artworkHeight) / 2;
+      identity.style.setProperty("--trainer-mobile-sprite-top", `${letterbox + artworkHeight * trimmed.topInset}px`);
+      identity.style.setProperty("--trainer-mobile-sprite-bottom", `${letterbox + artworkHeight * trimmed.bottomInset}px`);
+    }
+
+    alignSummary();
+    const observer = new ResizeObserver(alignSummary);
+    observer.observe(sprite);
+    return () => {
+      observer.disconnect();
+      identity.style.removeProperty("--trainer-mobile-sprite-top");
+      identity.style.removeProperty("--trainer-mobile-sprite-bottom");
+    };
+  }, [trimmed]);
 
   return (
     <picture>
-      {trimmed && <source media="(width > 40rem)" srcSet={trimmed} />}
+      {trimmed && <source media="(width > 40rem)" srcSet={trimmed.src} />}
       <img
+        ref={imageRef}
         src={image}
         alt={name ?? ""}
         className={trimmed ? "trainer-card__fitted-sprite" : undefined}
@@ -143,7 +175,7 @@ function TrainerSprite({ image, name }: { image: string; name?: string }) {
           const sprite = event.currentTarget;
 
           if (!trimmed && new URL(sprite.currentSrc).origin === window.location.origin) {
-            setTrimmed(trimArtwork(sprite)?.src);
+            setTrimmed(trimArtwork(sprite));
           }
         }}
       />

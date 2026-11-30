@@ -1,13 +1,28 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 
 import ArrowButton from "../../components/common/arrowButton";
 import { getAchievementProgress, type AchievementProgress } from "../../services/achievementService";
 import { getAchievementIcon, hiddenAchievementIcon } from "../../utils/achievementIcons";
 
 const ACHIEVEMENT_COLUMNS = 5;
+const MOBILE_ACHIEVEMENT_COLUMNS = 3;
 const ACHIEVEMENT_ROWS = 3;
+const MOBILE_QUERY = "(max-width: 40rem)";
+const SWIPE_DIRECTION_THRESHOLD = 10;
+
+function subscribeToMobile(onChange: () => void) {
+  const breakpoint = window.matchMedia(MOBILE_QUERY);
+  breakpoint.addEventListener("change", onChange);
+  return () => breakpoint.removeEventListener("change", onChange);
+}
+
+function isMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
 
 export default function TrainerAchievements({ token }: { token: string }) {
+  const mobile = useSyncExternalStore(subscribeToMobile, isMobile);
+  const visibleColumns = mobile ? MOBILE_ACHIEVEMENT_COLUMNS : ACHIEVEMENT_COLUMNS;
   const [state, setState] = useState<{ status: "loading" | "error" } |
     { status: "success"; achievements: AchievementProgress[] }>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -16,6 +31,7 @@ export default function TrainerAchievements({ token }: { token: string }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   const focusBadgeColumn = useRef<number | null>(null);
+  const swipe = useRef<{ pointerId: number; x: number; y: number; columnStep: number; dragging: boolean } | null>(null);
 
   useEffect(() => {
     function dismissOnEscape(event: KeyboardEvent) {
@@ -43,9 +59,9 @@ export default function TrainerAchievements({ token }: { token: string }) {
 
   const achievements = state.status === "success" ? state.achievements : [];
   const columns = Math.ceil(achievements.length / ACHIEVEMENT_ROWS);
-  const lastOffset = Math.max(0, columns - ACHIEVEMENT_COLUMNS);
+  const lastOffset = Math.max(0, columns - visibleColumns);
   const offset = Math.min(columnOffset, lastOffset);
-  const initialSlots = ACHIEVEMENT_COLUMNS * ACHIEVEMENT_ROWS;
+  const initialSlots = visibleColumns * ACHIEVEMENT_ROWS;
 
   useLayoutEffect(() => {
     const column = focusBadgeColumn.current;
@@ -59,10 +75,57 @@ export default function TrainerAchievements({ token }: { token: string }) {
     if (nextOffset < 0 || nextOffset > lastOffset) return;
     if (document.activeElement === trigger && (nextOffset === 0 || nextOffset === lastOffset)) {
       // Use a column that stays visible while the grid animates.
-      focusBadgeColumn.current = direction < 0 ? offset : offset + ACHIEVEMENT_COLUMNS - 1;
+      focusBadgeColumn.current = direction < 0 ? offset : offset + visibleColumns - 1;
     }
     setDismissedTooltip(null);
     setColumnOffset(nextOffset);
+  }
+
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    const grid = gridRef.current;
+    if (!mobile || lastOffset === 0 || event.pointerType !== "touch" || !event.isPrimary || !grid) return;
+    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    const columnStep = (grid.getBoundingClientRect().width + gap) / visibleColumns;
+    swipe.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, columnStep, dragging: false };
+  }
+
+  function moveSwipe(event: PointerEvent<HTMLDivElement>) {
+    const gesture = swipe.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    const distance = event.clientX - gesture.x;
+    if (!gesture.dragging) {
+      const verticalDistance = Math.abs(event.clientY - gesture.y);
+      if (verticalDistance >= SWIPE_DIRECTION_THRESHOLD && verticalDistance > Math.abs(distance)) {
+        swipe.current = null;
+        return;
+      }
+      if (Math.abs(distance) < SWIPE_DIRECTION_THRESHOLD) return;
+      gesture.dragging = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.dragging = "";
+    }
+
+    const minimum = (offset - lastOffset) * gesture.columnStep;
+    const maximum = offset * gesture.columnStep;
+    const dragDistance = Math.min(maximum, Math.max(minimum, distance));
+    event.currentTarget.style.setProperty("--achievement-drag", `${dragDistance}px`);
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.type === "lostpointercapture" && event.target !== event.currentTarget) return;
+    const gesture = swipe.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    swipe.current = null;
+    if (!gesture.dragging) return;
+    delete event.currentTarget.dataset.dragging;
+    event.currentTarget.style.removeProperty("--achievement-drag");
+
+    if (event.type === "pointerup") {
+      const columnsDragged = (gesture.x - event.clientX) / gesture.columnStep;
+      const nextOffset = Math.min(lastOffset, Math.max(0, Math.round(offset + columnsDragged)));
+      setDismissedTooltip(null);
+      setColumnOffset(nextOffset);
+    }
   }
 
   return (
@@ -71,7 +134,7 @@ export default function TrainerAchievements({ token }: { token: string }) {
       <span className="visually-hidden" role="status">
         {state.status === "loading" && "Loading achievements…"}
         {state.status === "success" && (achievements.length
-          ? `Showing achievement columns ${offset + 1} to ${Math.min(offset + ACHIEVEMENT_COLUMNS, columns)}.`
+          ? `Showing achievement columns ${offset + 1} to ${Math.min(offset + visibleColumns, columns)}.`
           : "No achievements available.")}
       </span>
       {state.status === "loading" && <p>Loading achievements…</p>}
@@ -96,21 +159,28 @@ export default function TrainerAchievements({ token }: { token: string }) {
             disabled={offset === 0}
             onClick={event => changeColumn(-1, event.currentTarget)}
           />
-          <div className="trainer-achievements__viewport">
+          <div
+            className="trainer-achievements__viewport"
+            onPointerDown={startSwipe}
+            onPointerMove={moveSwipe}
+            onPointerUp={finishSwipe}
+            onPointerCancel={finishSwipe}
+            onLostPointerCapture={finishSwipe}
+          >
             <ul
               ref={gridRef}
               className="trainer-achievements__grid"
               id="trainer-achievements-grid"
-              style={{ "--achievement-columns": ACHIEVEMENT_COLUMNS, "--achievement-offset": offset } as CSSProperties}
+              style={{ "--achievement-columns": visibleColumns, "--achievement-offset": offset } as CSSProperties}
             >
               {achievements.map((achievement, index) => {
-                // Keep the first fifteen badges in their original positions, then fill new columns.
-                const column = index < initialSlots ? index % ACHIEVEMENT_COLUMNS
-                  : ACHIEVEMENT_COLUMNS + Math.floor((index - initialSlots) / ACHIEVEMENT_ROWS);
-                const row = index < initialSlots ? Math.floor(index / ACHIEVEMENT_COLUMNS)
+                // Fill the first screen by row, then append badges in columns.
+                const column = index < initialSlots ? index % visibleColumns
+                  : visibleColumns + Math.floor((index - initialSlots) / ACHIEVEMENT_ROWS);
+                const row = index < initialSlots ? Math.floor(index / visibleColumns)
                   : (index - initialSlots) % ACHIEVEMENT_ROWS;
                 const visibleColumn = column - offset;
-                const midpoint = (ACHIEVEMENT_COLUMNS - 1) / 2;
+                const midpoint = (visibleColumns - 1) / 2;
                 const tooltipAlign = visibleColumn < midpoint ? "start" : visibleColumn > midpoint ? "end" : "center";
                 // The progress API masks hidden achievements until they are unlocked.
                 const hidden = !achievement.unlocked && achievement.name === "???";
@@ -120,7 +190,7 @@ export default function TrainerAchievements({ token }: { token: string }) {
                   key={achievement.id}
                   className="trainer-achievements__slot"
                   style={{ gridColumn: column + 1, gridRow: row + 1 }}
-                  inert={visibleColumn < 0 || visibleColumn >= ACHIEVEMENT_COLUMNS}
+                  inert={visibleColumn < 0 || visibleColumn >= visibleColumns}
                   data-tooltip-align={tooltipAlign}
                   data-column={column}
                   data-tooltip-dismissed={dismissedTooltip === achievement.id || undefined}

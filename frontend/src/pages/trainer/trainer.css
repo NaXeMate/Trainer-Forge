@@ -515,13 +515,21 @@ button.trainer-card__choice:hover span {
 }
 
 @media (max-width: 40rem) {
-  .trainer-card__identity,
   .trainer-card__details {
     grid-template-columns: minmax(0, 1fr);
+    margin-block-start: var(--space-6);
+    row-gap: var(--space-8);
   }
 
   .trainer-card__identity {
-    grid-template-areas: "sprite" "profile";
+    grid-template-columns: min(12rem, 57%) minmax(0, 1fr);
+    grid-template-areas: "sprite profile" "separator separator";
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .trainer-card__identity:has(> .trainer-card__fields) {
+    grid-template-areas: "sprite sprite" "profile profile";
+    gap: var(--trainer-column-gap);
   }
 
   .trainer-card__choice--sprite {
@@ -529,11 +537,87 @@ button.trainer-card__choice:hover span {
     width: min(100%, 12rem);
   }
 
+  .trainer-card__summary {
+    display: contents;
+  }
+
+  .trainer-card__summary-content {
+    grid-area: profile;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-width: 0;
+    padding-block: var(--trainer-mobile-sprite-top, 2.5rem) var(--trainer-mobile-sprite-bottom, 0px);
+    padding-inline-end: 0;
+  }
+
+  .trainer-card__summary-content h2 {
+    padding-inline-end: 2.75rem;
+  }
+
+  .trainer-card__title {
+    margin-block-start: 0;
+  }
+
+  .trainer-card__separator {
+    grid-area: separator;
+  }
+
   .trainer-card__favorites {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .trainer-card__choice--game .trainer-card__favorite-artwork,
+  .trainer-card__choice--pokemon .trainer-card__favorite-artwork {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+  }
+
+  .trainer-card__choice--game .trainer-card__artwork-image,
+  .trainer-card__choice--pokemon .trainer-card__artwork-image {
+    object-position: center;
+  }
+
+  .trainer-card__choice--game .trainer-card__favorite-artwork {
+    padding-block-end: 0;
+  }
+
+  .trainer-card__choice--game .trainer-card__favorite-label {
+    translate: 0 40%;
   }
 
   .trainer-achievements__body {
     --achievement-grid-max-width: 27rem;
+  }
+
+  .trainer-achievements__viewport {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .trainer-achievements__grid {
+    translate: calc(-1 * var(--achievement-offset) * (100% + var(--achievement-gap)) / var(--achievement-columns) + var(--achievement-drag, 0px));
+  }
+
+  .trainer-achievements__viewport[data-dragging] .trainer-achievements__grid {
+    transition: none;
+  }
+
+  .trainer-achievements__viewport[data-dragging] .trainer-achievements__tooltip {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 23rem) {
+  .trainer-card__summary-content {
+    gap: var(--space-1);
+  }
+
+  .trainer-card__summary-content h2 {
+    font-size: 1.25rem;
+    padding-inline-end: 1.75rem;
   }
 }
