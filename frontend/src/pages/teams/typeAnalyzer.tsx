@@ -11,7 +11,7 @@ import {
   type PokemonType,
 } from "../../utils/typeEffectiveness";
 
-import type { MoveLoadState } from "./movePicker";
+import type { MoveLoadState } from "../../components/common/movePicker";
 
 const ANALYZER_TYPES: readonly PokemonType[] = [
   "GRASS", "FIRE", "WATER", "NORMAL", "ELECTRIC", "GHOST",

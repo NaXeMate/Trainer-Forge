@@ -1,24 +1,27 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
 
-import physicalMoveIcon from "../../assets/icons/movesClasses/physical.svg";
-import specialMoveIcon from "../../assets/icons/movesClasses/special.svg";
-import statusMoveIcon from "../../assets/icons/movesClasses/status.svg";
-import sortIcon from "../../assets/icons/pokedex/sort.svg";
-import Combobox from "../../components/common/combobox";
-import type { PickerPanel } from "../../components/common/pokemonPicker";
-import PokemonTypeBadge from "../../components/common/pokemonTypeBadge";
-import PokemonTypeCombobox from "../../components/common/pokemonTypeCombobox";
-import SearchResultStatus from "../../components/common/searchResultStatus";
-import SortOptions from "../../components/common/sortOptions";
-import StatisticSlider from "../../components/common/statisticSlider";
-import type { MoveOption } from "../../types/moveTypes";
+import physicalMoveIcon from "../../../assets/icons/movesClasses/physical.svg";
+import specialMoveIcon from "../../../assets/icons/movesClasses/special.svg";
+import statusMoveIcon from "../../../assets/icons/movesClasses/status.svg";
+import sortIcon from "../../../assets/icons/pokedex/sort.svg";
+import Combobox from "../combobox";
+import type { PickerPanel } from "../pokemonPicker";
+import PokemonTypeBadge from "../pokemonTypeBadge";
+import PokemonTypeCombobox from "../pokemonTypeCombobox";
+import SearchResultStatus from "../searchResultStatus";
+import SortOptions from "../sortOptions";
+import StatisticSlider from "../statisticSlider";
+import type { MoveOption } from "../../../types/moveTypes";
 import {
   EMPTY_MOVE_FILTERS,
   getTeamPickerMoves,
   MOVE_RANGES,
   TEAM_MOVE_SORT_GROUPS,
   type MoveSortCriterion,
-} from "../../utils/teamPicker";
+  type MoveFilters,
+} from "../../../utils/teamPicker";
+
+import "./movePicker.css";
 
 const MOVE_CLASS_ICONS = new Map([
   ["PHYSICAL", physicalMoveIcon],
@@ -32,11 +35,22 @@ const MOVE_CLASS_OPTIONS = [
   { value: "STATUS", label: "Status" },
 ];
 
+const [power, accuracy, moveClass, pp, name] = TEAM_MOVE_SORT_GROUPS[0].options;
+const MOBILE_MOVE_SORT_GROUPS = [
+  { label: "Moves", options: [name, moveClass] },
+  { label: "Move stats", options: [power, accuracy, pp] },
+];
+
 export type MoveLoadState = { status: "loading" | "error" } | { status: "success"; moves: MoveOption[] };
 
-type MovePickerProps = {
-  selectedMoves?: readonly string[];
-  moveIndex?: number;
+export type MovePickerProps = {
+  compact: boolean;
+  selectedMoves: readonly string[];
+  moveIndex: number;
+  moveSort: MoveSortCriterion[];
+  setMoveSort: (criteria: MoveSortCriterion[]) => void;
+  moveFilters: MoveFilters;
+  setMoveFilters: Dispatch<SetStateAction<MoveFilters>>;
   moveState: MoveLoadState;
   query: string;
   onQueryChange: (query: string) => void;
@@ -47,8 +61,13 @@ type MovePickerProps = {
 };
 
 export default function MovePicker({
+  compact,
   selectedMoves,
   moveIndex,
+  moveSort,
+  setMoveSort,
+  moveFilters,
+  setMoveFilters,
   moveState,
   query,
   onQueryChange,
@@ -57,11 +76,6 @@ export default function MovePicker({
   onRetry,
   onSelect,
 }: MovePickerProps) {
-  const [moveSort, setMoveSort] = useState<MoveSortCriterion[]>([]);
-  const [moveFilters, setMoveFilters] = useState(EMPTY_MOVE_FILTERS);
-
-  if (moveIndex === undefined) return null;
-
   const availableMoves = moveState.status === "success" ? moveState.moves : [];
   const matchingMoves = getTeamPickerMoves(availableMoves, query, moveFilters, moveSort);
 
@@ -118,7 +132,7 @@ export default function MovePicker({
           role="region"
           aria-label="Sort options"
         >
-          <SortOptions groups={TEAM_MOVE_SORT_GROUPS} criteria={moveSort} onChange={setMoveSort} />
+          <SortOptions groups={compact ? MOBILE_MOVE_SORT_GROUPS : TEAM_MOVE_SORT_GROUPS} criteria={moveSort} onChange={setMoveSort} />
         </div>
       )}
       {panel === "filter" && (
@@ -184,7 +198,7 @@ export default function MovePicker({
       {moveState.status === "success" && <>
         <p className="team-dialog__count" aria-hidden="true">{countMessage}</p>
         <div className="team-dialog__results team-dialog__moves">{matchingMoves.map(move => {
-          const alreadySelected = selectedMoves?.some((name, index) => index !== moveIndex && name === move.name);
+          const alreadySelected = selectedMoves.some((name, index) => index !== moveIndex && name === move.name);
           const classIcon = MOVE_CLASS_ICONS.get(move.moveClass.toUpperCase());
           return (
             <button
@@ -215,6 +229,19 @@ export default function MovePicker({
         {!availableMoves.length ? <p>No moves have been recorded in the catalogue.</p> : !matchingMoves.length && <p>No moves match your search.</p>}
       </>}
       <button className="team-dialog__primary team-dialog__clear-move" type="button" onClick={() => onSelect(null)}>CLEAR MOVE</button>
+      <button
+        className="team-dialog__move-top"
+        type="button"
+        aria-label="Back to top"
+        onClick={event => event.currentTarget.closest("dialog")?.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        })}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5m-6 6 6-6 6 6" />
+        </svg>
+      </button>
     </>
   );
 }

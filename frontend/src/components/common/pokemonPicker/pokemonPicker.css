@@ -118,6 +118,42 @@
   width: auto;
 }
 
+@media (max-width: 49rem) {
+  .team-dialog__sort .pokedex-sort__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0.125rem;
+  }
+
+  .team-dialog__sort .pokedex-sort__group {
+    margin-block-start: 0.5rem;
+  }
+
+  .team-dialog__sort .pokedex-sort__label {
+    flex: 1;
+    gap: 0.375rem;
+    padding: 0.375rem 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .team-dialog__sort .pokedex-sort__selection {
+    padding: 0 0.25rem 0.25rem;
+  }
+
+  .team-dialog__sort .pokedex-sort__direction {
+    flex: 0 1 auto;
+    gap: 0.25rem;
+    min-width: 0;
+    padding-inline: 0.25rem;
+    white-space: normal;
+  }
+
+  .team-dialog__sort .pokedex-sort__direction svg {
+    flex: none;
+    width: 0.875rem;
+  }
+}
+
 .team-dialog__picker-note { margin-block-start: 0.75rem; }
 
 .team-dialog__filters {

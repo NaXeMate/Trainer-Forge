@@ -53,7 +53,6 @@ export default function PokemonPicker({
     <>
       <SearchResultStatus message={status === "success" ? countMessage : ""} />
       <div className="team-dialog__search">
-        <label htmlFor={id + "-search"}>Search Pokémon by name or ID</label>
         <div className="team-dialog__search-row--tools">
           <input
             id={id + "-search"}

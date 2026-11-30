@@ -1,0 +1,159 @@
+.team-dialog__results.team-dialog__moves {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.team-dialog__results.team-dialog__moves > button {
+  --move-class-inset: 0.625rem;
+  --move-class-size: 1.25rem;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  padding-block: calc(var(--move-class-inset) + var(--move-class-size)) var(--move-class-inset);
+  position: relative;
+}
+
+.team-dialog__moves .team-dialog__move-name {
+  align-content: end;
+  font-size: 1rem;
+  line-height: 1.125;
+  min-block-size: 2.25em;
+  overflow-wrap: normal;
+  text-align: center;
+  text-wrap: balance;
+  width: 100%;
+}
+
+.team-dialog__move-stats {
+  align-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.5rem;
+  width: 100%;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  text-align: start;
+  text-transform: uppercase;
+}
+
+.team-dialog__move-subtitle {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.25;
+}
+
+.team-dialog__move-subtitle strong {
+  font-weight: var(--font-weight-bold);
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .team-dialog__move-pokemon--gradient {
+    display: inline-block;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .team-dialog__move-pokemon--gradient {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.team-dialog__clear-move {
+  display: block;
+  margin-inline: auto;
+  min-block-size: 2.75rem;
+}
+
+.team-dialog__move-top {
+  background: var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent-contrast);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-block-start: -2.75rem;
+  margin-inline-start: auto;
+  position: sticky;
+  inset-block-end: 1.5rem;
+  z-index: 1;
+}
+
+.team-dialog__move-top:hover {
+  background: var(--color-accent-hover);
+}
+
+.team-dialog__move-top svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.team-dialog__move-stats > :nth-child(even) {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.team-dialog__move-note {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  inset-block-start: var(--move-class-inset);
+  inset-inline-start: 0.75rem;
+  position: absolute;
+}
+
+.team-dialog__move-class {
+  background-color: var(--color-secondary-text);
+  block-size: var(--move-class-size);
+  inline-size: var(--move-class-size);
+  inset-block-start: var(--move-class-inset);
+  inset-inline-end: var(--move-class-inset);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  position: absolute;
+}
+
+.team-dialog__moves .pokemon-type-badge {
+  --type-icon-size: 1.375rem;
+  --type-label-padding: 0.25rem;
+  --move-badge-width: 6.25rem;
+  --move-badge-label-size: 0.75rem;
+
+  block-size: var(--type-icon-size);
+  container-type: inline-size;
+  inline-size: min(var(--move-badge-width), 100%);
+  font-weight: var(--font-weight-semibold);
+}
+
+.team-dialog__moves .pokemon-type-badge__icon {
+  flex-basis: var(--type-icon-size);
+  block-size: 100%;
+}
+
+.team-dialog__moves .pokemon-type-badge__icon img {
+  block-size: var(--move-badge-label-size);
+}
+
+.team-dialog__moves .pokemon-type-badge__label {
+  font-size: min(var(--move-badge-label-size), calc((100cqi - var(--type-icon-size) - 2 * var(--type-label-padding)) * 0.17));
+  padding-inline: var(--type-label-padding);
+  white-space: nowrap;
+}
+
+@media (max-width: 49rem) {
+  .team-dialog__results.team-dialog__moves {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, 45%)), 1fr));
+  }
+
+  .team-dialog__moves .pokemon-type-badge {
+    --type-icon-size: 1.125rem;
+    --move-badge-width: 5.25rem;
+    --move-badge-label-size: 0.6875rem;
+  }
+}

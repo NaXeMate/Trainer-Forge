@@ -61,7 +61,8 @@ import {
 import { getPokemonTypes } from "../../utils/typeEffectiveness";
 import { getTypeColor } from "../../utils/pokemonPresentation";
 
-import MovePicker, { type MoveLoadState } from "./movePicker";
+import type { MoveLoadState } from "../../components/common/movePicker";
+import { EMPTY_MOVE_FILTERS, type MoveSortCriterion } from "../../utils/teamPicker";
 import TypeAnalyzer from "./typeAnalyzer";
 
 import "../../styles/pokemonTypeColors.css";
@@ -232,11 +233,14 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const [statPoints, setStatPoints] = useState<StatPoints>(EMPTY_STAT_POINTS);
 
   const [moveState, setMoveState] = useState<MoveLoadState>({ status: "loading" });
+  // Share the picker preferences across all team cards and dialog openings.
+  const [moveSort, setMoveSort] = useState<MoveSortCriterion[]>([]);
+  const [moveFilters, setMoveFilters] = useState(EMPTY_MOVE_FILTERS);
   const [moveAttempt, setMoveAttempt] = useState(0);
   const [itemCatalogue, setItemCatalogue] = useState<ItemCatalogue>({ status: "loading" });
   const [itemAttempt, setItemAttempt] = useState(0);
 
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [dialogElement, setDialogElement] = useState<HTMLDialogElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const returnSlot = useRef<number | null>(null);
 
@@ -472,7 +476,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   }
 
   useLayoutEffect(() => {
-    const element = dialogRef.current;
+    const element = dialogElement;
     if (!element) return;
     if (dialog) {
       if (!element.open) element.showModal();
@@ -496,7 +500,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
     (destination ?? document.getElementById("team-name"))?.focus();
     triggerRef.current = null;
     returnSlot.current = null;
-  }, [dialog, showLoadSourceButtons]);
+  }, [dialog, dialogElement, showLoadSourceButtons]);
 
   useLayoutEffect(() => {
     if (!busy && document.activeElement === document.body) {
@@ -527,7 +531,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   function chooseLoadSource(source: string) {
     if (source === "profile") setDialog({ kind: "load", source });
     if (source === "json") {
-      dialogRef.current?.close();
+      dialogElement?.close();
       closeDialog();
       fileInput.current?.click();
     }
@@ -679,6 +683,22 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
                     onRemove={() => removeMember(slot)}
                     onReplace={chooseSlotPokemon}
                     onChooseMove={(index, trigger) => openDialog({ kind: "move", slot, index, pokedexId: pokemon.id }, trigger)}
+                    movePicker={moveDialog?.slot === slot && dialogElement ? {
+                      dialog: dialogElement,
+                      compact,
+                      moveIndex: moveDialog.index,
+                      moveState,
+                      moveSort,
+                      setMoveSort,
+                      moveFilters,
+                      setMoveFilters,
+                      query,
+                      onQueryChange: setQuery,
+                      panel: pickerPanel,
+                      setPanel: setPickerPanel,
+                      onRetry: retryMoves,
+                      onSelect: chooseMove,
+                    } : undefined}
                     onClearMove={index => updateMove(slot, index, "")}
                     onAbilityChange={ability => updateMember(slot, { ability })}
                     onItemChange={item => updateMember(slot, { item })}
@@ -921,7 +941,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
       <dialog
         className={isPicker ? "team-dialog team-dialog--picker" : isConfirmation ? "team-dialog team-dialog--erase" :
           dialog?.kind === "load" ? "team-dialog team-dialog--load" : "team-dialog"}
-        ref={dialogRef}
+        ref={setDialogElement}
         aria-labelledby="team-dialog-title"
         aria-describedby={isConfirmation ? "team-erase-description" : undefined}
         onCancel={event => {
@@ -1048,32 +1068,6 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
             instantSelection
             onChange={chooseLoadSource}
           />)}
-        <MovePicker
-          selectedMoves={moveDialog ? draft.members[moveDialog.slot]?.moves : undefined}
-          moveIndex={moveDialog?.index}
-          moveState={moveState}
-          query={query}
-          onQueryChange={setQuery}
-          panel={pickerPanel}
-          setPanel={setPickerPanel}
-          onRetry={retryMoves}
-          onSelect={chooseMove}
-        />
-        {moveDialog && (
-          <button
-            className="team-dialog__move-top"
-            type="button"
-            aria-label="Back to top"
-            onClick={() => dialogRef.current?.scrollTo({
-              top: 0,
-              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-            })}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 19V5m-6 6 6-6 6 6" />
-            </svg>
-          </button>
-        )}
         <PokemonPicker
           active={isPokemonPicker}
           entries={entries}

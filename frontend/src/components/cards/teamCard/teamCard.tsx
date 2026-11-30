@@ -1,5 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 
+import { createPortal } from "react-dom";
+
 import megaEvolutionIcon from "../../../assets/icons/specialGimmicks/megaevolution.svg";
 import zPowerIcon from "../../../assets/icons/specialGimmicks/z-power.svg";
 import { POKEDEX_STATS } from "../../../constants/pokedex";
@@ -12,6 +14,7 @@ import Combobox, { type ComboboxOption } from "../../common/combobox";
 import "../../../styles/pokemonTypeColors.css";
 import "../../../styles/teamControl.css";
 import "./teamCard.css";
+import MovePicker, { type MovePickerProps } from "../../common/movePicker";
 
 type ItemOption = ComboboxOption & { type: EquippableItemType };
 
@@ -33,6 +36,7 @@ type TeamCardProps = {
   onRemove: () => void;
   onReplace: (trigger: HTMLButtonElement) => void;
   onChooseMove: (index: number, trigger: HTMLButtonElement) => void;
+  movePicker?: Omit<MovePickerProps, "selectedMoves"> & { dialog: HTMLDialogElement };
   onClearMove: (index: number) => void;
   onAbilityChange: (ability: string) => void;
   onItemChange: (item: string) => void;
@@ -96,6 +100,7 @@ export default function TeamCard({
   onRemove,
   onReplace,
   onChooseMove,
+  movePicker,
   onClearMove,
   onAbilityChange,
   onItemChange,
@@ -227,6 +232,7 @@ export default function TeamCard({
           </button>
         </div>
       </div>
+      {movePicker && createPortal(<MovePicker {...movePicker} selectedMoves={moves} />, movePicker.dialog)}
     </article>
   );
 }
