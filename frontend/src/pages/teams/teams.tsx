@@ -4,7 +4,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type MouseEvent,
   type ReactNode,
   type SubmitEvent,
@@ -18,10 +17,11 @@ import Footer from "../../components/layout/footer";
 import TeamCard, { type ItemCatalogue } from "../../components/cards/teamCard";
 import AccentCheckbox from "../../components/common/accentCheckbox";
 import Combobox from "../../components/common/combobox";
+import type { MoveLoadState } from "../../components/common/movePicker";
 import PokemonPicker, { type PickerPanel } from "../../components/common/pokemonPicker";
-import { POKEDEX_STATS } from "../../constants/pokedex";
 import { gameCatalogue, teamNatures } from "../../constants/teamCatalogue";
 import { useAuth } from "../../context/useAuth";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useSessionTeamDraft, useSessionTeamDraftRevision } from "../../hooks/useSessionTeamDraft";
 import { checkAchievements, type AchievementProgress } from "../../services/achievementService";
 import { ApiError } from "../../services/api";
@@ -40,11 +40,10 @@ import type { PokedexEntry, PokedexStat } from "../../types/pokedexTypes";
 import {
   EMPTY_STAT_POINTS,
   getStatPointLimit,
-  getStatPointTotal,
   isValidStatPoints,
-  STAT_POINT_BUDGET,
   type StatPoints,
 } from "../../utils/championsStatPoints";
+import { getTypeColor } from "../../utils/pokemonPresentation";
 import {
   commonMonotypeTypes,
   emptyDraft,
@@ -58,11 +57,10 @@ import {
   type Member,
   type Modality,
 } from "../../utils/teamDraft";
-import { getPokemonTypes } from "../../utils/typeEffectiveness";
-import { getTypeColor } from "../../utils/pokemonPresentation";
-
-import type { MoveLoadState } from "../../components/common/movePicker";
 import { EMPTY_MOVE_FILTERS, type MoveSortCriterion } from "../../utils/teamPicker";
+import { getPokemonTypes } from "../../utils/typeEffectiveness";
+
+import StatPointsForm from "./statPointsForm";
 import TypeAnalyzer from "./typeAnalyzer";
 
 import "../../styles/pokemonTypeColors.css";
@@ -84,16 +82,6 @@ const ACTION_ERROR_ID = "team-action-error";
 const IMPORT_HELP_ID = "team-import-help";
 const COMPACT_TEAMS_QUERY = "(max-width: 49rem)";
 
-function subscribeToCompactTeams(onChange: () => void) {
-  const breakpoint = window.matchMedia(COMPACT_TEAMS_QUERY);
-  breakpoint.addEventListener("change", onChange);
-  return () => breakpoint.removeEventListener("change", onChange);
-}
-
-function isCompactTeams() {
-  return window.matchMedia(COMPACT_TEAMS_QUERY).matches;
-}
-
 type TeamActionError = {
   message: string;
   targets?: string[];
@@ -109,7 +97,6 @@ type DialogState =
   | { kind: "clear" | "delete" }
   | null;
 
-/** Team builder backed by the current trainer's working draft. */
 export default function Teams() {
   const { session, accessToken, logout, retry } = useAuth();
   const draftRevision = useSessionTeamDraftRevision();
@@ -226,7 +213,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const [attempt, setAttempt] = useState(0);
 
   const [dialog, setDialog] = useState<DialogState>(null);
-  const compact = useSyncExternalStore(subscribeToCompactTeams, isCompactTeams);
+  const compact = useMediaQuery(COMPACT_TEAMS_QUERY);
   const showLoadSourceButtons = compact && dialog?.kind === "load" && !dialog.source;
   const [query, setQuery] = useState("");
   const [pickerPanel, setPickerPanel] = useState<PickerPanel | null>(null);
@@ -543,12 +530,22 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   }
 
   function updateMember(slot: number, update: Partial<Member>) {
-    setDraft(previous => ({ ...previous, members: previous.members.map((member, index) => index === slot && member ? { ...member, ...update } : member) }));
+    setDraft(previous => ({
+      ...previous,
+      members: previous.members.map((member, index) =>
+        index === slot && member ? { ...member, ...update } : member,
+      ),
+    }));
   }
 
   function removeMember(slot: number) {
     if (operation.current) return;
-    setDraft(previous => ({ ...previous, members: previous.members.map((value, index) => index === slot ? null : value) }));
+
+    setDraft(previous => ({
+      ...previous,
+      members: previous.members.map((member, index) => index === slot ? null : member),
+    }));
+
     requestAnimationFrame(() => {
       document.getElementById(`team-slot-${slot + 1}`)?.querySelector<HTMLButtonElement>(".team-slot__add")?.focus();
     });
@@ -594,12 +591,13 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
   const movePokemon = moveDialog ? selected[moveDialog.slot] : undefined;
   const [moveType, moveSecondType] = movePokemon ? getPokemonTypes(movePokemon) : [];
   const isPicker = isPokemonPicker || moveDialog !== null;
-  const spentPoints = getStatPointTotal(statPoints);
-  const remainingPoints = STAT_POINT_BUDGET - spentPoints;
 
   function changeStatPoints(stat: PokedexStat, requestedPoints: number) {
     setStatPoints(previous => {
-      const points = Math.min(getStatPointLimit(previous, stat), Math.max(0, Math.trunc(requestedPoints) || 0));
+      const limit = getStatPointLimit(previous, stat);
+      const nonNegativePoints = Math.max(0, Math.trunc(requestedPoints) || 0);
+      const points = Math.min(limit, nonNegativePoints);
+
       return { ...previous, [stat]: points };
     });
   }
@@ -1084,73 +1082,12 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
           onSelect={choosePokemon}
         />
         {dialog?.kind === "stat-points" && (
-          <form onSubmit={saveStatPoints} className="team-dialog__stat-points">
-            <div className="team-dialog__stat-budget">
-              <p id="team-stat-budget" role="status">
-                <strong>{remainingPoints < 0 ? `${-remainingPoints} SP over budget` : `${remainingPoints} SP remaining`}</strong>
-                {" "}<span>{spentPoints} / {STAT_POINT_BUDGET} used</span>
-              </p>
-              <progress
-                aria-label="Stat Points used"
-                value={Math.min(spentPoints, STAT_POINT_BUDGET)}
-                max={STAT_POINT_BUDGET}
-              />
-            </div>
-            {POKEDEX_STATS.map(({ stat, label }) => {
-              const value = statPoints[stat];
-              const limit = getStatPointLimit(statPoints, stat);
-              return (
-                <div key={stat} className="team-dialog__stat-row">
-                  <label htmlFor={`team-stat-${stat}`}>{label}</label>
-                  <div className="team-dialog__stat-stepper">
-                    <button
-                      type="button"
-                      aria-label={`Decrease ${label}`}
-                      disabled={value === 0}
-                      onClick={() => changeStatPoints(stat, value - 1)}
-                    >
-                      -
-                    </button>
-                    <input
-                      id={`team-stat-${stat}`}
-                      type="number"
-                      aria-describedby="team-stat-budget"
-                      min={0}
-                      max={limit}
-                      step={1}
-                      required
-                      value={value}
-                      onChange={event => changeStatPoints(stat, event.currentTarget.valueAsNumber)}
-                    />
-                    <button
-                      type="button"
-                      aria-label={`Increase ${label}`}
-                      disabled={value >= limit}
-                      onClick={() => changeStatPoints(stat, value + 1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-            <div className="team-dialog__stat-actions">
-              <button
-                type="button"
-                disabled={spentPoints === 0}
-                onClick={() => setStatPoints(EMPTY_STAT_POINTS)}
-              >
-                Reset
-              </button>
-              <button
-                className="team-dialog__primary"
-                type="submit"
-                disabled={!isValidStatPoints(statPoints)}
-              >
-                SAVE
-              </button>
-            </div>
-          </form>
+          <StatPointsForm
+            statPoints={statPoints}
+            onChange={changeStatPoints}
+            onReset={() => setStatPoints(EMPTY_STAT_POINTS)}
+            onSave={saveStatPoints}
+          />
         )}
       </dialog>
     </div>

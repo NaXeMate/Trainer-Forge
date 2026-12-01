@@ -18,7 +18,7 @@ type ApiMember = Omit<Member, "statPoints"> & {
     defense: number;
     specialAttack: number;
     specialDefense: number;
-    speed: number
+    speed: number;
   };
 };
 type ApiLineup = Omit<Draft, "members"> & { members: (ApiMember | null)[] };
@@ -46,7 +46,14 @@ function toLineup(draft: Draft): ApiLineup {
       const { hp, attack, defense, speed } = statPoints;
       return {
         ...data,
-        stats: { hp, attack, defense, speed, specialAttack: statPoints["special-attack"], specialDefense: statPoints["special-defense"] },
+        stats: {
+          hp,
+          attack,
+          defense,
+          speed,
+          specialAttack: statPoints["special-attack"],
+          specialDefense: statPoints["special-defense"],
+        },
       };
     }),
   };
@@ -59,8 +66,12 @@ function fromTeam({ id, trainerUsername, lineup }: ApiTeam): CompleteTeam {
     return {
       ...data,
       statPoints: {
-        hp: stats.hp, attack: stats.attack, defense: stats.defense, speed: stats.speed,
-        "special-attack": stats.specialAttack, "special-defense": stats.specialDefense,
+        hp: stats.hp,
+        attack: stats.attack,
+        defense: stats.defense,
+        speed: stats.speed,
+        "special-attack": stats.specialAttack,
+        "special-defense": stats.specialDefense,
       },
     };
   });

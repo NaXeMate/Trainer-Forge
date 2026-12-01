@@ -64,7 +64,8 @@ export default function PokedexCard({ pokemon, onOpen }: { pokemon: PokedexEntry
       aria-label={`View ${pokemon.name} details`}
       aria-describedby={`pokedex-card-${pokemon.id}-numbers`}
       onClick={event => {
-        if (!event.defaultPrevented && event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) onOpen();
+        const hasModifier = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+        if (!event.defaultPrevented && event.button === 0 && !hasModifier) onOpen();
       }}
     >
       <article className={presentation.className} style={presentation.style}>

@@ -194,41 +194,62 @@ export default function MovePicker({
       )}
 
       {moveState.status === "loading" && <p role="status">Loading moves…</p>}
-      {moveState.status === "error" && <div role="alert"><p>Could not load moves.</p><button type="button" className="team-dialog__primary" onClick={onRetry}>Retry</button></div>}
-      {moveState.status === "success" && <>
-        <p className="team-dialog__count" aria-hidden="true">{countMessage}</p>
-        <div className="team-dialog__results team-dialog__moves">{matchingMoves.map(move => {
-          const alreadySelected = selectedMoves.some((name, index) => index !== moveIndex && name === move.name);
-          const classIcon = MOVE_CLASS_ICONS.get(move.moveClass.toUpperCase());
-          return (
-            <button
-              type="button"
-              key={move.name}
-              disabled={alreadySelected}
-              onClick={() => onSelect(move)}
-            >
-              <strong className="team-dialog__move-name">{move.name.replace(/ (?=\d+$)/, "\u00a0")}</strong>
-              <PokemonTypeBadge type={move.type} as="span" />
-              {classIcon && (
-                <span
-                  className="team-dialog__move-class"
-                  role="img"
-                  aria-label={move.moveClass.toLowerCase()}
-                  style={{ maskImage: `url("${classIcon}")` }}
-                />
-              )}
-              {alreadySelected && <small className="team-dialog__move-note">Already selected</small>}
-              <span className="team-dialog__move-stats">
-                <span>Power</span><span>{move.power || "—"}</span>
-                <span>Accuracy</span><span>{move.accuracy || "—"}</span>
-                <span>PP</span><span>{move.pp}</span>
-              </span>
-            </button>
-          );
-        })}</div>
-        {!availableMoves.length ? <p>No moves have been recorded in the catalogue.</p> : !matchingMoves.length && <p>No moves match your search.</p>}
-      </>}
-      <button className="team-dialog__primary team-dialog__clear-move" type="button" onClick={() => onSelect(null)}>CLEAR MOVE</button>
+      {moveState.status === "error" && (
+        <div role="alert">
+          <p>Could not load moves.</p>
+          <button type="button" className="team-dialog__primary" onClick={onRetry}>Retry</button>
+        </div>
+      )}
+
+      {moveState.status === "success" && (
+        <>
+          <p className="team-dialog__count" aria-hidden="true">{countMessage}</p>
+          <div className="team-dialog__results team-dialog__moves">
+            {matchingMoves.map(move => {
+              const alreadySelected = selectedMoves.some((name, index) => index !== moveIndex && name === move.name);
+              const classIcon = MOVE_CLASS_ICONS.get(move.moveClass.toUpperCase());
+              return (
+                <button
+                  type="button"
+                  key={move.name}
+                  disabled={alreadySelected}
+                  onClick={() => onSelect(move)}
+                >
+                  <strong className="team-dialog__move-name">{move.name.replace(/ (?=\d+$)/, "\u00a0")}</strong>
+                  <PokemonTypeBadge type={move.type} as="span" />
+                  {classIcon && (
+                    <span
+                      className="team-dialog__move-class"
+                      role="img"
+                      aria-label={move.moveClass.toLowerCase()}
+                      style={{ maskImage: `url("${classIcon}")` }}
+                    />
+                  )}
+                  {alreadySelected && <small className="team-dialog__move-note">Already selected</small>}
+                  <span className="team-dialog__move-stats">
+                    <span>Power</span>
+                    <span>{move.power || "—"}</span>
+                    <span>Accuracy</span>
+                    <span>{move.accuracy || "—"}</span>
+                    <span>PP</span>
+                    <span>{move.pp}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {availableMoves.length === 0 && <p>No moves have been recorded in the catalogue.</p>}
+          {availableMoves.length > 0 && matchingMoves.length === 0 && <p>No moves match your search.</p>}
+        </>
+      )}
+
+      <button
+        className="team-dialog__primary team-dialog__clear-move"
+        type="button"
+        onClick={() => onSelect(null)}
+      >
+        CLEAR MOVE
+      </button>
       <button
         className="team-dialog__move-top"
         type="button"

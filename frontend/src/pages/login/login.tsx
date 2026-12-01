@@ -1,6 +1,5 @@
 import AuthForm, { AuthField } from "../../components/layout/authForm";
 
-/** Login screen with fields for an existing TrainerForge account. */
 export default function Login() {
   return (
     <AuthForm mode="login">

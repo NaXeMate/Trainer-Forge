@@ -18,7 +18,7 @@ const sections = [
     href: "/pokedex",
   },
   {
-    title: "Teams",
+    title: "Team Editor",
     description:
       "Build your dream-teams with every detail and precise data for excellent viability results",
     image: teamsIcon,

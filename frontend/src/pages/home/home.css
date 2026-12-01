@@ -76,7 +76,6 @@
 }
 
 .home-page__section-card .section-card__image-frame {
-  /* Increase this value to add the same separation above and below the icon. */
   block-size: var(--section-icon-size);
   border-radius: 50%;
   inline-size: var(--section-icon-size);

@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 
 import ArrowButton from "../../components/common/arrowButton";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { getAchievementProgress, type AchievementProgress } from "../../services/achievementService";
 import { getAchievementIcon, hiddenAchievementIcon } from "../../utils/achievementIcons";
 
@@ -10,28 +11,31 @@ const ACHIEVEMENT_ROWS = 3;
 const MOBILE_QUERY = "(max-width: 40rem)";
 const SWIPE_DIRECTION_THRESHOLD = 10;
 
-function subscribeToMobile(onChange: () => void) {
-  const breakpoint = window.matchMedia(MOBILE_QUERY);
-  breakpoint.addEventListener("change", onChange);
-  return () => breakpoint.removeEventListener("change", onChange);
-}
+type AchievementLoadState =
+  | { status: "loading" | "error" }
+  | { status: "success"; achievements: AchievementProgress[] };
 
-function isMobile() {
-  return window.matchMedia(MOBILE_QUERY).matches;
-}
+type AchievementSwipe = {
+  pointerId: number;
+  x: number;
+  y: number;
+  columnStep: number;
+  dragging: boolean;
+};
 
 export default function TrainerAchievements({ token }: { token: string }) {
-  const mobile = useSyncExternalStore(subscribeToMobile, isMobile);
+  const mobile = useMediaQuery(MOBILE_QUERY);
   const visibleColumns = mobile ? MOBILE_ACHIEVEMENT_COLUMNS : ACHIEVEMENT_COLUMNS;
-  const [state, setState] = useState<{ status: "loading" | "error" } |
-    { status: "success"; achievements: AchievementProgress[] }>({ status: "loading" });
+
+  const [state, setState] = useState<AchievementLoadState>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [columnOffset, setColumnOffset] = useState(0);
   const [dismissedTooltip, setDismissedTooltip] = useState<number | null>(null);
+
   const titleRef = useRef<HTMLHeadingElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
   const focusBadgeColumn = useRef<number | null>(null);
-  const swipe = useRef<{ pointerId: number; x: number; y: number; columnStep: number; dragging: boolean } | null>(null);
+  const swipe = useRef<AchievementSwipe | null>(null);
 
   useEffect(() => {
     function dismissOnEscape(event: KeyboardEvent) {
@@ -69,6 +73,12 @@ export default function TrainerAchievements({ token }: { token: string }) {
     focusBadgeColumn.current = null;
     gridRef.current?.querySelector<HTMLButtonElement>(`li[data-column="${column}"]:not([inert]) button`)?.focus();
   }, [offset]);
+
+  function retryAchievements(event: MouseEvent<HTMLButtonElement>) {
+    if (event.currentTarget === document.activeElement) titleRef.current?.focus();
+    setState({ status: "loading" });
+    setAttempt(previous => previous + 1);
+  }
 
   function changeColumn(direction: -1 | 1, trigger: HTMLButtonElement) {
     const nextOffset = offset + direction;
@@ -141,11 +151,7 @@ export default function TrainerAchievements({ token }: { token: string }) {
       {state.status === "error" && <p><span role="alert">Could not load achievements.</span>{" "}
         <button
           type="button"
-          onClick={event => {
-            if (event.currentTarget === document.activeElement) titleRef.current?.focus();
-            setState({ status: "loading" });
-            setAttempt(previous => previous + 1);
-          }}
+          onClick={retryAchievements}
         >
           Retry
         </button>

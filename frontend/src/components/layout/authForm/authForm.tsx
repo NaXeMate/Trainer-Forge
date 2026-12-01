@@ -44,7 +44,6 @@ type AuthFieldProps = Pick<InputHTMLAttributes<HTMLInputElement>,
   optional?: boolean;
 };
 
-/** Editable form field shared by the login and registration screens. */
 export function AuthField({
   label, name, optional = false, "aria-describedby": helpId, ...inputProps
 }: AuthFieldProps) {
@@ -71,7 +70,6 @@ export function AuthField({
   );
 }
 
-/** Shared layout for both the login and registration forms */
 export default function AuthForm({ mode, children, onReset }: AuthFormProps) {
   const isRegister = mode === "register";
   const { session, login, register, retry, logout } = useAuth();

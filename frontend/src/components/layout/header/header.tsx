@@ -10,7 +10,7 @@ import "./header.css";
 
 const navigationItems = [
   { label: "PokeDex", href: "/pokedex" },
-  { label: "Teams", href: "/teams" },
+  { label: "Team Editor", href: "/teams" },
   { label: "Simulator", href: "/simulator" },
   { label: "Trainer Card", href: "/trainer" },
 ] as const;

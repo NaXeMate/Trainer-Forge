@@ -156,7 +156,12 @@ export default function StatisticSlider<Filter extends SliderFilter>({
             onClick={event => {
               const start = pointerStart.current;
               pointerStart.current = null;
-              if (start?.onThumb && start.touchPointerId === undefined && Math.abs(event.clientX - start.x) < 4 && Math.abs(event.clientY - start.y) < 4) cycleMode();
+
+              if (!start?.onThumb || start.touchPointerId !== undefined) return;
+
+              const horizontalDistance = Math.abs(event.clientX - start.x);
+              const verticalDistance = Math.abs(event.clientY - start.y);
+              if (horizontalDistance < 4 && verticalDistance < 4) cycleMode();
             }}
             onKeyDown={event => {
               if (event.key === "Enter" || event.key === " ") {

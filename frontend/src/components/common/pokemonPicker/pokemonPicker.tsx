@@ -45,7 +45,9 @@ export default function PokemonPicker({
 
   if (!active) return null;
 
-  const eligible = requiredTypes ? entries.filter(pokemon => getPokemonTypes(pokemon).some(type => requiredTypes.includes(type))) : entries;
+  const eligible = requiredTypes
+    ? entries.filter(pokemon => getPokemonTypes(pokemon).some(type => requiredTypes.includes(type)))
+    : entries;
   const matches = getTeamPickerPokemon(eligible, query, requiredTypes ? { ...filters, type: "" } : filters, sort);
 
   const countMessage = `${matches.length} Pokémon found`;
