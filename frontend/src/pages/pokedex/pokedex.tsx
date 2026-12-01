@@ -1,4 +1,13 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { useLocation } from "react-router";
 
 import pokedexIcon from "../../assets/brand/sections/pokedex_icon.png";
@@ -37,6 +46,14 @@ const COMPACT_POKEDEX_QUERY = "(max-width: 49rem)";
 const EMPTY_POKEDEX_ENTRIES: PokedexEntry[] = [];
 const SEARCH_PANEL_ID = "pokedex-search-panel";
 const SORT_PANEL_ID = "pokedex-sort-panel";
+
+const actionIcons = {
+  clean: cleanIcon,
+  search: searchIcon,
+  sort: sortIcon,
+};
+type ActionIconName = keyof typeof actionIcons;
+
 const textFilters = [
   { name: "name", label: "Name", placeholder: "NAME", wide: true },
   { name: "type1", label: "Primary type", placeholder: "TYPE" },
@@ -59,11 +76,25 @@ type PokedexLoadState =
   | { status: "success"; entries: PokedexEntry[] }
   | { status: "error" };
 
-function PokedexDisclosure({ compact, panelId, label, icon, children }: {
+function PokedexActionIcon({ name }: { name: ActionIconName }) {
+  const icon = actionIcons[name];
+
+  return (
+    <span
+      className="pokedex-action-icon"
+      style={{ "--pokedex-action-icon": `url("${icon}")` } as CSSProperties}
+      aria-hidden="true"
+    >
+      <img src={icon} alt="" />
+    </span>
+  );
+}
+
+function PokedexDisclosure({ compact, panelId, label, iconName, children }: {
   compact: boolean;
   panelId: string;
   label: string;
-  icon: string;
+  iconName: ActionIconName;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -96,7 +127,7 @@ function PokedexDisclosure({ compact, panelId, label, icon, children }: {
           }}
         >
           <span className="pokedex-disclosure__label">
-            <img src={icon} alt="" />
+            <PokedexActionIcon name={iconName} />
             {label}
           </span>
           <span className="pokedex-disclosure__chevron" aria-hidden="true" />
@@ -160,7 +191,7 @@ function PokedexSortPopover({ children }: { children: ReactNode }) {
         onClick={nativeSortPanel ? undefined : () => setSortOpen(previous => !previous)}
       >
         <span>SORT</span>
-        <img src={sortIcon} alt="" />
+        <PokedexActionIcon name="sort" />
       </button>
 
       <div
@@ -335,7 +366,12 @@ export default function Pokedex() {
         </div>
 
         <div className="pokedex-page__workspace">
-          <PokedexDisclosure compact={compact} panelId={SEARCH_PANEL_ID} label="ADVANCE SEARCH" icon={searchIcon}>
+          <PokedexDisclosure
+            compact={compact}
+            panelId={SEARCH_PANEL_ID}
+            label="ADVANCE SEARCH"
+            iconName="search"
+          >
             <form
               id="pokedex-filters"
               className="pokedex-filters"
@@ -407,7 +443,7 @@ export default function Pokedex() {
               <div className="pokedex-filters__actions">
                 <button className="pokedex-button pokedex-button--clean" type="reset">
                   <span>CLEAN</span>
-                  <img src={cleanIcon} alt="" />
+                  <PokedexActionIcon name="clean" />
                 </button>
                 <button
                   className="pokedex-button pokedex-button--search"
@@ -415,7 +451,7 @@ export default function Pokedex() {
                   disabled={loadState.status === "loading"}
                 >
                   <span>SEARCH</span>
-                  <img src={searchIcon} alt="" />
+                  <PokedexActionIcon name="search" />
                 </button>
               </div>
             </form>
@@ -431,7 +467,7 @@ export default function Pokedex() {
             <span className="visually-hidden" role="status">{resultMessage}</span>
             <div className="pokedex-results__toolbar">
               {compact ? (
-                <PokedexDisclosure compact panelId={SORT_PANEL_ID} label="SORT" icon={sortIcon}>
+                <PokedexDisclosure compact panelId={SORT_PANEL_ID} label="SORT" iconName="sort">
                   <div className="pokedex-sort__inline" role="region" aria-label="Sort Pokémon">
                     {sortOptions}
                   </div>

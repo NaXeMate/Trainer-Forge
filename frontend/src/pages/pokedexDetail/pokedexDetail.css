@@ -239,6 +239,7 @@
 }
 
 .pokedex-detail__facts {
+  --pokedex-fact-surface: #fff;
   background: var(--color-body-text);
   border: 3px solid var(--color-body-text);
   border-radius: 0.9375rem;
@@ -250,6 +251,10 @@
   margin-top: 1.0625rem;
   overflow: hidden;
   padding: 0;
+}
+
+[data-theme="dark"] .pokedex-detail__facts {
+  --pokedex-fact-surface: var(--color-background-end);
 }
 
 .pokedex-detail__fact {
@@ -290,7 +295,7 @@
 }
 
 .pokedex-detail__fact dd {
-  background: #fff;
+  background: var(--pokedex-fact-surface);
   color: var(--color-body-text);
 }
 
@@ -594,7 +599,7 @@
   }
 
   .pokedex-detail__fact:nth-child(even) dd {
-    background: #fff;
+    background: var(--pokedex-fact-surface);
   }
 
   .pokedex-detail__stat-list::before {

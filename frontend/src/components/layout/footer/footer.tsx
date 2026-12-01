@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 
+import ThemeButton from "../../common/themeButton";
+
 import "./footer.css";
 
 const technicalLinks = [
@@ -28,23 +30,6 @@ function WarningIcon() {
         stroke="currentColor"
         strokeLinecap="round"
         strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
-
-function ModeIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="site-footer__mode-icon"
-      fill="none"
-      focusable="false"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="M20.7 15.3A8.5 8.5 0 0 1 8.7 3.3 8.5 8.5 0 1 0 20.7 15.3Z"
-        fill="currentColor"
       />
     </svg>
   );
@@ -101,16 +86,7 @@ function Footer() {
             <span>v1.0.0</span>
           </p>
 
-          <button
-            className="site-footer__mode"
-            type="button"
-            aria-label="Mode"
-            aria-disabled="true"
-            tabIndex={-1}
-          >
-            <ModeIcon />
-            <span>MODE</span>
-          </button>
+          <ThemeButton />
         </div>
       </div>
     </footer>

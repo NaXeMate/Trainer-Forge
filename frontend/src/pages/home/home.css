@@ -32,6 +32,10 @@
   object-fit: contain;
 }
 
+[data-theme="dark"] .home-page__hero-image {
+  filter: drop-shadow(0 0 1px var(--color-on-dark));
+}
+
 .home-page__sections {
   display: grid;
   gap: 0;
@@ -85,6 +89,10 @@
 
 .home-page__section-card .section-card__image {
   mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .home-page__section-card .section-card__image {
+  mix-blend-mode: normal;
 }
 
 .home-page__section-card .section-card__access-button {

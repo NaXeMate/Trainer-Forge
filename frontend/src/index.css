@@ -1,5 +1,4 @@
 :root {
-  /* Light theme */
   --color-background: #faf1ff;
   --color-background-end: #f4fff9;
   --color-page-background: linear-gradient(
@@ -102,7 +101,7 @@
   --z-modal: 1000;
   --z-toast: 1100;
 
-  color-scheme: light;
+  color-scheme: light dark;
   font-family: var(--font-family-sans);
   font-size: 100%;
   font-synthesis: none;
@@ -113,16 +112,19 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark theme */
-[data-theme="dark"] {
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
   --color-background: #121212;
-  --color-background-end: #121212;
-  --color-page-background: #121212;
+  --color-background-end: #292531;
   --color-body-text: #ededed;
   --color-secondary-text: #9ca3af;
   --color-accent: #a084f3;
   --color-accent-hover: #b297ff;
+  --color-accent-contrast: var(--color-background);
   --color-focus-ring: rgb(160 132 243 / 45%);
   --color-glass-tint-base: #8b5ad9;
   --color-glass-tint: rgb(139 90 217 / 30%);
@@ -133,6 +135,52 @@
   --color-status-success: #059669;
   --color-status-error: #dc2626;
   --color-status-info: #a084f3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* GIF mask reveal */
+  :root[data-theme-transition]::view-transition {
+    pointer-events: none;
+  }
+
+  :root[data-theme-transition]::view-transition-group(root),
+  :root[data-theme-transition]::view-transition-old(root) {
+    animation: none;
+  }
+
+  :root[data-theme-transition]::view-transition-image-pair(root) {
+    isolation: auto;
+  }
+
+  :root[data-theme-transition]::view-transition-old(root),
+  :root[data-theme-transition]::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  :root[data-theme-transition]::view-transition-new(root) {
+    mask: url("./assets/icons/theme/pokeball-change-theme.gif") center var(--theme-reveal-center-y) / 0 no-repeat;
+    mask-mode: alpha;
+    animation: theme-pokeball-reveal 3.2s linear both;
+  }
+
+  @keyframes theme-pokeball-reveal {
+    0% {
+      mask-size: 0;
+    }
+
+    13%, 77% {
+      mask-size: 62vmin;
+      mask-position: center calc(var(--theme-reveal-center-y) - 31vmin);
+    }
+    77% {
+      animation-timing-function: cubic-bezier(0.65, 0, 0.9, 0.4);
+    }
+
+    100% {
+      mask-size: 250vmax;
+      mask-position: center calc(var(--theme-reveal-center-y) - 125vmax);
+    }
+  }
 }
 
 *,
