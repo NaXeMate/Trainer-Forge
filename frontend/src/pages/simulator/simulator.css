@@ -66,6 +66,8 @@
   color: light-dark(#000, var(--color-body-text));
 }
 
+.simulator-arena__difference--placeholder { display: none; }
+
 .simulator-arena__status {
   color: var(--color-secondary-text);
   overflow-wrap: anywhere;
@@ -86,13 +88,63 @@
 
 @media (max-width: 48rem) {
   .simulator-arena {
-    grid-template:
-      "title title" auto
-      "one two" auto
-      "battle battle" auto
-      / repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-12);
+    grid-template-areas:
+      "one two"
+      "start start"
+      "title title";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
   }
 
-  .simulator-arena__start { max-width: 10rem; }
+  .simulator-arena h1 {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+    justify-self: center;
+  }
+
+  .simulator-arena:has(.simulator-arena__difference) {
+    grid-template-areas:
+      "one two"
+      "difference difference"
+      "start start"
+      "title title";
+  }
+
+  .simulator-arena__difference {
+    grid-area: difference;
+    justify-self: center;
+    min-block-size: 1.5em;
+  }
+
+  .simulator-arena__difference--placeholder { display: block; }
+
+  .simulator-arena__pending {
+    grid-area: difference;
+    justify-self: center;
+  }
+
+  .simulator-arena:has(.simulator-arena__difference) .team-panel__name-and-score {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7ch;
+    font-size: var(--font-size-sm);
+  }
+
+  .simulator-arena .team-panel__score { text-align: end; }
+
+  .simulator-arena:has(.simulator-arena__battle[data-battle-pending]) :is(.simulator-arena__start, .team-panel__roster) {
+    opacity: 1;
+  }
+
+  .simulator-arena__battle { display: contents; }
+
+  .simulator-arena__start {
+    grid-area: start;
+    justify-self: center;
+    margin-block-start: var(--space-6);
+    max-width: 10rem;
+  }
+
+  .simulator-arena__battle > :not(.simulator-arena__start, .simulator-arena__difference, .simulator-arena__pending) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
 }

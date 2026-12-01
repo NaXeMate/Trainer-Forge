@@ -206,7 +206,9 @@ function Matchup({ token, catalogue, initialStart, onAchievements }: {
   useLayoutEffect(() => {
     if (pending || !returnBattleFocus.current) return;
     returnBattleFocus.current = false;
-    if (document.activeElement === document.body) battleButton.current?.focus();
+    if (document.activeElement === document.body) {
+      battleButton.current?.focus({ preventScroll: window.matchMedia("(max-width: 48rem)").matches });
+    }
   }, [pending]);
 
   const [details, setDetails] = useState(new Map<number, Detail>());
@@ -386,6 +388,7 @@ function Matchup({ token, catalogue, initialStart, onAchievements }: {
 
   const activeBattle = battle?.key === battleKey ? battle : undefined;
   const result = activeBattle && "result" in activeBattle ? activeBattle.result : undefined;
+  const simulating = pending && !result;
   const achievementMessage = activeBattle && "result" in activeBattle ? activeBattle.achievementStatus : undefined;
   const loadingMatch = one && two && !ready && !hint && !loadError;
   const battleMessage = result?.summary ?? (pending ? "Simulating battle…" : loadingMatch ? "Loading Pokémon…" : hint);
@@ -419,13 +422,16 @@ function Matchup({ token, catalogue, initialStart, onAchievements }: {
           } : undefined}
         />;
       })}
-      <div className="simulator-arena__battle">
+      <div className="simulator-arena__battle" data-battle-pending={pending || undefined}>
         <span className="visually-hidden" role="status">{battleMessage}</span>
         <span className="visually-hidden" role="status">{achievementMessage}</span>
         <BattleButton buttonRef={battleButton} onBattle={ready && !pending ? startBattle : undefined} />
-        {result && (
-          <p className="simulator-arena__difference">
-            Score difference: <strong>{scoreDifferenceFormat.format(result.confidencePercentage / 100)}</strong>
+        {(ready || result) && (
+          <p
+            className={result ? "simulator-arena__difference" : "simulator-arena__difference simulator-arena__difference--placeholder"}
+            aria-hidden={result ? undefined : true}
+          >
+            {result && <>Score difference: <strong>{scoreDifferenceFormat.format(result.confidencePercentage / 100)}</strong></>}
           </p>
         )}
         {!options.one.length && <Link to="/teams">Create or load a team</Link>}
@@ -450,7 +456,7 @@ function Matchup({ token, catalogue, initialStart, onAchievements }: {
           </button>
         </p>}
         {loadingMatch && <p aria-hidden="true">Loading Pokémon…</p>}
-        {pending && !result && <p aria-hidden="true">Simulating battle…</p>}
+        {simulating && <p className="simulator-arena__pending" aria-hidden="true">{battleMessage}</p>}
         {achievementMessage && <p className="simulator-arena__status" aria-hidden="true">{achievementMessage}</p>}
         {activeBattle && "error" in activeBattle && <p className="simulator-arena__error" role="alert">{activeBattle.error}</p>}
       </div>
