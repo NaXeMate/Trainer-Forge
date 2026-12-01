@@ -17,6 +17,12 @@
   padding-bottom: 6.25rem;
 }
 
+@media (min-width: 64rem) {
+  .teams-page__main:not(.teams-page__saved-status) {
+    padding-block-end: 4.5rem;
+  }
+}
+
 .teams-page__heading {
   display: flex;
   align-items: center;

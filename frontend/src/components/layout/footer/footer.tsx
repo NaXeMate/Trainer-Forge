@@ -1,86 +1,133 @@
-import { Link } from "react-router";
+import { useId, useRef, type MouseEvent } from "react";
 
+import { trainerSpriteCredits } from "../../../utils/trainerSpriteCredits";
 import ThemeButton from "../../common/themeButton";
 
 import "./footer.css";
 
-const technicalLinks = [
-  { label: "Contact and Contributions", href: "/contact" },
-  { label: "Terms and Conditions", href: "/terms-and-conditions" },
-] as const;
+const repositoryUrl = "https://github.com/NaXeMate/Trainer-Forge";
+const spriteArtists = [...new Set(Object.values(trainerSpriteCredits))]
+  .sort((first, second) => first.localeCompare(second, "en"))
+  .join(", ");
 
-function WarningIcon() {
+type FooterTopic = {
+  title: string;
+  description: string;
+  resources?: { label: string; href: string }[];
+};
+
+const footerTopics: FooterTopic[] = [
+  {
+    title: "Content Warning",
+    description: "TrainerForge is a non-commercial fan project. Pokémon names, descriptions, and non-original media belong to The Pokémon Company International and its affiliates.",
+  },
+  {
+    title: "Contact and Contributions",
+    description: "The project README explains how to support TrainerForge and when external contributions are planned to open.",
+    resources: [
+      {
+        label: "Contribution information on GitHub",
+        href: `${repositoryUrl}#how-to-contribute-to-trainerforge`,
+      },
+    ],
+  },
+  {
+    title: "Terms and Conditions",
+    description: "TrainerForge is a non-commercial fan project. Its source code is published under the Server Side Public License (SSPL) v1. Pokémon names, descriptions, and media belong to their respective rights holders.",
+    resources: [
+      {
+        label: "Read the source code license",
+        href: `${repositoryUrl}/blob/main/LICENSE`,
+      },
+    ],
+  },
+  {
+    title: "Credits",
+    description: `The Trainer Card uses sprites from Pokémon Showdown. The artists credited for the sprites in our selection include ${spriteArtists}. Our theme transition was inspired by Rudrodip’s Theme Toggle Effect.`,
+    resources: [
+      {
+        label: "Artist credits by trainer sprite",
+        href: `${import.meta.env.BASE_URL}trainer-sprites/CREDITS.md`,
+      },
+      {
+        label: "Pokémon Showdown trainer sprite gallery",
+        href: "https://play.pokemonshowdown.com/sprites/trainers/?filter=credited&view=sprites",
+      },
+      {
+        label: "Theme Toggle Effect by Rudrodip",
+        href: "https://github.com/rudrodip/theme-toggle-effect",
+      },
+    ],
+  },
+];
+
+function FooterTopicLink({ title, description, resources }: FooterTopic) {
+  const titleId = useId();
+  const descriptionId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  function openDialog(event: MouseEvent<HTMLButtonElement>) {
+    event.currentTarget.focus({ preventScroll: true });
+    dialogRef.current?.showModal();
+  }
+
   return (
-    <svg
-      aria-hidden="true"
-      className="site-footer__warning-icon"
-      fill="none"
-      focusable="false"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="m10.29 3.86-8.82 14a2 2 0 0 0 1.7 3.04h17.66a2 2 0 0 0 1.7-3.04l-8.82-14a2 2 0 0 0-3.42 0Z"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M12 9v4m0 4h.01"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.8"
-      />
-    </svg>
+    <li>
+      <button
+        type="button"
+        className="site-footer__link"
+        aria-haspopup="dialog"
+        onClick={openDialog}
+      >
+        {title}
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="site-footer__dialog"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        {...{ closedby: "any" }}
+      >
+        <div className="site-footer__dialog-header">
+          <h1 id={titleId}>{title}</h1>
+          <form method="dialog">
+            <button type="submit" className="site-footer__close">Close</button>
+          </form>
+        </div>
+        <p id={descriptionId}>{description}</p>
+        {resources && (
+          <ul className="site-footer__resources">
+            {resources.map(({ label, href }) => (
+              <li key={href}><a href={href}>{label}</a></li>
+            ))}
+          </ul>
+        )}
+      </dialog>
+    </li>
   );
 }
 
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__main">
-        <div className="site-footer__information">
-          <section className="site-footer__section">
-            <h2 className="site-footer__title">ABOUT TRAINERFORGE</h2>
+      <div className="site-footer__content">
+        <div className="site-footer__main">
+          <section className="site-footer__about">
+            <h2 className="site-footer__title">About</h2>
             <p className="site-footer__copy">
-              TrainerForge is a website designed to complement any Pokémon game. Here you can find and plan everything you need to enhance your gameplay experience, as well as make contact with other trainers around the world.
+              TrainerForge is a companion for Pokémon games. Look up species, stats, and abilities in the Pokédex, build teams for the game you’re playing, and explore how different lineups might fare in the Battle Simulator. Your Trainer Card keeps track of your favorite Pokémon, favorite game, and achievements.
             </p>
           </section>
 
-          <section className="site-footer__section">
-            <h2 className="site-footer__title site-footer__title--warning">
-              <WarningIcon />
-              <span>WARNING</span>
-            </h2>
-            <p className="site-footer__copy">
-              TrainerForge is a fan project created for non-commercial purposes. All non-original multimedia content, as well as Pokémon names and descriptions, belong to The Pokémon Company International and its affiliates.
-            </p>
+          <section>
+            <h2 className="site-footer__title">Miscellaneous</h2>
+            <ul className="site-footer__links" role="list">
+              {footerTopics.map(topic => <FooterTopicLink key={topic.title} {...topic} />)}
+            </ul>
           </section>
         </div>
 
-        <hr className="site-footer__divider" />
-
-        <nav className="site-footer__technical" aria-labelledby="technical-links-title">
-          <h2 id="technical-links-title" className="site-footer__technical-title">TECHNICAL LINKS</h2>
-          <ul className="site-footer__technical-list">
-            {technicalLinks.map(({ label, href }, index) => (
-              <li key={href}>
-                {index > 0 && (
-                  <span className="site-footer__separator" aria-hidden="true">
-                    |
-                  </span>
-                )}
-                <Link className="site-footer__technical-link" to={href}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-
-      <div className="site-footer__bottom">
-        <div className="site-footer__bottom-content">
+        <div className="site-footer__bottom">
           <p className="site-footer__copyright">
             <span>©2026 TrainerForge</span>
             <span>v1.0.0</span>
