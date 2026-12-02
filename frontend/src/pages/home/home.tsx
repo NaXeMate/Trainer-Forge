@@ -1,8 +1,9 @@
-import heroLogo from "../../assets/brand/logo/logo_extended_no_background.png";
-import pokedexIcon from "../../assets/brand/sections/pokedex_icon.png";
-import simulatorIcon from "../../assets/brand/sections/simulator_icon.png";
-import teamsIcon from "../../assets/brand/sections/teams_icon.png";
-import trainerIcon from "../../assets/brand/sections/trainer_icon.png";
+import heroLogo from "../../assets/brand/logo/logo_extended_no_background-720.webp";
+import heroLogoLarge from "../../assets/brand/logo/logo_extended_no_background-1440.webp";
+import pokedexIcon from "../../assets/brand/sections/pokedex_icon-216.webp";
+import simulatorIcon from "../../assets/brand/sections/simulator_icon-216.webp";
+import teamsIcon from "../../assets/brand/sections/teams_icon-216.webp";
+import trainerIcon from "../../assets/brand/sections/trainer_icon-216.webp";
 import SectionCard from "../../components/cards/sectionCard";
 import Footer from "../../components/layout/footer";
 import Header from "../../components/layout/header";
@@ -53,6 +54,11 @@ export default function Home() {
           <img
             className="home-page__hero-image"
             src={heroLogo}
+            srcSet={`${heroLogo} 720w, ${heroLogoLarge} 1440w`}
+            sizes="(min-width: 64rem) min(max(16rem, 40dvh, calc(100dvh - 34rem)), clamp(23rem, calc(45vw - 22rem), 44rem)), min(calc(100vw - 2rem), 38.875rem)"
+            width={720}
+            height={379}
+            fetchPriority="high"
             alt=""
           />
         </section>
