@@ -14,7 +14,7 @@ import Header from "../../components/layout/header";
 import { gameCatalogue } from "../../constants/teamCatalogue";
 import { useAuth } from "../../context/useAuth";
 import { ApiError } from "../../services/api";
-import { getPokedexEntries } from "../../services/pokedexService";
+import { getPokedexEntries, getPokedexEntryById } from "../../services/pokedexService";
 import type { PokedexEntry } from "../../types/pokedexTypes";
 import {
   TRAINER_CLASSES,
@@ -55,7 +55,7 @@ const TRAINER_TITLE_OPTIONS = TRAINER_CLASSES.map(value => ({
     : titleCase(value.toLowerCase()).replace("Pokemon", "Pokémon"),
 }));
 
-const gameLogos = import.meta.glob<string>("../../assets/images/gameLogos/*.png", {
+const gameLogos = import.meta.glob<string>("../../assets/images/gameLogos/*.{png,webp}", {
   eager: true, import: "default", query: "?url",
 });
 const games = gameCatalogue.map(({ name: value, logoKey }) => {
@@ -63,7 +63,8 @@ const games = gameCatalogue.map(({ name: value, logoKey }) => {
   const name = value.replace(/^Pokemon /, "Pokémon ")
     .replace("Pokémon Let's Go", "Pokémon: Let's Go")
     .replace("Legends Z-A", "Legends: Z-A");
-  return { value, name, image: gameLogos[`../../assets/images/gameLogos/${key}.png`] };
+  const logo = `../../assets/images/gameLogos/${key}`;
+  return { value, name, image: gameLogos[`${logo}.webp`] ?? gameLogos[`${logo}.png`] };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
 const sprites = trainerSpriteIds.map(id => ({
@@ -185,20 +186,18 @@ function TrainerSprite({ image, name }: { image: string; name?: string }) {
 
 function FavoritePokemonImage({ image, alt }: { image: string; alt: string }) {
   const [trimmed, setTrimmed] = useState<ReturnType<typeof trimArtwork>>();
-
-  useEffect(() => {
-    const artwork = new Image();
-    artwork.crossOrigin = "anonymous";
-    artwork.onload = () => setTrimmed(trimArtwork(artwork, true));
-    artwork.src = image;
-    return () => { artwork.onload = null; };
-  }, [image]);
+  const [useOriginal, setUseOriginal] = useState(false);
 
   return <img
     className="trainer-card__artwork-image"
+    crossOrigin={useOriginal ? undefined : "anonymous"}
     src={trimmed?.src ?? image}
     alt={alt}
     style={trimmed && { height: `calc(var(--trainer-pokemon-artwork-height) * ${trimmed.heightRatio})` }}
+    onLoad={event => {
+      if (!trimmed && !useOriginal) setTrimmed(trimArtwork(event.currentTarget, true));
+    }}
+    onError={() => setUseOriginal(true)}
   />;
 }
 
@@ -299,8 +298,9 @@ function TrainerCard({ profile, token, updateProfile }: {
   const [panel, setPanel] = useState<PickerPanel | null>(null);
 
   const [entries, setEntries] = useState<PokedexEntry[]>([]);
+  const [favoritePokemon, setFavoritePokemon] = useState<PokedexEntry>();
   const [pokemonStatus, setPokemonStatus] = useState<"loading" | "success" | "error">("loading");
-  const [pokemonAttempt, setPokemonAttempt] = useState(profile.favoritePokemonId === null ? 0 : 1);
+  const [pokemonAttempt, setPokemonAttempt] = useState(0);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -320,7 +320,9 @@ function TrainerCard({ profile, token, updateProfile }: {
   const displayedProfile = draft ?? profile;
   const selectedGame = games.find(game => game.value === displayedProfile.favoriteGameName);
   const selectedSprite = sprites.find(sprite => sprite.value === displayedProfile.profilePictureUrl);
-  const selectedPokemon = entries.find(entry => entry.id === displayedProfile.favoritePokemonId);
+  const favoritePokemonId = displayedProfile.favoritePokemonId;
+  const selectedPokemon = entries.find(entry => entry.id === favoritePokemonId)
+    ?? (favoritePokemon?.id === favoritePokemonId ? favoritePokemon : undefined);
   const pokemonName = selectedPokemon?.name ?? (
     displayedProfile.favoritePokemonId === profile.favoritePokemonId ? profile.favoritePokemonName : null
   );
@@ -359,8 +361,19 @@ function TrainerCard({ profile, token, updateProfile }: {
   }, [profile.username, profile.realName, savedTrainerTitle]);
 
   useEffect(() => {
-    if (pokemonAttempt === 0) return;
+    if (favoritePokemonId === null || selectedPokemon) return;
 
+    const controller = new AbortController();
+    getPokedexEntryById(favoritePokemonId, controller.signal).then(pokemon => {
+      if (!controller.signal.aborted) setFavoritePokemon(pokemon);
+    }).catch(() => {
+      // The profile can still show the saved name when the artwork is unavailable.
+    });
+    return () => controller.abort();
+  }, [favoritePokemonId, selectedPokemon]);
+
+  useEffect(() => {
+    if (pokemonAttempt === 0) return;
     const controller = new AbortController();
 
     getPokedexEntries(controller.signal).then(pokemon => {
