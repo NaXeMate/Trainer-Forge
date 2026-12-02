@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 
-import trainerForgeLogo from "../../../assets/brand/logo/logo_dark_header.png";
+import trainerForgeLogo from "../../../assets/brand/logo/logo_dark_header-225.webp";
 import LoginButton from "../../common/loginButton";
 import { useAuth } from "../../../context/useAuth";
 

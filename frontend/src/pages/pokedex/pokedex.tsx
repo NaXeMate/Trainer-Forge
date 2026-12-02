@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useLocation } from "react-router";
 
-import pokedexIcon from "../../assets/brand/sections/pokedex_icon.png";
+import pokedexIcon from "../../assets/brand/sections/pokedex_icon-216.webp";
 import cleanIcon from "../../assets/icons/pokedex/clean.svg";
 import searchIcon from "../../assets/icons/pokedex/search.svg";
 import sortIcon from "../../assets/icons/pokedex/sort.svg";

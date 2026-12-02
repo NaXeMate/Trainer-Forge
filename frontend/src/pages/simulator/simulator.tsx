@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 
-import simulatorIcon from "../../assets/brand/sections/simulator_icon-216.webp";
+import simulatorIcon from "../../assets/brand/sections/simulator_icon-780.webp";
 import TeamPanel, { type PanelOutcome } from "../../components/common/teamPanel";
 import TeamPicker from "../../components/common/teamPicker";
 import AchievementToast from "../../components/layout/achievementToast/achievementToast";
