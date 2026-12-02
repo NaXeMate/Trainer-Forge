@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 
-import trainerIcon from "../../assets/brand/sections/trainer_icon.png";
+import trainerIcon from "../../assets/brand/sections/trainer_icon-216.webp";
 import favoriteGame from "../../assets/icons/favorite-game.svg";
 import favoritePokemon from "../../assets/icons/favorite-pokemon.svg";
 import pokeBallSeparator from "../../assets/icons/poke-ball-separator.svg";

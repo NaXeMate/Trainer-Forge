@@ -10,7 +10,7 @@ import {
 } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 
-import teamsIcon from "../../assets/brand/sections/teams_icon.png";
+import teamsIcon from "../../assets/brand/sections/teams_icon-216.webp";
 import AchievementToast from "../../components/layout/achievementToast/achievementToast";
 import Header from "../../components/layout/header";
 import Footer from "../../components/layout/footer";
