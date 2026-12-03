@@ -123,12 +123,11 @@ public class TrainerService {
 
     @Transactional
     public TrainerPrivateDto updateCurrentTrainer(String username, JsonNode changes) {
+        Trainer trainer = findAuthenticatedTrainer(username);
         if (changes == null || !changes.isObject()) {
             throw new InvalidFilterValueException("Profile changes must be a JSON object.");
         }
 
-        Trainer trainer = findAuthenticatedTrainer(username);
-        
         for (var field : changes.properties()) {
             JsonNode value = field.getValue();
             switch (field.getKey()) {
