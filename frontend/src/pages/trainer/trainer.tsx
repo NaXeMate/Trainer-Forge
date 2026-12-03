@@ -55,7 +55,7 @@ const TRAINER_TITLE_OPTIONS = TRAINER_CLASSES.map(value => ({
     : titleCase(value.toLowerCase()).replace("Pokemon", "Pokémon"),
 }));
 
-const gameLogos = import.meta.glob<string>("../../assets/images/gameLogos/*.{png,webp}", {
+const gameLogos = import.meta.glob<string>("../../assets/images/gameLogos/*.webp", {
   eager: true, import: "default", query: "?url",
 });
 const games = gameCatalogue.map(({ name: value, logoKey }) => {
@@ -63,8 +63,7 @@ const games = gameCatalogue.map(({ name: value, logoKey }) => {
   const name = value.replace(/^Pokemon /, "Pokémon ")
     .replace("Pokémon Let's Go", "Pokémon: Let's Go")
     .replace("Legends Z-A", "Legends: Z-A");
-  const logo = `../../assets/images/gameLogos/${key}`;
-  return { value, name, image: gameLogos[`${logo}.webp`] ?? gameLogos[`${logo}.png`] };
+  return { value, name, image: gameLogos[`../../assets/images/gameLogos/${key}.webp`] };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
 const sprites = trainerSpriteIds.map(id => ({
