@@ -21,20 +21,17 @@ import dev.trainerforge.security.jwt.JwtUtil;
 import dev.trainerforge.service.TrainerService;
 import jakarta.validation.Valid;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
     private final AuthenticationManager authManager;
     private final JwtUtil jwtUtil;
     private final TrainerService trainerService;
 
-    public AuthController(AuthenticationManager authManager, JwtUtil jwtUtil, TrainerService trainerService) {
-        this.authManager = authManager;
-        this.jwtUtil = jwtUtil;
-        this.trainerService = trainerService;
-    }
-    
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDto> login(@RequestBody @Valid LoginInputDto dto) {
         try {

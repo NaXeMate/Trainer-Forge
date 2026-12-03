@@ -18,17 +18,15 @@ import dev.trainerforge.dto.response.PokemonTeamDto;
 import dev.trainerforge.mapper.PokemonTeamMapper;
 import dev.trainerforge.service.PokemonTeamService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/pokemon-teams")
+@RequiredArgsConstructor
 public class PokemonTeamController {
 
     private final PokemonTeamService pokemonTeamService;
     private final PokemonTeamMapper pokemonTeamMapper;
-
-    public PokemonTeamController(PokemonTeamService pokemonTeamService, PokemonTeamMapper pokemonTeamMapper) {
-        this.pokemonTeamService = pokemonTeamService;
-        this.pokemonTeamMapper = pokemonTeamMapper;
-    }
 
     @GetMapping
     public ResponseEntity<List<PokemonTeamDto>> getAllPokemonTeams() {

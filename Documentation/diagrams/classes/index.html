@@ -1,0 +1,2734 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainerForge · Diagrama de clases</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./diagram.js"></script>
+</head>
+<body>
+<div class="wrap" id="inicio">
+<header>
+  <p class="brand">TrainerForge</p>
+  <h1>Diagrama de clases</h1>
+  <p class="scope"><strong>22 clases</strong> · <strong>11 enumeraciones</strong> · Modelo Java del backend</p>
+</header>
+<nav aria-label="Vistas del diagrama">
+  <a href="#vista-global">Vista global</a>
+  <a href="#catalogo">Generaciones y regiones</a>
+  <a href="#especies">Especies y tipos</a>
+  <a href="#movimientos">Movimientos</a>
+  <a href="#ejemplares">Pokémon individuales</a>
+  <a href="#entrenadores">Perfil del entrenador</a>
+  <a href="#equipos">Equipos, juegos y logros</a>
+  <a href="#enumeraciones">Enumeraciones</a>
+  <a href="#fichas">Fichas UML</a>
+</nav>
+<aside class="reading-key" aria-label="Leyenda UML">
+  <ul class="symbols">
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M2 9H38 M30 5L38 9 30 13"/></svg> Asociación</li>
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M2 9H22"/><path class="diamond" d="M22 9 30 4 38 9 30 14Z"/></svg> Composición</li>
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path class="dependency" d="M2 9H38"/><path d="M30 5L38 9 30 13"/></svg> Dependencia</li>
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M2 9H22"/><path class="hollow" d="M22 9 30 4 38 9 30 14Z"/></svg> Agregación</li>
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M2 9H24"/><path class="hollow" d="M24 3 38 9 24 15Z"/></svg> Herencia</li>
+    <li><svg viewBox="0 0 40 18" aria-hidden="true"><path class="dependency" d="M2 9H24"/><path class="hollow" d="M24 3 38 9 24 15Z"/></svg> Realización</li>
+  </ul>
+  <p><code>+</code> público · <code>-</code> privado · <code>#</code> protegido · <code>~</code> acceso de paquete. Los atributos siguen la forma <code>visibilidad nombre: Tipo</code> y las operaciones, <code>visibilidad nombre(parámetro: Tipo): Retorno</code>.</p>
+  <p>La multiplicidad indica cuántas instancias del extremo rotulado pueden vincularse con una del otro extremo. La flecha abierta de una asociación indica el sentido navegable. En las composiciones, el rombo negro toca la clase que contiene la colección y ambos extremos son navegables.</p>
+  <p>Las cajas muestran los atributos declarados en Java. Selecciona un tipo para ver todos sus constructores y operaciones.</p>
+</aside>
+<main>
+<section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
+  <div class="global-header">
+    <h2 id="heading-vista-global">Vista global</h2>
+    <div class="global-controls" role="group" aria-label="Controles de la vista global" hidden>
+      <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+      <output aria-label="Nivel de zoom"></output>
+      <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+      <button type="button" data-zoom="fit">Encajar</button>
+      <button type="button" data-zoom="actual">100 %</button>
+      <button type="button" data-download="trainerforge-clases.png">Descargar PNG</button>
+    </div>
+  </div>
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del modelo Java completo">
+<svg id="global-svg" width="4567" height="3437" xmlns="http://www.w3.org/2000/svg" viewBox="-150 0 4567 3437" role="group" aria-labelledby="global-title" aria-describedby="global-desc">
+  <title id="global-title">Diagrama de clases completo de TrainerForge</title>
+  <desc id="global-desc">Modelo Java con 22 clases, 11 enumeraciones y 55 vínculos. Cada clase muestra todos sus atributos declarados con visibilidad y tipo. Las fichas contienen las firmas Java completas.</desc>
+  <defs>
+    <marker id="global-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="global-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="Trainer.bestFriend" d="M3660,1248 L3660,1165 Q3677.81,1158 3660,1151 L3660,1085 Q3677.81,1078 3660,1071 L3660,1046 Q3660,1038 3669.5,1038 L3935.5,1038 Q3945,1038 3945,1046 L3945,1248" marker-end="url(#global-arrow)"><title>Trainer.bestFriend → Trainer (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.move1" d="M500,1951 L500,1817.09 Q515,1810 500,1803 L500,898" marker-end="url(#global-arrow)"><title>Pokemon.move1 → Move (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.move2" d="M620,1951 L620,898" marker-end="url(#global-arrow)"><title>Pokemon.move2 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.move3" d="M740,1951 L740,1045 Q755,1038 740,1031 L740,898" marker-end="url(#global-arrow)"><title>Pokemon.move3 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.move4" d="M860,1951 L860,1677 Q875,1670 860,1661.83 L860,1045 Q875,1038 860,1031 L860,1005 Q875,998 860,991 L860,898" marker-end="url(#global-arrow)"><title>Pokemon.move4 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokedex.ability1" d="M2041,1891 L2041,1656 Q2041,1646.68 2031,1646.68 L1883.72,1646.68 M1867.58,1646.68 L1851.43,1646.68 Q1841.5,1646.68 1841.5,1637.39 L1841.5,1530" marker-end="url(#global-arrow)"><title>Pokedex.ability1 → Ability (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.ability2" d="M2161,1891 L2161,1608.35 Q2176,1600.23 2161,1592.1 L2161,1205 Q2176,1198 2161,1191 L2161,1146 Q2161,1138 2153,1138 L1958.5,1138 M1942.25,1138 L1851.43,1138 Q1841.5,1138 1841.5,1146 L1841.5,1218" marker-end="url(#global-arrow)"><title>Pokedex.ability2 → Ability (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokedex.hiddenAbility" d="M2041,2341 L2041,2591 Q2041,2599 2031,2599 L1690,2599 Q1682,2599 1682,2591 L1682,1697 Q1697,1690 1682,1683 L1682,1656 Q1682,1646.68 1690,1646.68 L1694,1646.68 Q1702,1646.68 1702,1637.39 L1702,1530" marker-end="url(#global-arrow)"><title>Pokedex.hiddenAbility → Ability (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokedex.type1" d="M2221,1891 L2221,1608.35 Q2236,1600.23 2221,1592.1 L2221,1205 Q2236,1198 2221,1191 L2221,1085 Q2236,1078 2221,1071 L2221,1005 Q2236,998 2221,991 L2221,986 Q2221,978 2213,978 L1710,978 Q1702,978 1702,970 L1702,898" marker-end="url(#global-arrow)"><title>Pokedex.type1 → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.type2" d="M2281,1891 L2281,1717 Q2296,1710 2281,1703 L2281,1105 Q2296,1098 2281,1091 L2281,1086 Q2281,1078 2273,1078 L2235,1078 M2222,1078 L1646.8,1078 Q1638,1078 1638,1070 L1638,1025 Q1654.5,1018 1638,1011 L1638,898" marker-end="url(#global-arrow)"><title>Pokedex.type2 → PokemonType (0..* a 0..1).</title></path>
+  <path class="connector" data-field="TypeEffectiveness.attackingType" d="M1550,304 L1550,398 Q1566.5,405 1550,412 L1550,517 Q1550,525 1558.8,525 L1563.2,525 Q1572,525 1572,533 L1572,605" marker-end="url(#global-arrow)"><title>TypeEffectiveness.attackingType → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="TypeEffectiveness.defendingType" d="M1483.5,304 L1483.5,398 Q1500.38,405 1483.5,412 L1483.5,417 Q1483.5,425 1474.5,425 L1396.22,425 Q1386.36,425 1386.36,433 L1386.36,634.33 Q1386.36,654 1396.22,654 L1506,654" marker-end="url(#global-arrow)"><title>TypeEffectiveness.defendingType → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.generation" d="M2401,1891 L2401,1717 Q2416,1710 2401,1703 L2401,1424.45 Q2416,1406.39 2401,1388.32 L2401,1006 Q2401,998 2393,998 L2389,998 Q2381,998 2381,990 L2381,918" marker-end="url(#global-arrow)"><title>Pokedex.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.region" d="M2341,1891 L2341,1717 Q2356,1710 2341,1703 L2341,1427.03 Q2341,1406.39 2349,1406.39 L2402,1406.39 M2415,1406.39 L2502,1406.39 M2515,1406.39 L2933,1406.39 Q2941,1406.39 2941,1385.74 L2941,800" marker-end="url(#global-arrow)"><title>Pokedex.region → Region (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.species" d="M860,2479 L860,2611 Q860,2619 868,2619 L1338.32,2619 M1354.34,2619 L1661.1,2619 M1675.4,2619 L2093,2619 Q2101,2619 2101,2611 L2101,2341" marker-end="url(#global-arrow)"><title>Pokemon.species → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="Trainer.favoritePokemon" d="M3660,1577 L3660,1723 Q3677.81,1730 3660,1737 L3660,2204.36 Q3660,2243.27 3650.4,2243.27 L3129,2243.27 Q3121,2243.27 3121,2282.33 L3121,2492 Q3136,2499 3121,2506 L3121,2611 Q3121,2619 3113,2619 L2995,2619 M2982,2619 L2695,2619 M2682,2619 L2409,2619 Q2401,2619 2401,2611 L2401,2341" marker-end="url(#global-arrow)"><title>Trainer.favoritePokemon → Pokedex (0..* a 0..1).</title></path>
+  <path class="connector" data-field="TrainerAchievement.achievement" d="M3731.25,565 L3731.25,325" marker-end="url(#global-arrow)"><title>TrainerAchievement.achievement → Achievement (0..* a 1).</title></path>
+  <path class="connector composition" data-field="TrainerAchievement.trainer" d="M3636,585 L3556,585 Q3548,585 3548,593 L3548,1071 Q3563,1078 3548,1085 L3548,1150 Q3548,1158 3556,1158 L3661.19,1158 M3676.62,1158 L3721.75,1158 Q3731.25,1158 3731.25,1166 L3731.25,1248" marker-end="url(#global-diamond)"><title>Composición Trainer–TrainerAchievement. Cada Trainer contiene 0..* instancias de TrainerAchievement a través de trainerAchievements. Cada TrainerAchievement pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector composition" data-field="GamePossession.trainer" d="M3802.5,2341 L3802.5,1577" marker-end="url(#global-diamond)"><title>Composición Trainer–GamePossession. Cada Trainer contiene 0..* instancias de GamePossession a través de gamePossessions. Cada GamePossession pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector" data-field="PokedexItem.item" d="M1816.67,2946 L1816.67,2878.06 Q1816.67,2867.61 1806.73,2867.61 L1411,2867.61" marker-end="url(#global-arrow)"><title>PokedexItem.item → PokemonItem (0..* a 1).</title></path>
+  <path class="connector" data-field="Move.secondaryEffect" d="M860,605 L860,492 Q875,485 860,478 L860,304" marker-end="url(#global-arrow)"><title>Move.secondaryEffect → MoveSecondaryEffect (0..* a 0..1).</title></path>
+  <path class="connector" data-field="PokemonTeam.pokemon" d="M640,3045 L640,2607 Q640,2599 632,2599 L628,2599 Q620,2599 620,2591 L620,2479" marker-end="url(#global-arrow)"><title>PokemonTeam.pokemon → Pokemon (0..* a 1).</title></path>
+  <path class="connector" data-field="Region.generation" d="M2881,654 L2829,654 Q2821,654 2821,673.47 L2821,683.2 Q2821,702.67 2813,702.67 L2561,702.67" marker-end="url(#global-arrow)"><title>Region.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="PokemonType.generation" d="M1702,605 L1702,553 Q1702,545 1710,545 L2253,545 Q2261,545 2261,553 L2261,654" marker-end="url(#global-arrow)"><title>PokemonType.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.nature" d="M560,1951 L560,1818.1 Q560,1810 552,1810 L514,1810 M501,1810 L388,1810 Q380,1810 380,1802 L380,1670" marker-end="url(#global-arrow)"><title>Pokemon.nature → Nature (0..* a 1).</title></path>
+  <path class="connector" data-field="Move.target" d="M560,605 L560,289 Q560,279.24 552,279.24 L440,279.24" marker-end="url(#global-arrow)"><title>Move.target → MoveTarget (0..* a 1).</title></path>
+  <path class="connector" data-field="VideogamePokedex.pokedex" d="M2501,2739.33 L2349,2739.33 Q2341,2739.33 2341,2731.2 L2341,2341" marker-end="url(#global-arrow)"><title>VideogamePokedex.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="VideogamePokedex.videogame" d="M2681,2719 L2681,2626 Q2696,2619 2681,2612 L2681,2587 Q2681,2579 2689,2579 L2853,2579 Q2861,2579 2861,2571 L2861,1951" marker-end="url(#global-arrow)"><title>VideogamePokedex.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector" data-field="Videogame.region" d="M2981,1810 L2981,946 Q2981,938 2989,938 L2993,938 Q3001,938 3001,930 L3001,800" marker-end="url(#global-arrow)"><title>Videogame.region → Region (0..* a 1).</title></path>
+  <path class="connector" data-field="Move.type" d="M800,898 L800,990 Q800,998 808,998 L861,998 M874,998 L1563.2,998 Q1572,998 1572,990 L1572,898" marker-end="url(#global-arrow)"><title>Move.type → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="PokedexItem.pokedex" d="M2041,2974.5 L2153,2974.5 Q2161,2974.5 2161,2962.67 L2161,2646 Q2176,2639 2161,2632 L2161,2341" marker-end="url(#global-arrow)"><title>PokedexItem.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="GamePossession.videogame" d="M3660,2499 L3135,2499 M3122,2499 L3109,2499 Q3101,2499 3101,2491 L3101,1951" marker-end="url(#global-arrow)"><title>GamePossession.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector" data-field="Ability.generation" d="M1638,1248 L1580.8,1248 Q1572,1248 1572,1235.33 L1572,1165 Q1588.5,1158 1572,1151 L1572,1026 Q1572,1018 1580.8,1018 L1639.1,1018 M1653.4,1018 L2093,1018 Q2101,1018 2101,1010 L2101,1006 Q2101,998 2109,998 L2222,998 M2235,998 L2253,998 Q2261,998 2261,990 L2261,918" marker-end="url(#global-arrow)"><title>Ability.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="MovePokedex.move" d="M1213.91,1218 L1213.91,1046 Q1213.91,1038 1204.05,1038 L874,1038 M861,1038 L754,1038 M741,1038 L688,1038 Q680,1038 680,1030 L680,898" marker-end="url(#global-arrow)"><title>MovePokedex.move → Move (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.equippedItem" d="M800,2479 L800,2751.53 Q800,2759.67 808,2759.67 L1179.42,2759.67 Q1189.27,2759.67 1189.27,2767.8 L1189.27,2841" marker-end="url(#global-arrow)"><title>Pokemon.equippedItem → PokemonItem (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Trainer.favoriteGame" d="M3731.25,1577 L3731.25,1722 Q3731.25,1730 3721.75,1730 L3676.62,1730 M3661.19,1730 L3109,1730 Q3101,1730 3101,1738 L3101,1810" marker-end="url(#global-arrow)"><title>Trainer.favoriteGame → Videogame (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Team.videogame" d="M3181,3079 L2989,3079 Q2981,3079 2981,3065 L2981,2626 Q2996,2619 2981,2612 L2981,1951" marker-end="url(#global-arrow)"><title>Team.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector" data-field="Trainer.region" d="M3802.5,1248 L3802.5,1086 Q3802.5,1078 3793,1078 L3676.62,1078 M3661.19,1078 L3562,1078 M3549,1078 L3069,1078 Q3061,1078 3061,1070 L3061,800" marker-end="url(#global-arrow)"><title>Trainer.region → Region (0..* a 0..1).</title></path>
+  <path class="connector" data-field="MovePokedex.pokedex" d="M1361.73,1530 L1361.73,1661.83 Q1380.2,1670 1361.73,1677 L1361.73,2551 Q1361.73,2559 1371.58,2559 L1484.62,2559 M1499.25,2559 L1651.2,2559 Q1660,2559 1660,2567 L1660,2612 Q1676.5,2619 1660,2626 L1660,2631 Q1660,2639 1668.8,2639 L2162,2639 M2175,2639 L2213,2639 Q2221,2639 2221,2631 L2221,2341" marker-end="url(#global-arrow)"><title>MovePokedex.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="Videogame.generation" d="M2861,1810 L2861,1717 Q2876,1710 2861,1703 L2861,1586.29 Q2861,1577 2853,1577 L2509,1577 Q2501,1577 2501,1558.78 L2501,1424.45 Q2516,1406.39 2501,1388.32 L2501,918" marker-end="url(#global-arrow)"><title>Videogame.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.ability" d="M800,1951 L800,1678 Q800,1670 808,1670 L861,1670 M874,1670 L1362.96,1670 M1378.97,1670 L1541.2,1670 Q1550,1670 1550,1660.67 L1550,1487.5 Q1550,1458 1558.8,1458 L1638,1458" marker-end="url(#global-arrow)"><title>Pokemon.ability → Ability (0..* a 1).</title></path>
+  <path class="connector composition" data-field="Team.trainer" d="M3411.25,3045 L3411.25,2647 Q3411.25,2639 3421.48,2639 L4109,2639 Q4117,2639 4117,2631 L4117,1678 Q4117,1670 4109,1670 L3954.6,1670 Q3945,1670 3945,1660.67 L3945,1577" marker-end="url(#global-diamond)"><title>Composición Trainer–Team. Cada Trainer contiene 0..* instancias de Team a través de teams. Cada Team pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector" data-field="Move.generation" d="M800,605 L800,493 Q800,485 808,485 L861,485 M874,485 L1351.87,485 Q1361.73,485 1361.73,477 L1361.73,413 Q1361.73,405 1371.58,405 L1484.62,405 M1499.25,405 L1551.1,405 M1565.4,405 L2313,405 Q2321,405 2321,413 L2321,654" marker-end="url(#global-arrow)"><title>Move.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="MovePokedex.videogame" d="M1287.82,1218 L1287.82,1146 Q1287.82,1138 1297.67,1138 L1452.29,1138 Q1461.14,1138 1461.14,1146 L1461.14,1150 Q1461.14,1158 1470,1158 L1573.1,1158 M1587.4,1158 L1673.2,1158 Q1682,1158 1682,1150 L1682,1126 Q1682,1118 1690,1118 L1931,1118 Q1941,1118 1941,1126 L1941,1131 Q1959.75,1138 1941,1145 L1941,1190 Q1941,1198 1951,1198 L2162,1198 M2175,1198 L2222,1198 M2235,1198 L2242,1198 M2255,1198 L2253,1198 Q2261,1198 2261,1206 L2261,1702 Q2261,1710 2269,1710 L2282,1710 M2295,1710 L2342,1710 M2355,1710 L2402,1710 M2415,1710 L2862,1710 M2875,1710 L2913,1710 Q2921,1710 2921,1718 L2921,1810" marker-end="url(#global-arrow)"><title>MovePokedex.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector" data-field="PokemonItem.generation" d="M1337.09,2841 L1337.09,2626 Q1355.57,2619 1337.09,2612 L1337.09,2587 Q1337.09,2579 1346.95,2579 L1474.5,2579 Q1483.5,2579 1483.5,2571 L1483.5,2566 Q1500.38,2559 1483.5,2552 L1483.5,1698 Q1483.5,1690 1492.5,1690 L1683,1690 M1696,1690 L1856.4,1690 Q1866.33,1690 1866.33,1682 L1866.33,1654.83 Q1884.96,1646.68 1866.33,1638.55 L1866.33,1609.52 Q1866.33,1600.23 1876.27,1600.23 L2162,1600.23 M2175,1600.23 L2222,1600.23 M2235,1600.23 L2233,1600.23 Q2241,1600.23 2241,1590.94 L2241,1205 Q2256,1198 2241,1191 L2241,1106 Q2241,1098 2249,1098 L2282,1098 M2295,1098 L2333,1098 Q2341,1098 2341,1090 L2341,1006 Q2341,998 2333,998 L2329,998 Q2321,998 2321,990 L2321,918" marker-end="url(#global-arrow)"><title>PokemonItem.generation → Generation (0..* a 1).</title></path>
+  <path class="connector composition" data-field="PokemonTeam.team" d="M820,3205.9 L1781.9,3205.9 Q1791.83,3205.9 1791.83,3218.33 L1791.83,3224.56 Q1791.83,3237 1801.77,3237 L3093,3237 Q3101,3237 3101,3224.56 L3101,3218.33 Q3101,3205.9 3109,3205.9 L3181,3205.9" marker-end="url(#global-diamond)"><title>Composición Team–PokemonTeam. Cada Team contiene 0..6 instancias de PokemonTeam a través de pokemonTeams. Cada PokemonTeam pertenece a 1 Team a través de team.</title></path>
+  <path class="connector dependency" data-use="Move.MoveClass" d="M460,751.33 L372,751.33" marker-end="url(#global-arrow)"><title>Move usa MoveClass en moveClass.</title></path>
+  <path class="connector dependency" data-use="Nature.NatureRiseLower" d="M200,1600.23 L112,1600.23" marker-end="url(#global-arrow)"><title>Nature usa NatureRiseLower en rise, lower.</title></path>
+  <path class="connector dependency" data-use="Pokemon.Gender" d="M460,2243.27 L356,2243.27" marker-end="url(#global-arrow)"><title>Pokemon usa Gender en gender.</title></path>
+  <path class="connector dependency" data-use="MovePokedex.LearningMethod" d="M1140,1354.77 L1062,1354.77" marker-end="url(#global-arrow)"><title>MovePokedex usa LearningMethod en learningMethod.</title></path>
+  <path class="connector dependency" data-use="Pokedex.PokemonClass" d="M2441,2048.73 L2513,2048.73" marker-end="url(#global-arrow)"><title>Pokedex usa PokemonClass en pokemonClass.</title></path>
+  <path class="connector dependency" data-use="Trainer.TrainerClass" d="M4017,1406.39 L4117,1406.39" marker-end="url(#global-arrow)"><title>Trainer usa TrainerClass en trainerClass.</title></path>
+  <path class="connector dependency" data-use="Team.TeamModality" d="M3488,3143.97 L3591,3143.97" marker-end="url(#global-arrow)"><title>Team usa TeamModality en modality.</title></path>
+  <path class="connector dependency" data-use="PokemonItem.ItemType" d="M1120,2919.87 L1062,2919.87" marker-end="url(#global-arrow)"><title>PokemonItem usa ItemType en type.</title></path>
+  <path class="connector dependency" data-use="PokedexItem.ItemRelationship" d="M1742,3024 L1692,3024" marker-end="url(#global-arrow)"><title>PokedexItem usa ItemRelationship en relationship.</title></path>
+  <text class="multiplicity" x="3648" y="1221" text-anchor="end">0..*</text>
+  <text class="multiplicity" x="3957" y="1221" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="512" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="512" y="925" text-anchor="start">1</text>
+  <text class="multiplicity" x="632" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="632" y="925" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="752" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="752" y="925" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="872" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="872" y="925" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="2053" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1853.5" y="1557" text-anchor="start">1</text>
+  <text class="multiplicity" x="2173" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1853.5" y="1191" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="2053" y="2368" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1714" y="1557" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="2233" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1714" y="925" text-anchor="start">1</text>
+  <text class="multiplicity" x="2293" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1650" y="925" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="1562" y="331" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1584" y="578" text-anchor="start">1</text>
+  <text class="multiplicity" x="1495.5" y="331" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1474" y="637" text-anchor="middle">1</text>
+  <text class="multiplicity" x="2413" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2393" y="945" text-anchor="start">1</text>
+  <text class="multiplicity" x="2353" y="1864" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2953" y="827" text-anchor="start">1</text>
+  <text class="multiplicity" x="872" y="2506" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2113" y="2368" text-anchor="start">1</text>
+  <text class="multiplicity" x="3672" y="1604" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2413" y="2368" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="3743.25" y="538" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3743.25" y="352" text-anchor="start">1</text>
+  <text class="multiplicity" x="3604" y="568" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="3743.25" y="1221" text-anchor="start">1</text>
+  <text class="multiplicity" x="3814.5" y="2314" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3814.5" y="1604" text-anchor="start">1</text>
+  <text class="multiplicity" x="1828.67" y="2919" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1443" y="2850.61" text-anchor="middle">1</text>
+  <text class="multiplicity" x="872" y="578" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="872" y="331" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="652" y="3018" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="632" y="2506" text-anchor="start">1</text>
+  <text class="multiplicity" x="2849" y="637" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="2593" y="685.67" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1714" y="578" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2273" y="627" text-anchor="start">1</text>
+  <text class="multiplicity" x="572" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="392" y="1697" text-anchor="start">1</text>
+  <text class="multiplicity" x="572" y="578" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="472" y="262.24" text-anchor="middle">1</text>
+  <text class="multiplicity" x="2469" y="2722.33" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="2353" y="2368" text-anchor="start">1</text>
+  <text class="multiplicity" x="2693" y="2692" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2873" y="1978" text-anchor="start">1</text>
+  <text class="multiplicity" x="2993" y="1783" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3013" y="827" text-anchor="start">1</text>
+  <text class="multiplicity" x="812" y="925" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1584" y="925" text-anchor="start">1</text>
+  <text class="multiplicity" x="2073" y="2957.5" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="2173" y="2368" text-anchor="start">1</text>
+  <text class="multiplicity" x="3628" y="2482" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="3113" y="1978" text-anchor="start">1</text>
+  <text class="multiplicity" x="1606" y="1231" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="2273" y="945" text-anchor="start">1</text>
+  <text class="multiplicity" x="1225.91" y="1191" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="692" y="925" text-anchor="start">1</text>
+  <text class="multiplicity" x="812" y="2506" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1201.27" y="2814" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="3743.25" y="1604" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3113" y="1783" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="3149" y="3062" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="2993" y="1978" text-anchor="start">1</text>
+  <text class="multiplicity" x="3814.5" y="1221" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3073" y="827" text-anchor="start">0..1</text>
+  <text class="multiplicity" x="1373.73" y="1557" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2233" y="2368" text-anchor="start">1</text>
+  <text class="multiplicity" x="2873" y="1783" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2513" y="945" text-anchor="start">1</text>
+  <text class="multiplicity" x="812" y="1924" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1606" y="1441" text-anchor="middle">1</text>
+  <text class="multiplicity" x="3423.25" y="3018" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="3957" y="1604" text-anchor="start">1</text>
+  <text class="multiplicity" x="812" y="578" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2333" y="627" text-anchor="start">1</text>
+  <text class="multiplicity" x="1299.82" y="1191" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2933" y="1783" text-anchor="start">1</text>
+  <text class="multiplicity" x="1349.09" y="2814" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="2333" y="945" text-anchor="start">1</text>
+  <text class="multiplicity" x="852" y="3188.9" text-anchor="middle">0..6</text>
+  <text class="multiplicity" x="3149" y="3188.9" text-anchor="middle">1</text>
+  <text class="edge-role" x="3534" y="1038" text-anchor="end">trainerAchievements</text>
+  <text class="edge-role" x="3135" y="2539" text-anchor="start">favoritePokemon</text>
+  <text class="edge-role" x="3816.5" y="1790" text-anchor="start">gamePossessions</text>
+  <text class="edge-role" x="846" y="445" text-anchor="end">secondaryEffect</text>
+  <text class="edge-role" x="1668" y="1730" text-anchor="end">hiddenAbility</text>
+  <text class="edge-role" x="1536" y="465" text-anchor="end">attackingType</text>
+  <text class="edge-role" x="1372.36" y="545" text-anchor="end">defendingType</text>
+  <text class="edge-role" x="900" y="2745.67" text-anchor="middle">equippedItem</text>
+  <text class="edge-role" x="3436.83" y="1716" text-anchor="middle">favoriteGame</text>
+  <text class="edge-role" x="2081" y="3223" text-anchor="middle">pokemonTeams</text>
+  <text class="edge-role" x="3717.25" y="425" text-anchor="end">achievement</text>
+  <text class="edge-role" x="3802.5" y="1024" text-anchor="middle">bestFriend</text>
+  <text class="edge-role" x="2387" y="1303.16" text-anchor="end">generation</text>
+  <text class="edge-role" x="2721" y="688.67" text-anchor="middle">generation</text>
+  <text class="edge-role" x="2016" y="531" text-anchor="middle">generation</text>
+  <text class="edge-role" x="1558" y="1118" text-anchor="end">generation</text>
+  <text class="edge-role" x="2515" y="1178" text-anchor="start">generation</text>
+  <text class="edge-role" x="1742" y="391" text-anchor="middle">generation</text>
+  <text class="edge-role" x="1497.5" y="1810" text-anchor="start">generation</text>
+  <text class="edge-role" x="2847" y="2539" text-anchor="end">videogame</text>
+  <text class="edge-role" x="3334.5" y="2485" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="2967" y="2780" text-anchor="end">videogame</text>
+  <text class="edge-role" x="2501" y="1696" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="2027" y="1690" text-anchor="end">ability1</text>
+  <text class="edge-role" x="2061" y="1124" text-anchor="middle">ability2</text>
+  <text class="edge-role" x="1506" y="2605" text-anchor="middle">species</text>
+  <text class="edge-role" x="626" y="2719" text-anchor="end">pokemon</text>
+  <text class="edge-role" x="2327" y="2659" text-anchor="end">pokedex</text>
+  <text class="edge-role" x="2147" y="2739.33" text-anchor="end">pokedex</text>
+  <text class="edge-role" x="1347.73" y="2519" text-anchor="end">pokedex</text>
+  <text class="edge-role" x="1120" y="1656" text-anchor="middle">ability</text>
+  <text class="edge-role" x="2681" y="1392.39" text-anchor="middle">region</text>
+  <text class="edge-role" x="366" y="1770" text-anchor="end">nature</text>
+  <text class="edge-role" x="546" y="365" text-anchor="end">target</text>
+  <text class="edge-role" x="2967" y="1530" text-anchor="end">region</text>
+  <text class="edge-role" x="3283.33" y="1064" text-anchor="middle">region</text>
+  <text class="edge-role" x="486" y="1248" text-anchor="end">move1</text>
+  <text class="edge-role" x="606" y="1458" text-anchor="end">move2</text>
+  <text class="edge-role" x="726" y="1218" text-anchor="end">move3</text>
+  <text class="edge-role" x="846" y="1623.45" text-anchor="end">move4</text>
+  <text class="edge-role" x="2207" y="1038" text-anchor="end">type1</text>
+  <text class="edge-role" x="1791.83" y="1064" text-anchor="middle">type2</text>
+  <text class="edge-role" x="4017" y="2625" text-anchor="middle">teams</text>
+  <text class="edge-role" x="1638" y="2853.61" text-anchor="middle">item</text>
+  <text class="edge-role" x="1287.82" y="984" text-anchor="middle">type</text>
+  <text class="edge-role" x="1199.91" y="1078" text-anchor="end">move</text>
+  <a class="class-box" href="#type-move-target" aria-label="Ver ficha de MoveTarget">
+    <rect x="200" y="160" width="240" height="144" rx="6"/>
+    <text class="class-name" x="320" y="179">MoveTarget</text>
+    <line x1="200" x2="440" y1="198" y2="198"/>
+    <text class="class-member" x="211" y="209">- id: Long</text>
+    <text class="class-member" x="211" y="226">- target: String</text>
+    <line x1="200" x2="440" y1="235" y2="235"/>
+    <text class="class-member" x="211" y="247">+ MoveTarget()</text>
+  </a>
+  <a class="class-box" href="#type-move-secondary-effect" aria-label="Ver ficha de MoveSecondaryEffect">
+    <rect x="780" y="160" width="280" height="144" rx="6"/>
+    <text class="class-name" x="920" y="179">MoveSecondaryEffect</text>
+    <line x1="780" x2="1060" y1="198" y2="198"/>
+    <text class="class-member" x="791" y="209">- id: Long</text>
+    <text class="class-member" x="791" y="226">- secondaryEffect: String</text>
+    <line x1="780" x2="1060" y1="235" y2="235"/>
+    <text class="class-member" x="791" y="247">+ MoveSecondaryEffect()</text>
+  </a>
+  <a class="class-box" href="#type-move" aria-label="Ver ficha de Move">
+    <rect x="460" y="605" width="440" height="293" rx="6"/>
+    <text class="class-name" x="680" y="624">Move</text>
+    <line x1="460" x2="900" y1="643" y2="643"/>
+    <text class="class-member" x="471" y="654">- id: Long</text>
+    <text class="class-member" x="471" y="671">- name: String</text>
+    <text class="class-member" x="471" y="688">- type: PokemonType</text>
+    <text class="class-member" x="471" y="705">- moveClass: MoveClass</text>
+    <text class="class-member" x="471" y="722">- power: Integer</text>
+    <text class="class-member" x="471" y="739">- accuracy: Integer</text>
+    <text class="class-member" x="471" y="756">- contact: boolean</text>
+    <text class="class-member" x="471" y="773">- priority: int</text>
+    <text class="class-member" x="471" y="790">- target: MoveTarget</text>
+    <text class="class-member" x="471" y="807">- secondaryEffect: MoveSecondaryEffect</text>
+    <text class="class-member" x="471" y="824">- secondaryEffectChance: Integer</text>
+    <text class="class-member" x="471" y="841">- pp: int</text>
+    <text class="class-member" x="471" y="858">- generation: Generation</text>
+    <line x1="460" x2="900" y1="867" y2="867"/>
+    <text class="class-member" x="471" y="879">+ Move()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-type" aria-label="Ver ficha de PokemonType">
+    <rect x="1506" y="605" width="261" height="293" rx="6"/>
+    <text class="class-name" x="1636.5" y="624">PokemonType</text>
+    <line x1="1506" x2="1767" y1="643" y2="643"/>
+    <text class="class-member" x="1517" y="654">- id: Long</text>
+    <text class="class-member" x="1517" y="671">- name: String</text>
+    <text class="class-member" x="1517" y="688">- generation: Generation</text>
+    <line x1="1506" x2="1767" y1="697" y2="697"/>
+    <text class="class-member" x="1517" y="709">+ PokemonType()</text>
+  </a>
+  <a class="class-box" href="#type-type-effectiveness" aria-label="Ver ficha de TypeEffectiveness">
+    <rect x="1411" y="160" width="271" height="144" rx="6"/>
+    <text class="class-name" x="1546.5" y="179">TypeEffectiveness</text>
+    <line x1="1411" x2="1682" y1="198" y2="198"/>
+    <text class="class-member" x="1422" y="209">- id: Long</text>
+    <text class="class-member" x="1422" y="226">- attackingType: PokemonType</text>
+    <text class="class-member" x="1422" y="243">- defendingType: PokemonType</text>
+    <text class="class-member" x="1422" y="260">- multiplier: BigDecimal</text>
+    <line x1="1411" x2="1682" y1="269" y2="269"/>
+    <text class="class-member" x="1422" y="281">+ TypeEffectiveness()</text>
+  </a>
+  <a class="class-box" href="#type-nature" aria-label="Ver ficha de Nature">
+    <rect x="200" y="1458" width="240" height="212" rx="6"/>
+    <text class="class-name" x="320" y="1477">Nature</text>
+    <line x1="200" x2="440" y1="1496" y2="1496"/>
+    <text class="class-member" x="211" y="1507">- id: Long</text>
+    <text class="class-member" x="211" y="1524">- name: String</text>
+    <text class="class-member" x="211" y="1541">- rise: NatureRiseLower</text>
+    <text class="class-member" x="211" y="1558">- lower: NatureRiseLower</text>
+    <line x1="200" x2="440" y1="1567" y2="1567"/>
+    <text class="class-member" x="211" y="1579">+ Nature()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon" aria-label="Ver ficha de Pokemon">
+    <rect x="460" y="1951" width="440" height="528" rx="6"/>
+    <text class="class-name" x="680" y="1970">Pokemon</text>
+    <line x1="460" x2="900" y1="1989" y2="1989"/>
+    <text class="class-member" x="471" y="2000">- id: Long</text>
+    <text class="class-member" x="471" y="2017">- species: Pokedex</text>
+    <text class="class-member" x="471" y="2034">- nickname: String</text>
+    <text class="class-member" x="471" y="2051">- locationFound: String</text>
+    <text class="class-member" x="471" y="2068">- level: int</text>
+    <text class="class-member" x="471" y="2085">- shiny: boolean</text>
+    <text class="class-member" x="471" y="2102">- gender: Gender</text>
+    <text class="class-member" x="471" y="2119">- ability: Ability</text>
+    <text class="class-member" x="471" y="2136">- move1: Move</text>
+    <text class="class-member" x="471" y="2153">- move2: Move</text>
+    <text class="class-member" x="471" y="2170">- move3: Move</text>
+    <text class="class-member" x="471" y="2187">- move4: Move</text>
+    <text class="class-member" x="471" y="2204">- equippedItem: PokemonItem</text>
+    <text class="class-member" x="471" y="2221">- nature: Nature</text>
+    <text class="class-member" x="471" y="2238">- hpEv: int</text>
+    <text class="class-member" x="471" y="2255">- attackEv: int</text>
+    <text class="class-member" x="471" y="2272">- defenseEv: int</text>
+    <text class="class-member" x="471" y="2289">- specialAttackEv: int</text>
+    <text class="class-member" x="471" y="2306">- specialDefenseEv: int</text>
+    <text class="class-member" x="471" y="2323">- speedEv: int</text>
+    <line x1="460" x2="900" y1="2332" y2="2332"/>
+    <text class="class-member" x="471" y="2344">+ Pokemon()</text>
+  </a>
+  <a class="class-box" href="#type-ability" aria-label="Ver ficha de Ability">
+    <rect x="1638" y="1218" width="278" height="312" rx="6"/>
+    <text class="class-name" x="1777" y="1237">Ability</text>
+    <line x1="1638" x2="1916" y1="1256" y2="1256"/>
+    <text class="class-member" x="1649" y="1267">- id: Long</text>
+    <text class="class-member" x="1649" y="1284">- name: String</text>
+    <text class="class-member" x="1649" y="1301">- description: String</text>
+    <text class="class-member" x="1649" y="1318">- generation: Generation</text>
+    <line x1="1638" x2="1916" y1="1327" y2="1327"/>
+    <text class="class-member" x="1649" y="1339">+ Ability()</text>
+  </a>
+  <a class="class-box" href="#type-move-pokedex" aria-label="Ver ficha de MovePokedex">
+    <rect x="1140" y="1218" width="299" height="312" rx="6"/>
+    <text class="class-name" x="1289.5" y="1237">MovePokedex</text>
+    <line x1="1140" x2="1439" y1="1256" y2="1256"/>
+    <text class="class-member" x="1151" y="1267">- id: Long</text>
+    <text class="class-member" x="1151" y="1284">- pokedex: Pokedex</text>
+    <text class="class-member" x="1151" y="1301">- move: Move</text>
+    <text class="class-member" x="1151" y="1318">- videogame: Videogame</text>
+    <text class="class-member" x="1151" y="1335">- learningMethod: LearningMethod</text>
+    <text class="class-member" x="1151" y="1352">- level: Integer</text>
+    <line x1="1140" x2="1439" y1="1361" y2="1361"/>
+    <text class="class-member" x="1151" y="1373">+ MovePokedex()</text>
+  </a>
+  <a class="class-box" href="#type-generation" aria-label="Ver ficha de Generation">
+    <rect x="2201" y="654" width="360" height="264" rx="6"/>
+    <text class="class-name" x="2381" y="673">Generation</text>
+    <line x1="2201" x2="2561" y1="692" y2="692"/>
+    <text class="class-member" x="2212" y="703">- id: Long</text>
+    <text class="class-member" x="2212" y="720">- name: String</text>
+    <line x1="2201" x2="2561" y1="729" y2="729"/>
+    <text class="class-member" x="2212" y="741">+ Generation()</text>
+  </a>
+  <a class="class-box" href="#type-region" aria-label="Ver ficha de Region">
+    <rect x="2881" y="565" width="240" height="235" rx="6"/>
+    <text class="class-name" x="3001" y="584">Region</text>
+    <line x1="2881" x2="3121" y1="603" y2="603"/>
+    <text class="class-member" x="2892" y="614">- id: Long</text>
+    <text class="class-member" x="2892" y="631">- name: String</text>
+    <text class="class-member" x="2892" y="648">- generation: Generation</text>
+    <line x1="2881" x2="3121" y1="657" y2="657"/>
+    <text class="class-member" x="2892" y="669">+ Region()</text>
+  </a>
+  <a class="class-box focal" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="1991" y="1891" width="450" height="450" rx="6"/>
+    <text class="class-name" x="2216" y="1910">Pokedex</text>
+    <line x1="1991" x2="2441" y1="1929" y2="1929"/>
+    <text class="class-member" x="2002" y="1940">- id: Long</text>
+    <text class="class-member" x="2002" y="1957">- nationalPokedex: Long</text>
+    <text class="class-member" x="2002" y="1974">- name: String</text>
+    <text class="class-member" x="2002" y="1991">- imageUrl: String</text>
+    <text class="class-member" x="2002" y="2008">- generation: Generation</text>
+    <text class="class-member" x="2002" y="2025">- region: Region</text>
+    <text class="class-member" x="2002" y="2042">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="2002" y="2059">- type1: PokemonType</text>
+    <text class="class-member" x="2002" y="2076">- type2: PokemonType</text>
+    <text class="class-member" x="2002" y="2093">- ability1: Ability</text>
+    <text class="class-member" x="2002" y="2110">- ability2: Ability</text>
+    <text class="class-member" x="2002" y="2127">- hiddenAbility: Ability</text>
+    <text class="class-member" x="2002" y="2144">- description: String</text>
+    <text class="class-member" x="2002" y="2161">- category: String</text>
+    <text class="class-member" x="2002" y="2178">- weight: BigDecimal</text>
+    <text class="class-member" x="2002" y="2195">- height: BigDecimal</text>
+    <text class="class-member" x="2002" y="2212">- hpBase: int</text>
+    <text class="class-member" x="2002" y="2229">- attackBase: int</text>
+    <text class="class-member" x="2002" y="2246">- defenseBase: int</text>
+    <text class="class-member" x="2002" y="2263">- specialAttackBase: int</text>
+    <text class="class-member" x="2002" y="2280">- specialDefenseBase: int</text>
+    <text class="class-member" x="2002" y="2297">- speedBase: int</text>
+    <line x1="1991" x2="2441" y1="2306" y2="2306"/>
+    <text class="class-member" x="2002" y="2318">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-item" aria-label="Ver ficha de PokemonItem">
+    <rect x="1120" y="2841" width="291" height="162" rx="6"/>
+    <text class="class-name" x="1265.5" y="2860">PokemonItem</text>
+    <line x1="1120" x2="1411" y1="2879" y2="2879"/>
+    <text class="class-member" x="1131" y="2890">- id: Long</text>
+    <text class="class-member" x="1131" y="2907">- name: String</text>
+    <text class="class-member" x="1131" y="2924">- description: String</text>
+    <text class="class-member" x="1131" y="2941">- type: ItemType</text>
+    <text class="class-member" x="1131" y="2958">- generation: Generation</text>
+    <line x1="1120" x2="1411" y1="2967" y2="2967"/>
+    <text class="class-member" x="1131" y="2979">+ PokemonItem()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex-item" aria-label="Ver ficha de PokedexItem">
+    <rect x="1742" y="2946" width="299" height="167" rx="6"/>
+    <text class="class-name" x="1891.5" y="2965">PokedexItem</text>
+    <line x1="1742" x2="2041" y1="2984" y2="2984"/>
+    <text class="class-member" x="1753" y="2995">- id: Long</text>
+    <text class="class-member" x="1753" y="3012">- pokedex: Pokedex</text>
+    <text class="class-member" x="1753" y="3029">- item: PokemonItem</text>
+    <text class="class-member" x="1753" y="3046">- relationship: ItemRelationship</text>
+    <line x1="1742" x2="2041" y1="3055" y2="3055"/>
+    <text class="class-member" x="1753" y="3067">+ PokedexItem()</text>
+  </a>
+  <a class="class-box" href="#type-videogame-pokedex" aria-label="Ver ficha de VideogamePokedex">
+    <rect x="2501" y="2719" width="240" height="122" rx="6"/>
+    <text class="class-name" x="2621" y="2738">VideogamePokedex</text>
+    <line x1="2501" x2="2741" y1="2757" y2="2757"/>
+    <text class="class-member" x="2512" y="2768">- id: Long</text>
+    <text class="class-member" x="2512" y="2785">- pokedex: Pokedex</text>
+    <text class="class-member" x="2512" y="2802">- videogame: Videogame</text>
+    <line x1="2501" x2="2741" y1="2811" y2="2811"/>
+    <text class="class-member" x="2512" y="2823">+ VideogamePokedex()</text>
+  </a>
+  <a class="class-box" href="#type-videogame" aria-label="Ver ficha de Videogame">
+    <rect x="2801" y="1810" width="360" height="141" rx="6"/>
+    <text class="class-name" x="2981" y="1829">Videogame</text>
+    <line x1="2801" x2="3161" y1="1848" y2="1848"/>
+    <text class="class-member" x="2812" y="1859">- id: Long</text>
+    <text class="class-member" x="2812" y="1876">- name: String</text>
+    <text class="class-member" x="2812" y="1893">- generation: Generation</text>
+    <text class="class-member" x="2812" y="1910">- region: Region</text>
+    <line x1="2801" x2="3161" y1="1919" y2="1919"/>
+    <text class="class-member" x="2812" y="1931">+ Videogame()</text>
+  </a>
+  <a class="class-box" href="#type-achievement" aria-label="Ver ficha de Achievement">
+    <rect x="3660" y="184" width="285" height="141" rx="6"/>
+    <text class="class-name" x="3802.5" y="203">Achievement</text>
+    <line x1="3660" x2="3945" y1="222" y2="222"/>
+    <text class="class-member" x="3671" y="233">- id: Long</text>
+    <text class="class-member" x="3671" y="250">- name: String</text>
+    <text class="class-member" x="3671" y="267">- description: String</text>
+    <text class="class-member" x="3671" y="284">- isHidden: boolean</text>
+    <line x1="3660" x2="3945" y1="293" y2="293"/>
+    <text class="class-member" x="3671" y="305">+ Achievement()</text>
+  </a>
+  <a class="class-box" href="#type-trainer-achievement" aria-label="Ver ficha de TrainerAchievement">
+    <rect x="3636" y="565" width="333" height="235" rx="6"/>
+    <text class="class-name" x="3802.5" y="584">TrainerAchievement</text>
+    <line x1="3636" x2="3969" y1="603" y2="603"/>
+    <text class="class-member" x="3647" y="614">- id: Long</text>
+    <text class="class-member" x="3647" y="631">- trainer: Trainer</text>
+    <text class="class-member" x="3647" y="648">- achievement: Achievement</text>
+    <text class="class-member" x="3647" y="665">- dateObtained: LocalDateTime</text>
+    <line x1="3636" x2="3969" y1="674" y2="674"/>
+    <text class="class-member" x="3647" y="686">+ TrainerAchievement()</text>
+  </a>
+  <a class="class-box" href="#type-trainer" aria-label="Ver ficha de Trainer">
+    <rect x="3588" y="1248" width="429" height="329" rx="6"/>
+    <text class="class-name" x="3802.5" y="1267">Trainer</text>
+    <line x1="3588" x2="4017" y1="1286" y2="1286"/>
+    <text class="class-member" x="3599" y="1297">- id: Long</text>
+    <text class="class-member" x="3599" y="1314">- username: String</text>
+    <text class="class-member" x="3599" y="1331">- email: String</text>
+    <text class="class-member" x="3599" y="1348">- profilePictureUrl: String</text>
+    <text class="class-member" x="3599" y="1365">- passwordHash: String</text>
+    <text class="class-member" x="3599" y="1382">- realName: String</text>
+    <text class="class-member" x="3599" y="1399">- region: Region</text>
+    <text class="class-member" x="3599" y="1416">- favoriteGame: Videogame</text>
+    <text class="class-member" x="3599" y="1433">- favoritePokemon: Pokedex</text>
+    <text class="class-member" x="3599" y="1450">- bestFriend: Trainer</text>
+    <text class="class-member" x="3599" y="1467">- friendCode: String</text>
+    <text class="class-member" x="3599" y="1484">- trainerClass: TrainerClass</text>
+    <text class="class-member" x="3599" y="1501">- teams: List&lt;Team&gt;</text>
+    <text class="class-member" x="3599" y="1518">- trainerAchievements: List&lt;TrainerAchievement&gt;</text>
+    <text class="class-member" x="3599" y="1535">- gamePossessions: List&lt;GamePossession&gt;</text>
+    <line x1="3588" x2="4017" y1="1544" y2="1544"/>
+    <text class="class-member" x="3599" y="1556">+ Trainer()</text>
+  </a>
+  <a class="class-box" href="#type-game-possession" aria-label="Ver ficha de GamePossession">
+    <rect x="3660" y="2341" width="285" height="218" rx="6"/>
+    <text class="class-name" x="3802.5" y="2360">GamePossession</text>
+    <line x1="3660" x2="3945" y1="2379" y2="2379"/>
+    <text class="class-member" x="3671" y="2390">- id: Long</text>
+    <text class="class-member" x="3671" y="2407">- trainer: Trainer</text>
+    <text class="class-member" x="3671" y="2424">- videogame: Videogame</text>
+    <line x1="3660" x2="3945" y1="2433" y2="2433"/>
+    <text class="class-member" x="3671" y="2445">+ GamePossession()</text>
+  </a>
+  <a class="class-box" href="#type-team" aria-label="Ver ficha de Team">
+    <rect x="3181" y="3045" width="307" height="192" rx="6"/>
+    <text class="class-name" x="3334.5" y="3064">Team</text>
+    <line x1="3181" x2="3488" y1="3083" y2="3083"/>
+    <text class="class-member" x="3192" y="3094">- id: Long</text>
+    <text class="class-member" x="3192" y="3111">- trainer: Trainer</text>
+    <text class="class-member" x="3192" y="3128">- videogame: Videogame</text>
+    <text class="class-member" x="3192" y="3145">- name: String</text>
+    <text class="class-member" x="3192" y="3162">- modality: TeamModality</text>
+    <text class="class-member" x="3192" y="3179">- isHidden: boolean</text>
+    <text class="class-member" x="3192" y="3196">- pokemonTeams: List&lt;PokemonTeam&gt;</text>
+    <line x1="3181" x2="3488" y1="3205" y2="3205"/>
+    <text class="class-member" x="3192" y="3217">+ Team()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-team" aria-label="Ver ficha de PokemonTeam">
+    <rect x="580" y="3045" width="240" height="192" rx="6"/>
+    <text class="class-name" x="700" y="3064">PokemonTeam</text>
+    <line x1="580" x2="820" y1="3083" y2="3083"/>
+    <text class="class-member" x="591" y="3094">- id: Long</text>
+    <text class="class-member" x="591" y="3111">- team: Team</text>
+    <text class="class-member" x="591" y="3128">- pokemon: Pokemon</text>
+    <text class="class-member" x="591" y="3145">- position: int</text>
+    <line x1="580" x2="820" y1="3154" y2="3154"/>
+    <text class="class-member" x="591" y="3166">+ PokemonTeam()</text>
+  </a>
+  <a class="class-box" href="#type-move-class" aria-label="Ver ficha de MoveClass">
+    <rect x="172" y="649" width="200" height="205" rx="6"/>
+    <text class="class-stereotype" x="272" y="675.9">«enumeration»</text>
+    <text class="class-name" x="272" y="712.4">MoveClass</text>
+    <line x1="172" x2="372" y1="741.6" y2="741.6"/>
+    <text class="class-member" x="182" y="763.4">PHYSICAL</text>
+    <text class="class-member" x="182" y="797.47">SPECIAL  …</text>
+  </a>
+  <a class="class-box" href="#type-nature-rise-lower" aria-label="Ver ficha de NatureRiseLower">
+    <rect x="-112" y="1520" width="224" height="129" rx="6"/>
+    <text class="class-stereotype" x="0" y="1551.94">«enumeration»</text>
+    <text class="class-name" x="0" y="1581.65">NatureRiseLower</text>
+    <line x1="-112" x2="112" y1="1595.58" y2="1595.58"/>
+    <text class="class-member" x="-102" y="1605.99">ATTACK</text>
+    <text class="class-member" x="-102" y="1622.24">DEFENSE  …</text>
+  </a>
+  <a class="class-box" href="#type-gender" aria-label="Ver ficha de Gender">
+    <rect x="168" y="2039" width="188" height="378" rx="6"/>
+    <text class="class-stereotype" x="262" y="2092.5">«enumeration»</text>
+    <text class="class-name" x="262" y="2165.45">Gender</text>
+    <line x1="168" x2="356" y1="2223.82" y2="2223.82"/>
+    <text class="class-member" x="178" y="2267.47">MALE</text>
+    <text class="class-member" x="178" y="2335.92">FEMALE  …</text>
+  </a>
+  <a class="class-box" href="#type-learning-method" aria-label="Ver ficha de LearningMethod">
+    <rect x="838" y="1244" width="224" height="224" rx="6"/>
+    <text class="class-stereotype" x="950" y="1273">«enumeration»</text>
+    <text class="class-name" x="950" y="1313.48">LearningMethod</text>
+    <line x1="838" x2="1062" y1="1344.45" y2="1344.45"/>
+    <text class="class-member" x="848" y="1367.57">LEVEL</text>
+    <text class="class-member" x="848" y="1403.7">MT_MO  …</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-class" aria-label="Ver ficha de PokemonClass">
+    <rect x="2513" y="1918" width="220" height="335" rx="6"/>
+    <text class="class-stereotype" x="2623" y="1934.5">«enumeration»</text>
+    <text class="class-name" x="2623" y="1970.56">PokemonClass</text>
+    <line x1="2513" x2="2733" y1="2029.22" y2="2029.22"/>
+    <text class="class-member" x="2523" y="2072.85">COMMON</text>
+    <text class="class-member" x="2523" y="2140.94">LEGENDARY  …</text>
+  </a>
+  <a class="class-box" href="#type-trainer-class" aria-label="Ver ficha de TrainerClass">
+    <rect x="4117" y="1298" width="222" height="238" rx="6"/>
+    <text class="class-stereotype" x="4228" y="1326.39">«enumeration»</text>
+    <text class="class-name" x="4228" y="1365.1">TrainerClass</text>
+    <line x1="4117" x2="4339" y1="1396.06" y2="1396.06"/>
+    <text class="class-member" x="4127" y="1419.19">NOVICE</text>
+    <text class="class-member" x="4127" y="1455.32">CHAMPION  …</text>
+  </a>
+  <a class="class-box" href="#type-team-modality" aria-label="Ver ficha de TeamModality">
+    <rect x="3591" y="3075" width="240" height="134" rx="6"/>
+    <text class="class-stereotype" x="3711.06" y="3094.67">«enumeration»</text>
+    <text class="class-name" x="3711.06" y="3119.19">TeamModality</text>
+    <line x1="3591" x2="3831" y1="3137.77" y2="3137.77"/>
+    <text class="class-member" x="3602.84" y="3151.65">NORMAL</text>
+    <text class="class-member" x="3602.84" y="3173.33">NUZLOCKE  …</text>
+  </a>
+  <a class="class-box" href="#type-item-type" aria-label="Ver ficha de ItemType">
+    <rect x="876" y="2865" width="186" height="113" rx="6"/>
+    <text class="class-stereotype" x="969" y="2879.37">«enumeration»</text>
+    <text class="class-name" x="969" y="2898.97">ItemType</text>
+    <line x1="876" x2="1062" y1="2914.65" y2="2914.65"/>
+    <text class="class-member" x="886" y="2926.35">HELD_ITEM</text>
+    <text class="class-member" x="886" y="2944.64">BATTLE_ITEM  …</text>
+  </a>
+  <a class="class-box" href="#type-item-relationship" aria-label="Ver ficha de ItemRelationship">
+    <rect x="1470" y="2971" width="222" height="112" rx="6"/>
+    <text class="class-stereotype" x="1581.9" y="2987.72">«enumeration»</text>
+    <text class="class-name" x="1581.9" y="3007.2">ItemRelationship</text>
+    <line x1="1470" x2="1692" y1="3019.8" y2="3019.8"/>
+    <text class="class-member" x="1481.25" y="3029.21">EVOLUTION</text>
+    <text class="class-member" x="1481.25" y="3043.91">MEGASTONE  …</text>
+  </a>
+  <a class="class-box" href="#type-battle-simulator-mode" aria-label="Ver ficha de BattleSimulatorMode">
+    <rect x="2381" y="184" width="246" height="100" rx="6"/>
+    <text class="class-stereotype" x="2504" y="197.1">«enumeration»</text>
+    <text class="class-name" x="2504" y="214.95">BattleSimulatorMode</text>
+    <line x1="2381" x2="2627" y1="229.24" y2="229.24"/>
+    <text class="class-member" x="2391" y="239.9">ONE_VS_ONE</text>
+    <text class="class-member" x="2391" y="256.57">TWO_VS_TWO  …</text>
+  </a>
+  <a class="class-box" href="#type-battle-simulator-winner" aria-label="Ver ficha de BattleSimulatorWinner">
+    <rect x="2681" y="184" width="260" height="100" rx="6"/>
+    <text class="class-stereotype" x="2811" y="197.1">«enumeration»</text>
+    <text class="class-name" x="2811" y="214.95">BattleSimulatorWinner</text>
+    <line x1="2681" x2="2941" y1="229.24" y2="229.24"/>
+    <text class="class-member" x="2691" y="239.9">PLAYER</text>
+    <text class="class-member" x="2691" y="256.57">OPPONENT  …</text>
+  </a>
+</svg>
+  </div>
+  <p class="note" id="global-hint" hidden>Amplía el lienzo y arrástralo para desplazarte. Con el lienzo enfocado, usa las flechas para recorrerlo.</p>
+  <p class="note" id="download-status" role="status"></p>
+</section>
+<section class="chapter" id="catalogo" aria-labelledby="heading-catalogo">
+  <h2 id="heading-catalogo">Generaciones y regiones</h2>
+  <div class="canvas" tabindex="0" role="region" aria-label="Generaciones y regiones">
+<svg width="1447" height="1256" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1447 1256" role="group" aria-labelledby="origen-mapa-title" aria-describedby="origen-mapa-desc">
+  <title id="origen-mapa-title">Generaciones y regiones</title>
+  <desc id="origen-mapa-desc">PokemonType.generation → Generation (0..* a 1). Ability.generation → Generation (0..* a 1). PokemonItem.generation → Generation (0..* a 1). Pokedex.generation → Generation (0..* a 1). Region.generation → Generation (0..* a 1). Videogame.generation → Generation (0..* a 1). Move.generation → Generation (0..* a 1). Pokedex.region → Region (0..* a 1). Videogame.region → Region (0..* a 1).</desc>
+  <defs>
+    <marker id="origen-mapa-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="origen-mapa-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="PokemonType.generation" d="M 243,273 L 423,273 Q 431,273 431,332.14 L 431,628 Q 431,636 439,636 L 557,636" marker-end="url(#origen-mapa-arrow)"><title>PokemonType.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Ability.generation" d="M243,703 L557,703" marker-end="url(#origen-mapa-arrow)"><title>Ability.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="PokemonItem.generation" d="M 243,1061 L 423,1061 Q 431,1061 431,1022.43 L 431,778 Q 431,770 439,770 L 557,770" marker-end="url(#origen-mapa-arrow)"><title>PokemonItem.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.generation" d="M 1175,273 L 995,273 Q 987,273 987,332.14 L 987,628 Q 987,636 979,636 L 861,636" marker-end="url(#origen-mapa-arrow)"><title>Pokedex.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Region.generation" d="M1175,703 L861,703" marker-end="url(#origen-mapa-arrow)"><title>Region.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Videogame.generation" d="M 1175,1061 L 995,1061 Q 987,1061 987,1022.43 L 987,778 Q 987,770 979,770 L 861,770" marker-end="url(#origen-mapa-arrow)"><title>Videogame.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Move.generation" d="M709,926 L709,798" marker-end="url(#origen-mapa-arrow)"><title>Move.generation → Generation (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.region" d="M1290,480 L1290,640" marker-end="url(#origen-mapa-arrow)"><title>Pokedex.region → Region (0..* a 1).</title></path>
+  <path class="connector" data-field="Videogame.region" d="M1290,926 L1290,766" marker-end="url(#origen-mapa-arrow)"><title>Videogame.region → Region (0..* a 1).</title></path>
+  <text class="multiplicity" x="273" y="257" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="527" y="620" text-anchor="middle">1</text>
+  <text class="multiplicity" x="273" y="687" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="527" y="687" text-anchor="middle">1</text>
+  <text class="multiplicity" x="273" y="1045" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="527" y="754" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1145" y="257" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="891" y="620" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1145" y="687" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="891" y="687" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1145" y="1045" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="891" y="754" text-anchor="middle">1</text>
+  <text class="multiplicity" x="719" y="904" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="719" y="820" text-anchor="start">1</text>
+  <text class="multiplicity" x="1300" y="502" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1300" y="618" text-anchor="start">1</text>
+  <text class="multiplicity" x="1300" y="904" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="1300" y="788" text-anchor="start">1</text>
+  <text class="edge-role" x="340" y="259" text-anchor="middle">generation</text>
+  <text class="edge-role" x="400" y="689" text-anchor="middle">generation</text>
+  <text class="edge-role" x="340" y="1047" text-anchor="middle">generation</text>
+  <text class="edge-role" x="1078" y="259" text-anchor="middle">generation</text>
+  <text class="edge-role" x="1018" y="689" text-anchor="middle">generation</text>
+  <text class="edge-role" x="1078" y="1047" text-anchor="middle">generation</text>
+  <text class="edge-role" x="695" y="862" text-anchor="end">generation</text>
+  <text class="edge-role" x="1276" y="560" text-anchor="end">region</text>
+  <text class="edge-role" x="1276" y="846" text-anchor="end">region</text>
+  <a class="class-box focal" href="#type-generation" aria-label="Ver ficha de Generation">
+    <rect x="557" y="608" width="304" height="190" rx="6"/>
+    <text class="class-name" x="709" y="623">Generation</text>
+    <line x1="557" x2="861" y1="638" y2="638"/>
+    <text class="class-member" x="568" y="649">- id: Long</text>
+    <text class="class-member" x="568" y="665">- name: String</text>
+    <line x1="557" x2="861" y1="673" y2="673"/>
+    <text class="class-member" x="568" y="685">+ Generation()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-type" aria-label="Ver ficha de PokemonType">
+    <rect x="42" y="66" width="201" height="414" rx="6"/>
+    <text class="class-name" x="142.5" y="81">PokemonType</text>
+    <line x1="42" x2="243" y1="96" y2="96"/>
+    <text class="class-member" x="53" y="107">- id: Long</text>
+    <text class="class-member" x="53" y="123">- name: String</text>
+    <text class="class-member" x="53" y="139">- generation: Generation</text>
+    <line x1="42" x2="243" y1="147" y2="147"/>
+    <text class="class-member" x="53" y="159">+ PokemonType()</text>
+  </a>
+  <a class="class-box" href="#type-ability" aria-label="Ver ficha de Ability">
+    <rect x="42" y="640" width="201" height="126" rx="6"/>
+    <text class="class-name" x="142.5" y="655">Ability</text>
+    <line x1="42" x2="243" y1="670" y2="670"/>
+    <text class="class-member" x="53" y="681">- id: Long</text>
+    <text class="class-member" x="53" y="697">- name: String</text>
+    <text class="class-member" x="53" y="713">- description: String</text>
+    <text class="class-member" x="53" y="729">- generation: Generation</text>
+    <line x1="42" x2="243" y1="737" y2="737"/>
+    <text class="class-member" x="53" y="749">+ Ability()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-item" aria-label="Ver ficha de PokemonItem">
+    <rect x="42" y="926" width="201" height="270" rx="6"/>
+    <text class="class-name" x="142.5" y="941">PokemonItem</text>
+    <line x1="42" x2="243" y1="956" y2="956"/>
+    <text class="class-member" x="53" y="967">- id: Long</text>
+    <text class="class-member" x="53" y="983">- name: String</text>
+    <text class="class-member" x="53" y="999">- description: String</text>
+    <text class="class-member" x="53" y="1015">- type: ItemType</text>
+    <text class="class-member" x="53" y="1031">- generation: Generation</text>
+    <line x1="42" x2="243" y1="1039" y2="1039"/>
+    <text class="class-member" x="53" y="1051">+ PokemonItem()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="1175" y="66" width="230" height="414" rx="6"/>
+    <text class="class-name" x="1290" y="81">Pokedex</text>
+    <line x1="1175" x2="1405" y1="96" y2="96"/>
+    <text class="class-member" x="1186" y="107">- id: Long</text>
+    <text class="class-member" x="1186" y="123">- nationalPokedex: Long</text>
+    <text class="class-member" x="1186" y="139">- name: String</text>
+    <text class="class-member" x="1186" y="155">- imageUrl: String</text>
+    <text class="class-member" x="1186" y="171">- generation: Generation</text>
+    <text class="class-member" x="1186" y="187">- region: Region</text>
+    <text class="class-member" x="1186" y="203">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="1186" y="219">- type1: PokemonType</text>
+    <text class="class-member" x="1186" y="235">- type2: PokemonType</text>
+    <text class="class-member" x="1186" y="251">- ability1: Ability</text>
+    <text class="class-member" x="1186" y="267">- ability2: Ability</text>
+    <text class="class-member" x="1186" y="283">- hiddenAbility: Ability</text>
+    <text class="class-member" x="1186" y="299">- description: String</text>
+    <text class="class-member" x="1186" y="315">- category: String</text>
+    <text class="class-member" x="1186" y="331">- weight: BigDecimal</text>
+    <text class="class-member" x="1186" y="347">- height: BigDecimal</text>
+    <text class="class-member" x="1186" y="363">- hpBase: int</text>
+    <text class="class-member" x="1186" y="379">- attackBase: int</text>
+    <text class="class-member" x="1186" y="395">- defenseBase: int</text>
+    <text class="class-member" x="1186" y="411">- specialAttackBase: int</text>
+    <text class="class-member" x="1186" y="427">- specialDefenseBase: int</text>
+    <text class="class-member" x="1186" y="443">- speedBase: int</text>
+    <line x1="1175" x2="1405" y1="451" y2="451"/>
+    <text class="class-member" x="1186" y="463">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-region" aria-label="Ver ficha de Region">
+    <rect x="1175" y="640" width="230" height="126" rx="6"/>
+    <text class="class-name" x="1290" y="655">Region</text>
+    <line x1="1175" x2="1405" y1="670" y2="670"/>
+    <text class="class-member" x="1186" y="681">- id: Long</text>
+    <text class="class-member" x="1186" y="697">- name: String</text>
+    <text class="class-member" x="1186" y="713">- generation: Generation</text>
+    <line x1="1175" x2="1405" y1="721" y2="721"/>
+    <text class="class-member" x="1186" y="733">+ Region()</text>
+  </a>
+  <a class="class-box" href="#type-videogame" aria-label="Ver ficha de Videogame">
+    <rect x="1175" y="926" width="230" height="270" rx="6"/>
+    <text class="class-name" x="1290" y="941">Videogame</text>
+    <line x1="1175" x2="1405" y1="956" y2="956"/>
+    <text class="class-member" x="1186" y="967">- id: Long</text>
+    <text class="class-member" x="1186" y="983">- name: String</text>
+    <text class="class-member" x="1186" y="999">- generation: Generation</text>
+    <text class="class-member" x="1186" y="1015">- region: Region</text>
+    <line x1="1175" x2="1405" y1="1023" y2="1023"/>
+    <text class="class-member" x="1186" y="1035">+ Videogame()</text>
+  </a>
+  <a class="class-box" href="#type-move" aria-label="Ver ficha de Move">
+    <rect x="557" y="926" width="304" height="270" rx="6"/>
+    <text class="class-name" x="709" y="941">Move</text>
+    <line x1="557" x2="861" y1="956" y2="956"/>
+    <text class="class-member" x="568" y="967">- id: Long</text>
+    <text class="class-member" x="568" y="983">- name: String</text>
+    <text class="class-member" x="568" y="999">- type: PokemonType</text>
+    <text class="class-member" x="568" y="1015">- moveClass: MoveClass</text>
+    <text class="class-member" x="568" y="1031">- power: Integer</text>
+    <text class="class-member" x="568" y="1047">- accuracy: Integer</text>
+    <text class="class-member" x="568" y="1063">- contact: boolean</text>
+    <text class="class-member" x="568" y="1079">- priority: int</text>
+    <text class="class-member" x="568" y="1095">- target: MoveTarget</text>
+    <text class="class-member" x="568" y="1111">- secondaryEffect: MoveSecondaryEffect</text>
+    <text class="class-member" x="568" y="1127">- secondaryEffectChance: Integer</text>
+    <text class="class-member" x="568" y="1143">- pp: int</text>
+    <text class="class-member" x="568" y="1159">- generation: Generation</text>
+    <line x1="557" x2="861" y1="1167" y2="1167"/>
+    <text class="class-member" x="568" y="1179">+ Move()</text>
+  </a>
+</svg>
+  </div>
+</section>
+<section class="chapter" id="especies" aria-labelledby="heading-especies">
+  <h2 id="heading-especies">Especies y tipos</h2>
+  <div class="canvas" tabindex="0" role="region" aria-label="Especies, tipos y objetos">
+<svg width="1366" height="889" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1366 889" role="group" aria-labelledby="especies-mapa-title" aria-describedby="especies-mapa-desc">
+  <title id="especies-mapa-title">Especies, tipos y objetos</title>
+  <desc id="especies-mapa-desc">Pokedex.type1 → PokemonType (0..* a 1). Pokedex.type2 → PokemonType (0..* a 0..1). Pokedex.ability1 → Ability (0..* a 1). Pokedex.ability2 → Ability (0..* a 0..1). Pokedex.hiddenAbility → Ability (0..* a 0..1). TypeEffectiveness.attackingType → PokemonType (0..* a 1). TypeEffectiveness.defendingType → PokemonType (0..* a 1). PokedexItem.pokedex → Pokedex (0..* a 1). PokedexItem.item → PokemonItem (0..* a 1).</desc>
+  <defs>
+    <marker id="especies-mapa-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="especies-mapa-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="Pokedex.type1" d="M549,129.75 L289,129.75" marker-end="url(#especies-mapa-arrow)"><title>Pokedex.type1 → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.type2" d="M549,290.25 L289,290.25" marker-end="url(#especies-mapa-arrow)"><title>Pokedex.type2 → PokemonType (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokedex.ability1" d="M809,123.06 L1105,123.06" marker-end="url(#especies-mapa-arrow)"><title>Pokedex.ability1 → Ability (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokedex.ability2" d="M809,283.56 L1105,283.56" marker-end="url(#especies-mapa-arrow)"><title>Pokedex.ability2 → Ability (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokedex.hiddenAbility" d="M809,444.15 L1105,444.15" marker-end="url(#especies-mapa-arrow)"><title>Pokedex.hiddenAbility → Ability (0..* a 0..1).</title></path>
+  <path class="connector" data-field="TypeEffectiveness.attackingType" d="M136.07,683 L136.07,317" marker-end="url(#especies-mapa-arrow)"><title>TypeEffectiveness.attackingType → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="TypeEffectiveness.defendingType" d="M240.93,683 L240.93,317" marker-end="url(#especies-mapa-arrow)"><title>TypeEffectiveness.defendingType → PokemonType (0..* a 1).</title></path>
+  <path class="connector" data-field="PokedexItem.pokedex" d="M679,683 L679,491" marker-end="url(#especies-mapa-arrow)"><title>PokedexItem.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="PokedexItem.item" d="M809,758 L1105,758" marker-end="url(#especies-mapa-arrow)"><title>PokedexItem.item → PokemonItem (0..* a 1).</title></path>
+  <text class="multiplicity" x="519" y="113.75" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="319" y="113.75" text-anchor="middle">1</text>
+  <text class="multiplicity" x="519" y="274.25" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="319" y="274.25" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="839" y="107.06" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="107.06" text-anchor="middle">1</text>
+  <text class="multiplicity" x="839" y="267.56" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="267.56" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="839" y="428.15" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="428.15" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="126.07" y="661" text-anchor="end">0..*</text>
+  <text class="multiplicity" x="126.07" y="339" text-anchor="end">1</text>
+  <text class="multiplicity" x="250.93" y="661" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="250.93" y="339" text-anchor="start">1</text>
+  <text class="multiplicity" x="689" y="661" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="689" y="513" text-anchor="start">1</text>
+  <text class="multiplicity" x="839" y="742" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="742" text-anchor="middle">1</text>
+  <text class="edge-role" x="957" y="430.15" text-anchor="middle">hiddenAbility</text>
+  <text class="edge-role" x="122.07" y="507" text-anchor="end">attackingType</text>
+  <text class="edge-role" x="254.93" y="595" text-anchor="start">defendingType</text>
+  <text class="edge-role" x="957" y="109.06" text-anchor="middle">ability1</text>
+  <text class="edge-role" x="957" y="269.56" text-anchor="middle">ability2</text>
+  <text class="edge-role" x="665" y="587" text-anchor="end">pokedex</text>
+  <text class="edge-role" x="419" y="115.75" text-anchor="middle">type1</text>
+  <text class="edge-role" x="419" y="276.25" text-anchor="middle">type2</text>
+  <text class="edge-role" x="957" y="744" text-anchor="middle">item</text>
+  <a class="class-box" href="#type-pokemon-type" aria-label="Ver ficha de PokemonType">
+    <rect x="88" y="103" width="201" height="214" rx="6"/>
+    <text class="class-name" x="188.5" y="118">PokemonType</text>
+    <line x1="88" x2="289" y1="133" y2="133"/>
+    <text class="class-member" x="99" y="144">- id: Long</text>
+    <text class="class-member" x="99" y="160">- name: String</text>
+    <text class="class-member" x="99" y="176">- generation: Generation</text>
+    <line x1="88" x2="289" y1="184" y2="184"/>
+    <text class="class-member" x="99" y="196">+ PokemonType()</text>
+  </a>
+  <a class="class-box" href="#type-type-effectiveness" aria-label="Ver ficha de TypeEffectiveness">
+    <rect x="70" y="683" width="237" height="150" rx="6"/>
+    <text class="class-name" x="188.5" y="698">TypeEffectiveness</text>
+    <line x1="70" x2="307" y1="713" y2="713"/>
+    <text class="class-member" x="81" y="724">- id: Long</text>
+    <text class="class-member" x="81" y="740">- attackingType: PokemonType</text>
+    <text class="class-member" x="81" y="756">- defendingType: PokemonType</text>
+    <text class="class-member" x="81" y="772">- multiplier: BigDecimal</text>
+    <line x1="70" x2="307" y1="780" y2="780"/>
+    <text class="class-member" x="81" y="792">+ TypeEffectiveness()</text>
+  </a>
+  <a class="class-box focal" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="549" y="76" width="260" height="415" rx="6"/>
+    <text class="class-name" x="679" y="91">Pokedex</text>
+    <line x1="549" x2="809" y1="106" y2="106"/>
+    <text class="class-member" x="560" y="117">- id: Long</text>
+    <text class="class-member" x="560" y="133">- nationalPokedex: Long</text>
+    <text class="class-member" x="560" y="149">- name: String</text>
+    <text class="class-member" x="560" y="165">- imageUrl: String</text>
+    <text class="class-member" x="560" y="181">- generation: Generation</text>
+    <text class="class-member" x="560" y="197">- region: Region</text>
+    <text class="class-member" x="560" y="213">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="560" y="229">- type1: PokemonType</text>
+    <text class="class-member" x="560" y="245">- type2: PokemonType</text>
+    <text class="class-member" x="560" y="261">- ability1: Ability</text>
+    <text class="class-member" x="560" y="277">- ability2: Ability</text>
+    <text class="class-member" x="560" y="293">- hiddenAbility: Ability</text>
+    <text class="class-member" x="560" y="309">- description: String</text>
+    <text class="class-member" x="560" y="325">- category: String</text>
+    <text class="class-member" x="560" y="341">- weight: BigDecimal</text>
+    <text class="class-member" x="560" y="357">- height: BigDecimal</text>
+    <text class="class-member" x="560" y="373">- hpBase: int</text>
+    <text class="class-member" x="560" y="389">- attackBase: int</text>
+    <text class="class-member" x="560" y="405">- defenseBase: int</text>
+    <text class="class-member" x="560" y="421">- specialAttackBase: int</text>
+    <text class="class-member" x="560" y="437">- specialDefenseBase: int</text>
+    <text class="class-member" x="560" y="453">- speedBase: int</text>
+    <line x1="549" x2="809" y1="461" y2="461"/>
+    <text class="class-member" x="560" y="473">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-ability" aria-label="Ver ficha de Ability">
+    <rect x="1105" y="76" width="201" height="415" rx="6"/>
+    <text class="class-name" x="1205.5" y="91">Ability</text>
+    <line x1="1105" x2="1306" y1="106" y2="106"/>
+    <text class="class-member" x="1116" y="117">- id: Long</text>
+    <text class="class-member" x="1116" y="133">- name: String</text>
+    <text class="class-member" x="1116" y="149">- description: String</text>
+    <text class="class-member" x="1116" y="165">- generation: Generation</text>
+    <line x1="1105" x2="1306" y1="173" y2="173"/>
+    <text class="class-member" x="1116" y="185">+ Ability()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex-item" aria-label="Ver ficha de PokedexItem">
+    <rect x="549" y="683" width="260" height="150" rx="6"/>
+    <text class="class-name" x="679" y="698">PokedexItem</text>
+    <line x1="549" x2="809" y1="713" y2="713"/>
+    <text class="class-member" x="560" y="724">- id: Long</text>
+    <text class="class-member" x="560" y="740">- pokedex: Pokedex</text>
+    <text class="class-member" x="560" y="756">- item: PokemonItem</text>
+    <text class="class-member" x="560" y="772">- relationship: ItemRelationship</text>
+    <line x1="549" x2="809" y1="780" y2="780"/>
+    <text class="class-member" x="560" y="792">+ PokedexItem()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-item" aria-label="Ver ficha de PokemonItem">
+    <rect x="1105" y="687" width="201" height="142" rx="6"/>
+    <text class="class-name" x="1205.5" y="702">PokemonItem</text>
+    <line x1="1105" x2="1306" y1="717" y2="717"/>
+    <text class="class-member" x="1116" y="728">- id: Long</text>
+    <text class="class-member" x="1116" y="744">- name: String</text>
+    <text class="class-member" x="1116" y="760">- description: String</text>
+    <text class="class-member" x="1116" y="776">- type: ItemType</text>
+    <text class="class-member" x="1116" y="792">- generation: Generation</text>
+    <line x1="1105" x2="1306" y1="800" y2="800"/>
+    <text class="class-member" x="1116" y="812">+ PokemonItem()</text>
+  </a>
+</svg>
+  </div>
+</section>
+<section class="chapter" id="movimientos" aria-labelledby="heading-movimientos">
+  <h2 id="heading-movimientos">Movimientos</h2>
+  <h3 class="panel-heading">Catálogo de movimientos</h3>
+  <div class="canvas" tabindex="0" role="region" aria-label="Catálogo de movimientos">
+<svg width="1368" height="642" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1368 642" role="group" aria-labelledby="movimientos-ficha-title" aria-describedby="movimientos-ficha-desc">
+  <title id="movimientos-ficha-title">Catálogo de movimientos</title>
+  <desc id="movimientos-ficha-desc">Move.target → MoveTarget (0..* a 1). Move.secondaryEffect → MoveSecondaryEffect (0..* a 0..1). Move.type → PokemonType (0..* a 1).</desc>
+  <defs>
+    <marker id="movimientos-ficha-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="movimientos-ficha-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="Move.target" d="M532,212 L243,212" marker-end="url(#movimientos-ficha-arrow)"><title>Move.target → MoveTarget (0..* a 1).</title></path>
+  <path class="connector" data-field="Move.secondaryEffect" d="M836,212 L1072,212" marker-end="url(#movimientos-ficha-arrow)"><title>Move.secondaryEffect → MoveSecondaryEffect (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Move.type" d="M684,347 L684,479" marker-end="url(#movimientos-ficha-arrow)"><title>Move.type → PokemonType (0..* a 1).</title></path>
+  <text class="multiplicity" x="502" y="196" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="273" y="196" text-anchor="middle">1</text>
+  <text class="multiplicity" x="866" y="196" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1042" y="196" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="694" y="369" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="694" y="457" text-anchor="start">1</text>
+  <text class="edge-role" x="954" y="198" text-anchor="middle">secondaryEffect</text>
+  <text class="edge-role" x="387" y="198" text-anchor="middle">target</text>
+  <text class="edge-role" x="670" y="413" text-anchor="end">type</text>
+  <a class="class-box focal" href="#type-move" aria-label="Ver ficha de Move">
+    <rect x="532" y="77" width="304" height="270" rx="6"/>
+    <text class="class-name" x="684" y="92">Move</text>
+    <line x1="532" x2="836" y1="107" y2="107"/>
+    <text class="class-member" x="543" y="118">- id: Long</text>
+    <text class="class-member" x="543" y="134">- name: String</text>
+    <text class="class-member" x="543" y="150">- type: PokemonType</text>
+    <text class="class-member" x="543" y="166">- moveClass: MoveClass</text>
+    <text class="class-member" x="543" y="182">- power: Integer</text>
+    <text class="class-member" x="543" y="198">- accuracy: Integer</text>
+    <text class="class-member" x="543" y="214">- contact: boolean</text>
+    <text class="class-member" x="543" y="230">- priority: int</text>
+    <text class="class-member" x="543" y="246">- target: MoveTarget</text>
+    <text class="class-member" x="543" y="262">- secondaryEffect: MoveSecondaryEffect</text>
+    <text class="class-member" x="543" y="278">- secondaryEffectChance: Integer</text>
+    <text class="class-member" x="543" y="294">- pp: int</text>
+    <text class="class-member" x="543" y="310">- generation: Generation</text>
+    <line x1="532" x2="836" y1="318" y2="318"/>
+    <text class="class-member" x="543" y="330">+ Move()</text>
+  </a>
+  <a class="class-box" href="#type-move-target" aria-label="Ver ficha de MoveTarget">
+    <rect x="67" y="77" width="176" height="270" rx="6"/>
+    <text class="class-name" x="155" y="92">MoveTarget</text>
+    <line x1="67" x2="243" y1="107" y2="107"/>
+    <text class="class-member" x="78" y="118">- id: Long</text>
+    <text class="class-member" x="78" y="134">- target: String</text>
+    <line x1="67" x2="243" y1="142" y2="142"/>
+    <text class="class-member" x="78" y="154">+ MoveTarget()</text>
+  </a>
+  <a class="class-box" href="#type-move-secondary-effect" aria-label="Ver ficha de MoveSecondaryEffect">
+    <rect x="1072" y="77" width="242" height="270" rx="6"/>
+    <text class="class-name" x="1193" y="92">MoveSecondaryEffect</text>
+    <line x1="1072" x2="1314" y1="107" y2="107"/>
+    <text class="class-member" x="1083" y="118">- id: Long</text>
+    <text class="class-member" x="1083" y="134">- secondaryEffect: String</text>
+    <line x1="1072" x2="1314" y1="142" y2="142"/>
+    <text class="class-member" x="1083" y="154">+ MoveSecondaryEffect()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-type" aria-label="Ver ficha de PokemonType">
+    <rect x="532" y="479" width="304" height="110" rx="6"/>
+    <text class="class-name" x="684" y="494">PokemonType</text>
+    <line x1="532" x2="836" y1="509" y2="509"/>
+    <text class="class-member" x="543" y="520">- id: Long</text>
+    <text class="class-member" x="543" y="536">- name: String</text>
+    <text class="class-member" x="543" y="552">- generation: Generation</text>
+    <line x1="532" x2="836" y1="560" y2="560"/>
+    <text class="class-member" x="543" y="572">+ PokemonType()</text>
+  </a>
+</svg>
+  </div>
+  <h3 class="panel-heading">Disponibilidad y aprendizaje por videojuego</h3>
+  <div class="canvas" tabindex="0" role="region" aria-label="Disponibilidad y aprendizaje por videojuego">
+<svg width="1440" height="1192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1192" role="group" aria-labelledby="movimientos-juego-title" aria-describedby="movimientos-juego-desc">
+  <title id="movimientos-juego-title">Disponibilidad y aprendizaje por videojuego</title>
+  <desc id="movimientos-juego-desc">MovePokedex.pokedex → Pokedex (0..* a 1). MovePokedex.move → Move (0..* a 1). MovePokedex.videogame → Videogame (0..* a 1). VideogamePokedex.pokedex → Pokedex (0..* a 1). VideogamePokedex.videogame → Videogame (0..* a 1).</desc>
+  <defs>
+    <marker id="movimientos-juego-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="movimientos-juego-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="MovePokedex.pokedex" d="M 302,588 L 398,588 Q 406,588 406,580 L 406,330.14 Q 406,271 414,271 L 604,271" marker-end="url(#movimientos-juego-arrow)"><title>MovePokedex.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="MovePokedex.move" d="M302,733 L604,733" marker-end="url(#movimientos-juego-arrow)"><title>MovePokedex.move → Move (0..* a 1).</title></path>
+  <path class="connector" data-field="MovePokedex.videogame" d="M 302,878 L 398,878 Q 406,878 406,886 L 406,1033 Q 406,1051 414,1051 L 604,1051" marker-end="url(#movimientos-juego-arrow)"><title>MovePokedex.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector" data-field="VideogamePokedex.pokedex" d="M 1182,588 L 1110,588 Q 1102,588 1102,580 L 1102,330.14 Q 1102,271 1094,271 L 908,271" marker-end="url(#movimientos-juego-arrow)"><title>VideogamePokedex.pokedex → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="VideogamePokedex.videogame" d="M 1182,878 L 1110,878 Q 1102,878 1102,886 L 1102,1033 Q 1102,1051 1094,1051 L 908,1051" marker-end="url(#movimientos-juego-arrow)"><title>VideogamePokedex.videogame → Videogame (0..* a 1).</title></path>
+  <text class="multiplicity" x="332" y="572" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="574" y="255" text-anchor="middle">1</text>
+  <text class="multiplicity" x="332" y="717" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="574" y="717" text-anchor="middle">1</text>
+  <text class="multiplicity" x="332" y="862" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="574" y="1035" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1152" y="572" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="938" y="255" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1152" y="862" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="938" y="1035" text-anchor="middle">1</text>
+  <text class="edge-role" x="506" y="1037" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="1006" y="1037" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="506" y="257" text-anchor="middle">pokedex</text>
+  <text class="edge-role" x="1006" y="257" text-anchor="middle">pokedex</text>
+  <text class="edge-role" x="453" y="719" text-anchor="middle">move</text>
+  <a class="class-box focal" href="#type-move-pokedex" aria-label="Ver ficha de MovePokedex">
+    <rect x="42" y="564" width="260" height="338" rx="6"/>
+    <text class="class-name" x="172" y="579">MovePokedex</text>
+    <line x1="42" x2="302" y1="594" y2="594"/>
+    <text class="class-member" x="53" y="605">- id: Long</text>
+    <text class="class-member" x="53" y="621">- pokedex: Pokedex</text>
+    <text class="class-member" x="53" y="637">- move: Move</text>
+    <text class="class-member" x="53" y="653">- videogame: Videogame</text>
+    <text class="class-member" x="53" y="669">- learningMethod: LearningMethod</text>
+    <text class="class-member" x="53" y="685">- level: Integer</text>
+    <line x1="42" x2="302" y1="693" y2="693"/>
+    <text class="class-member" x="53" y="705">+ MovePokedex()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="604" y="64" width="304" height="414" rx="6"/>
+    <text class="class-name" x="756" y="79">Pokedex</text>
+    <line x1="604" x2="908" y1="94" y2="94"/>
+    <text class="class-member" x="615" y="105">- id: Long</text>
+    <text class="class-member" x="615" y="121">- nationalPokedex: Long</text>
+    <text class="class-member" x="615" y="137">- name: String</text>
+    <text class="class-member" x="615" y="153">- imageUrl: String</text>
+    <text class="class-member" x="615" y="169">- generation: Generation</text>
+    <text class="class-member" x="615" y="185">- region: Region</text>
+    <text class="class-member" x="615" y="201">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="615" y="217">- type1: PokemonType</text>
+    <text class="class-member" x="615" y="233">- type2: PokemonType</text>
+    <text class="class-member" x="615" y="249">- ability1: Ability</text>
+    <text class="class-member" x="615" y="265">- ability2: Ability</text>
+    <text class="class-member" x="615" y="281">- hiddenAbility: Ability</text>
+    <text class="class-member" x="615" y="297">- description: String</text>
+    <text class="class-member" x="615" y="313">- category: String</text>
+    <text class="class-member" x="615" y="329">- weight: BigDecimal</text>
+    <text class="class-member" x="615" y="345">- height: BigDecimal</text>
+    <text class="class-member" x="615" y="361">- hpBase: int</text>
+    <text class="class-member" x="615" y="377">- attackBase: int</text>
+    <text class="class-member" x="615" y="393">- defenseBase: int</text>
+    <text class="class-member" x="615" y="409">- specialAttackBase: int</text>
+    <text class="class-member" x="615" y="425">- specialDefenseBase: int</text>
+    <text class="class-member" x="615" y="441">- speedBase: int</text>
+    <line x1="604" x2="908" y1="449" y2="449"/>
+    <text class="class-member" x="615" y="461">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-move" aria-label="Ver ficha de Move">
+    <rect x="604" y="598" width="304" height="270" rx="6"/>
+    <text class="class-name" x="756" y="613">Move</text>
+    <line x1="604" x2="908" y1="628" y2="628"/>
+    <text class="class-member" x="615" y="639">- id: Long</text>
+    <text class="class-member" x="615" y="655">- name: String</text>
+    <text class="class-member" x="615" y="671">- type: PokemonType</text>
+    <text class="class-member" x="615" y="687">- moveClass: MoveClass</text>
+    <text class="class-member" x="615" y="703">- power: Integer</text>
+    <text class="class-member" x="615" y="719">- accuracy: Integer</text>
+    <text class="class-member" x="615" y="735">- contact: boolean</text>
+    <text class="class-member" x="615" y="751">- priority: int</text>
+    <text class="class-member" x="615" y="767">- target: MoveTarget</text>
+    <text class="class-member" x="615" y="783">- secondaryEffect: MoveSecondaryEffect</text>
+    <text class="class-member" x="615" y="799">- secondaryEffectChance: Integer</text>
+    <text class="class-member" x="615" y="815">- pp: int</text>
+    <text class="class-member" x="615" y="831">- generation: Generation</text>
+    <line x1="604" x2="908" y1="839" y2="839"/>
+    <text class="class-member" x="615" y="851">+ Move()</text>
+  </a>
+  <a class="class-box" href="#type-videogame" aria-label="Ver ficha de Videogame">
+    <rect x="604" y="988" width="304" height="126" rx="6"/>
+    <text class="class-name" x="756" y="1003">Videogame</text>
+    <line x1="604" x2="908" y1="1018" y2="1018"/>
+    <text class="class-member" x="615" y="1029">- id: Long</text>
+    <text class="class-member" x="615" y="1045">- name: String</text>
+    <text class="class-member" x="615" y="1061">- generation: Generation</text>
+    <text class="class-member" x="615" y="1077">- region: Region</text>
+    <line x1="604" x2="908" y1="1085" y2="1085"/>
+    <text class="class-member" x="615" y="1097">+ Videogame()</text>
+  </a>
+  <a class="class-box" href="#type-videogame-pokedex" aria-label="Ver ficha de VideogamePokedex">
+    <rect x="1182" y="564" width="224" height="338" rx="6"/>
+    <text class="class-name" x="1294" y="579">VideogamePokedex</text>
+    <line x1="1182" x2="1406" y1="594" y2="594"/>
+    <text class="class-member" x="1193" y="605">- id: Long</text>
+    <text class="class-member" x="1193" y="621">- pokedex: Pokedex</text>
+    <text class="class-member" x="1193" y="637">- videogame: Videogame</text>
+    <line x1="1182" x2="1406" y1="645" y2="645"/>
+    <text class="class-member" x="1193" y="657">+ VideogamePokedex()</text>
+  </a>
+</svg>
+  </div>
+</section>
+<section class="chapter" id="ejemplares" aria-labelledby="heading-ejemplares">
+  <h2 id="heading-ejemplares">Pokémon individuales</h2>
+  <div class="canvas" tabindex="0" role="region" aria-label="Pokémon individuales">
+<svg width="1469" height="1212" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1469 1212" role="group" aria-labelledby="ejemplares-mapa-title" aria-describedby="ejemplares-mapa-desc">
+  <title id="ejemplares-mapa-title">Pokémon individuales</title>
+  <desc id="ejemplares-mapa-desc">Pokemon.species → Pokedex (0..* a 1). Pokemon.ability → Ability (0..* a 1). Pokemon.nature → Nature (0..* a 1). Pokemon.move1 → Move (0..* a 1). Pokemon.move2 → Move (0..* a 0..1). Pokemon.move3 → Move (0..* a 0..1). Pokemon.move4 → Move (0..* a 0..1). Pokemon.equippedItem → PokemonItem (0..* a 0..1).</desc>
+  <defs>
+    <marker id="ejemplares-mapa-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="ejemplares-mapa-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="Pokemon.species" d="M 586,545 L 466,545 Q 458,545 458,537 L 458,343 Q 458,283.8 450,283.8 L 274,283.8" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.species → Pokedex (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.ability" d="M586,664 L274,664" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.ability → Ability (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.nature" d="M 586,783 L 466,783 Q 458,783 458,791 L 458,882.33 Q 458,900.47 450,900.47 L 274,900.47" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.nature → Nature (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.move1" d="M809,497 L1105,497" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.move1 → Move (0..* a 1).</title></path>
+  <path class="connector" data-field="Pokemon.move2" d="M809,585 L1105,585" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.move2 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.move3" d="M809,743 L1105,743" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.move3 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.move4" d="M809,831 L1105,831" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.move4 → Move (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Pokemon.equippedItem" d="M697.5,905 L697.5,1032" marker-end="url(#ejemplares-mapa-arrow)"><title>Pokemon.equippedItem → PokemonItem (0..* a 0..1).</title></path>
+  <text class="multiplicity" x="556" y="529" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="304" y="267.8" text-anchor="middle">1</text>
+  <text class="multiplicity" x="556" y="648" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="304" y="648" text-anchor="middle">1</text>
+  <text class="multiplicity" x="556" y="767" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="304" y="884.47" text-anchor="middle">1</text>
+  <text class="multiplicity" x="839" y="481" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="481" text-anchor="middle">1</text>
+  <text class="multiplicity" x="839" y="569" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="569" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="839" y="727" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="727" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="839" y="815" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1075" y="815" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="707.5" y="927" text-anchor="start">0..*</text>
+  <text class="multiplicity" x="707.5" y="1010" text-anchor="start">0..1</text>
+  <text class="edge-role" x="683.5" y="985" text-anchor="end">equippedItem</text>
+  <text class="edge-role" x="366" y="269.8" text-anchor="middle">species</text>
+  <text class="edge-role" x="430" y="650" text-anchor="middle">ability</text>
+  <text class="edge-role" x="366" y="886.47" text-anchor="middle">nature</text>
+  <text class="edge-role" x="957" y="483" text-anchor="middle">move1</text>
+  <text class="edge-role" x="957" y="571" text-anchor="middle">move2</text>
+  <text class="edge-role" x="957" y="729" text-anchor="middle">move3</text>
+  <text class="edge-role" x="957" y="817" text-anchor="middle">move4</text>
+  <a class="class-box focal" href="#type-pokemon" aria-label="Ver ficha de Pokemon">
+    <rect x="586" y="269" width="223" height="636" rx="6"/>
+    <text class="class-name" x="697.5" y="284">Pokemon</text>
+    <line x1="586" x2="809" y1="299" y2="299"/>
+    <text class="class-member" x="597" y="310">- id: Long</text>
+    <text class="class-member" x="597" y="326">- species: Pokedex</text>
+    <text class="class-member" x="597" y="342">- nickname: String</text>
+    <text class="class-member" x="597" y="358">- locationFound: String</text>
+    <text class="class-member" x="597" y="374">- level: int</text>
+    <text class="class-member" x="597" y="390">- shiny: boolean</text>
+    <text class="class-member" x="597" y="406">- gender: Gender</text>
+    <text class="class-member" x="597" y="422">- ability: Ability</text>
+    <text class="class-member" x="597" y="438">- move1: Move</text>
+    <text class="class-member" x="597" y="454">- move2: Move</text>
+    <text class="class-member" x="597" y="470">- move3: Move</text>
+    <text class="class-member" x="597" y="486">- move4: Move</text>
+    <text class="class-member" x="597" y="502">- equippedItem: PokemonItem</text>
+    <text class="class-member" x="597" y="518">- nature: Nature</text>
+    <text class="class-member" x="597" y="534">- hpEv: int</text>
+    <text class="class-member" x="597" y="550">- attackEv: int</text>
+    <text class="class-member" x="597" y="566">- defenseEv: int</text>
+    <text class="class-member" x="597" y="582">- specialAttackEv: int</text>
+    <text class="class-member" x="597" y="598">- specialDefenseEv: int</text>
+    <text class="class-member" x="597" y="614">- speedEv: int</text>
+    <line x1="586" x2="809" y1="622" y2="622"/>
+    <text class="class-member" x="597" y="634">+ Pokemon()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="44" y="76" width="230" height="415" rx="6"/>
+    <text class="class-name" x="159" y="91">Pokedex</text>
+    <line x1="44" x2="274" y1="106" y2="106"/>
+    <text class="class-member" x="55" y="117">- id: Long</text>
+    <text class="class-member" x="55" y="133">- nationalPokedex: Long</text>
+    <text class="class-member" x="55" y="149">- name: String</text>
+    <text class="class-member" x="55" y="165">- imageUrl: String</text>
+    <text class="class-member" x="55" y="181">- generation: Generation</text>
+    <text class="class-member" x="55" y="197">- region: Region</text>
+    <text class="class-member" x="55" y="213">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="55" y="229">- type1: PokemonType</text>
+    <text class="class-member" x="55" y="245">- type2: PokemonType</text>
+    <text class="class-member" x="55" y="261">- ability1: Ability</text>
+    <text class="class-member" x="55" y="277">- ability2: Ability</text>
+    <text class="class-member" x="55" y="293">- hiddenAbility: Ability</text>
+    <text class="class-member" x="55" y="309">- description: String</text>
+    <text class="class-member" x="55" y="325">- category: String</text>
+    <text class="class-member" x="55" y="341">- weight: BigDecimal</text>
+    <text class="class-member" x="55" y="357">- height: BigDecimal</text>
+    <text class="class-member" x="55" y="373">- hpBase: int</text>
+    <text class="class-member" x="55" y="389">- attackBase: int</text>
+    <text class="class-member" x="55" y="405">- defenseBase: int</text>
+    <text class="class-member" x="55" y="421">- specialAttackBase: int</text>
+    <text class="class-member" x="55" y="437">- specialDefenseBase: int</text>
+    <text class="class-member" x="55" y="453">- speedBase: int</text>
+    <line x1="44" x2="274" y1="461" y2="461"/>
+    <text class="class-member" x="55" y="473">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-ability" aria-label="Ver ficha de Ability">
+    <rect x="44" y="601" width="230" height="126" rx="6"/>
+    <text class="class-name" x="159" y="616">Ability</text>
+    <line x1="44" x2="274" y1="631" y2="631"/>
+    <text class="class-member" x="55" y="642">- id: Long</text>
+    <text class="class-member" x="55" y="658">- name: String</text>
+    <text class="class-member" x="55" y="674">- description: String</text>
+    <text class="class-member" x="55" y="690">- generation: Generation</text>
+    <line x1="44" x2="274" y1="698" y2="698"/>
+    <text class="class-member" x="55" y="710">+ Ability()</text>
+  </a>
+  <a class="class-box" href="#type-nature" aria-label="Ver ficha de Nature">
+    <rect x="44" y="837" width="230" height="127" rx="6"/>
+    <text class="class-name" x="159" y="852">Nature</text>
+    <line x1="44" x2="274" y1="867" y2="867"/>
+    <text class="class-member" x="55" y="878">- id: Long</text>
+    <text class="class-member" x="55" y="894">- name: String</text>
+    <text class="class-member" x="55" y="910">- rise: NatureRiseLower</text>
+    <text class="class-member" x="55" y="926">- lower: NatureRiseLower</text>
+    <line x1="44" x2="274" y1="934" y2="934"/>
+    <text class="class-member" x="55" y="946">+ Nature()</text>
+  </a>
+  <a class="class-box" href="#type-move" aria-label="Ver ficha de Move">
+    <rect x="1105" y="269" width="304" height="636" rx="6"/>
+    <text class="class-name" x="1257" y="284">Move</text>
+    <line x1="1105" x2="1409" y1="299" y2="299"/>
+    <text class="class-member" x="1116" y="310">- id: Long</text>
+    <text class="class-member" x="1116" y="326">- name: String</text>
+    <text class="class-member" x="1116" y="342">- type: PokemonType</text>
+    <text class="class-member" x="1116" y="358">- moveClass: MoveClass</text>
+    <text class="class-member" x="1116" y="374">- power: Integer</text>
+    <text class="class-member" x="1116" y="390">- accuracy: Integer</text>
+    <text class="class-member" x="1116" y="406">- contact: boolean</text>
+    <text class="class-member" x="1116" y="422">- priority: int</text>
+    <text class="class-member" x="1116" y="438">- target: MoveTarget</text>
+    <text class="class-member" x="1116" y="454">- secondaryEffect: MoveSecondaryEffect</text>
+    <text class="class-member" x="1116" y="470">- secondaryEffectChance: Integer</text>
+    <text class="class-member" x="1116" y="486">- pp: int</text>
+    <text class="class-member" x="1116" y="502">- generation: Generation</text>
+    <line x1="1105" x2="1409" y1="510" y2="510"/>
+    <text class="class-member" x="1116" y="522">+ Move()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-item" aria-label="Ver ficha de PokemonItem">
+    <rect x="586" y="1032" width="223" height="142" rx="6"/>
+    <text class="class-name" x="697.5" y="1047">PokemonItem</text>
+    <line x1="586" x2="809" y1="1062" y2="1062"/>
+    <text class="class-member" x="597" y="1073">- id: Long</text>
+    <text class="class-member" x="597" y="1089">- name: String</text>
+    <text class="class-member" x="597" y="1105">- description: String</text>
+    <text class="class-member" x="597" y="1121">- type: ItemType</text>
+    <text class="class-member" x="597" y="1137">- generation: Generation</text>
+    <line x1="586" x2="809" y1="1145" y2="1145"/>
+    <text class="class-member" x="597" y="1157">+ PokemonItem()</text>
+  </a>
+</svg>
+  </div>
+</section>
+<section class="chapter" id="entrenadores" aria-labelledby="heading-entrenadores">
+  <h2 id="heading-entrenadores">Perfil del entrenador</h2>
+  <div class="canvas" tabindex="0" role="region" aria-label="Perfil del entrenador">
+<svg width="1449" height="1050" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1449 1050" role="group" aria-labelledby="perfil-mapa-title" aria-describedby="perfil-mapa-desc">
+  <title id="perfil-mapa-title">Perfil del entrenador</title>
+  <desc id="perfil-mapa-desc">Trainer.region → Region (0..* a 0..1). Trainer.favoritePokemon → Pokedex (0..* a 0..1). Trainer.favoriteGame → Videogame (0..* a 0..1). Trainer.bestFriend → Trainer (0..* a 0..1).</desc>
+  <defs>
+    <marker id="perfil-mapa-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="perfil-mapa-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector" data-field="Trainer.region" d="M465,688 L251,688" marker-end="url(#perfil-mapa-arrow)"><title>Trainer.region → Region (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Trainer.favoritePokemon" d="M 835,592.86 L 961,592.86 Q 969,592.86 969,568.8 L 969,334.14 Q 969,275 977,275 L 1163,275" marker-end="url(#perfil-mapa-arrow)"><title>Trainer.favoritePokemon → Pokedex (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Trainer.favoriteGame" d="M 835,783.14 L 961,783.14 Q 969,783.14 969,807.2 L 969,931 Q 969,949 977,949 L 1163,949" marker-end="url(#perfil-mapa-arrow)"><title>Trainer.favoriteGame → Videogame (0..* a 0..1).</title></path>
+  <path class="connector" data-field="Trainer.bestFriend" d="M 520.5,536 L 520.5,230.64 Q 520.5,171.5 532.83,171.5 L 767.17,171.5 Q 779.5,171.5 779.5,230.64 L 779.5,536" marker-end="url(#perfil-mapa-arrow)"><title>Trainer.bestFriend → Trainer (0..* a 0..1).</title></path>
+  <text class="multiplicity" x="435" y="672" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="281" y="672" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="865" y="576.86" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1133" y="259" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="865" y="767.14" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1133" y="933" text-anchor="middle">0..1</text>
+  <text class="multiplicity" x="510.5" y="514" text-anchor="end">0..*</text>
+  <text class="multiplicity" x="789.5" y="514" text-anchor="start">0..1</text>
+  <text class="edge-role" x="1063" y="289" text-anchor="middle">favoritePokemon</text>
+  <text class="edge-role" x="1063" y="935" text-anchor="middle">favoriteGame</text>
+  <text class="edge-role" x="650" y="157.5" text-anchor="middle">bestFriend</text>
+  <text class="edge-role" x="358" y="674" text-anchor="middle">region</text>
+  <a class="class-box focal" href="#type-trainer" aria-label="Ver ficha de Trainer">
+    <rect x="465" y="536" width="370" height="304" rx="6"/>
+    <text class="class-name" x="650" y="551">Trainer</text>
+    <line x1="465" x2="835" y1="566" y2="566"/>
+    <text class="class-member" x="476" y="577">- id: Long</text>
+    <text class="class-member" x="476" y="593">- username: String</text>
+    <text class="class-member" x="476" y="609">- email: String</text>
+    <text class="class-member" x="476" y="625">- profilePictureUrl: String</text>
+    <text class="class-member" x="476" y="641">- passwordHash: String</text>
+    <text class="class-member" x="476" y="657">- realName: String</text>
+    <text class="class-member" x="476" y="673">- region: Region</text>
+    <text class="class-member" x="476" y="689">- favoriteGame: Videogame</text>
+    <text class="class-member" x="476" y="705">- favoritePokemon: Pokedex</text>
+    <text class="class-member" x="476" y="721">- bestFriend: Trainer</text>
+    <text class="class-member" x="476" y="737">- friendCode: String</text>
+    <text class="class-member" x="476" y="753">- trainerClass: TrainerClass</text>
+    <text class="class-member" x="476" y="769">- teams: List&lt;Team&gt;</text>
+    <text class="class-member" x="476" y="785">- trainerAchievements: List&lt;TrainerAchievement&gt;</text>
+    <text class="class-member" x="476" y="801">- gamePossessions: List&lt;GamePossession&gt;</text>
+    <line x1="465" x2="835" y1="809" y2="809"/>
+    <text class="class-member" x="476" y="821">+ Trainer()</text>
+  </a>
+  <a class="class-box" href="#type-region" aria-label="Ver ficha de Region">
+    <rect x="50" y="577" width="201" height="222" rx="6"/>
+    <text class="class-name" x="150.5" y="592">Region</text>
+    <line x1="50" x2="251" y1="607" y2="607"/>
+    <text class="class-member" x="61" y="618">- id: Long</text>
+    <text class="class-member" x="61" y="634">- name: String</text>
+    <text class="class-member" x="61" y="650">- generation: Generation</text>
+    <line x1="50" x2="251" y1="658" y2="658"/>
+    <text class="class-member" x="61" y="670">+ Region()</text>
+  </a>
+  <a class="class-box" href="#type-pokedex" aria-label="Ver ficha de Pokedex">
+    <rect x="1163" y="68" width="230" height="414" rx="6"/>
+    <text class="class-name" x="1278" y="83">Pokedex</text>
+    <line x1="1163" x2="1393" y1="98" y2="98"/>
+    <text class="class-member" x="1174" y="109">- id: Long</text>
+    <text class="class-member" x="1174" y="125">- nationalPokedex: Long</text>
+    <text class="class-member" x="1174" y="141">- name: String</text>
+    <text class="class-member" x="1174" y="157">- imageUrl: String</text>
+    <text class="class-member" x="1174" y="173">- generation: Generation</text>
+    <text class="class-member" x="1174" y="189">- region: Region</text>
+    <text class="class-member" x="1174" y="205">- pokemonClass: PokemonClass</text>
+    <text class="class-member" x="1174" y="221">- type1: PokemonType</text>
+    <text class="class-member" x="1174" y="237">- type2: PokemonType</text>
+    <text class="class-member" x="1174" y="253">- ability1: Ability</text>
+    <text class="class-member" x="1174" y="269">- ability2: Ability</text>
+    <text class="class-member" x="1174" y="285">- hiddenAbility: Ability</text>
+    <text class="class-member" x="1174" y="301">- description: String</text>
+    <text class="class-member" x="1174" y="317">- category: String</text>
+    <text class="class-member" x="1174" y="333">- weight: BigDecimal</text>
+    <text class="class-member" x="1174" y="349">- height: BigDecimal</text>
+    <text class="class-member" x="1174" y="365">- hpBase: int</text>
+    <text class="class-member" x="1174" y="381">- attackBase: int</text>
+    <text class="class-member" x="1174" y="397">- defenseBase: int</text>
+    <text class="class-member" x="1174" y="413">- specialAttackBase: int</text>
+    <text class="class-member" x="1174" y="429">- specialDefenseBase: int</text>
+    <text class="class-member" x="1174" y="445">- speedBase: int</text>
+    <line x1="1163" x2="1393" y1="453" y2="453"/>
+    <text class="class-member" x="1174" y="465">+ Pokedex()</text>
+  </a>
+  <a class="class-box" href="#type-videogame" aria-label="Ver ficha de Videogame">
+    <rect x="1163" y="886" width="230" height="126" rx="6"/>
+    <text class="class-name" x="1278" y="901">Videogame</text>
+    <line x1="1163" x2="1393" y1="916" y2="916"/>
+    <text class="class-member" x="1174" y="927">- id: Long</text>
+    <text class="class-member" x="1174" y="943">- name: String</text>
+    <text class="class-member" x="1174" y="959">- generation: Generation</text>
+    <text class="class-member" x="1174" y="975">- region: Region</text>
+    <line x1="1163" x2="1393" y1="983" y2="983"/>
+    <text class="class-member" x="1174" y="995">+ Videogame()</text>
+  </a>
+</svg>
+  </div>
+</section>
+<section class="chapter" id="equipos" aria-labelledby="heading-equipos">
+  <h2 id="heading-equipos">Equipos, juegos y logros</h2>
+  <div class="canvas" tabindex="0" role="region" aria-label="Equipos, juegos y logros">
+<svg width="1572" height="1349" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1572 1349" role="group" aria-labelledby="equipos-mapa-title" aria-describedby="equipos-mapa-desc">
+  <title id="equipos-mapa-title">Equipos, juegos y logros</title>
+  <desc id="equipos-mapa-desc">Composición Trainer–TrainerAchievement. Cada Trainer contiene 0..* instancias de TrainerAchievement a través de trainerAchievements. Cada TrainerAchievement pertenece a 1 Trainer a través de trainer. TrainerAchievement.achievement → Achievement (0..* a 1). Composición Trainer–GamePossession. Cada Trainer contiene 0..* instancias de GamePossession a través de gamePossessions. Cada GamePossession pertenece a 1 Trainer a través de trainer. GamePossession.videogame → Videogame (0..* a 1). Composición Trainer–Team. Cada Trainer contiene 0..* instancias de Team a través de teams. Cada Team pertenece a 1 Trainer a través de trainer. Team.videogame → Videogame (0..* a 1). Composición Team–PokemonTeam. Cada Team contiene 0..6 instancias de PokemonTeam a través de pokemonTeams. Cada PokemonTeam pertenece a 1 Team a través de team. PokemonTeam.pokemon → Pokemon (0..* a 1).</desc>
+  <defs>
+    <marker id="equipos-mapa-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="arrow" d="M2 2 L11 6 L2 10"/></marker>
+    <marker id="equipos-mapa-diamond" viewBox="0 0 18 12" markerWidth="18" markerHeight="12" refX="17" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path class="diamond" d="M1 6 L9 1 L17 6 L9 11 Z"/></marker>
+  </defs>
+  <path class="connector composition" data-field="TrainerAchievement.trainer" d="M 696,119 L 518,119 Q 510,119 510,137 L 510,268.7 Q 510,279.83 502,279.83 L 426,279.83" marker-end="url(#equipos-mapa-diamond)"><title>Composición Trainer–TrainerAchievement. Cada Trainer contiene 0..* instancias de TrainerAchievement a través de trainerAchievements. Cada TrainerAchievement pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector" data-field="TrainerAchievement.achievement" d="M1023,119 L1293,119" marker-end="url(#equipos-mapa-arrow)"><title>TrainerAchievement.achievement → Achievement (0..* a 1).</title></path>
+  <path class="connector composition" data-field="GamePossession.trainer" d="M712,403.5 L426,403.5" marker-end="url(#equipos-mapa-diamond)"><title>Composición Trainer–GamePossession. Cada Trainer contiene 0..* instancias de GamePossession a través de gamePossessions. Cada GamePossession pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector" data-field="GamePossession.videogame" d="M1007,403.5 L1293,403.5" marker-end="url(#equipos-mapa-arrow)"><title>GamePossession.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector composition" data-field="Team.trainer" d="M 726,720 L 552,720 Q 544,720 544,695.14 L 544,538.3 Q 544,527.17 536,527.17 L 426,527.17" marker-end="url(#equipos-mapa-diamond)"><title>Composición Trainer–Team. Cada Trainer contiene 0..* instancias de Team a través de teams. Cada Team pertenece a 1 Trainer a través de trainer.</title></path>
+  <path class="connector" data-field="Team.videogame" d="M 993,720 L 1394.36,720 Q 1404.5,720 1404.5,695.14 L 1404.5,491" marker-end="url(#equipos-mapa-arrow)"><title>Team.videogame → Videogame (0..* a 1).</title></path>
+  <path class="connector composition" data-field="PokemonTeam.team" d="M859.5,927 L859.5,807" marker-end="url(#equipos-mapa-diamond)"><title>Composición Team–PokemonTeam. Cada Team contiene 0..6 instancias de PokemonTeam a través de pokemonTeams. Cada PokemonTeam pertenece a 1 Team a través de team.</title></path>
+  <path class="connector" data-field="PokemonTeam.pokemon" d="M997,1118 L1293,1118" marker-end="url(#equipos-mapa-arrow)"><title>PokemonTeam.pokemon → Pokemon (0..* a 1).</title></path>
+  <text class="multiplicity" x="666" y="103" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="456" y="263.83" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1053" y="103" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1263" y="103" text-anchor="middle">1</text>
+  <text class="multiplicity" x="682" y="387.5" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="456" y="387.5" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1037" y="387.5" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1263" y="387.5" text-anchor="middle">1</text>
+  <text class="multiplicity" x="696" y="704" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="456" y="511.17" text-anchor="middle">1</text>
+  <text class="multiplicity" x="1023" y="704" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1414.5" y="513" text-anchor="start">1</text>
+  <text class="multiplicity" x="869.5" y="905" text-anchor="start">0..6</text>
+  <text class="multiplicity" x="869.5" y="829" text-anchor="start">1</text>
+  <text class="multiplicity" x="1027" y="1102" text-anchor="middle">0..*</text>
+  <text class="multiplicity" x="1263" y="1102" text-anchor="middle">1</text>
+  <text class="edge-role" x="606" y="133" text-anchor="middle">trainerAchievements</text>
+  <text class="edge-role" x="569" y="389.5" text-anchor="middle">gamePossessions</text>
+  <text class="edge-role" x="845.5" y="867" text-anchor="end">pokemonTeams</text>
+  <text class="edge-role" x="1158" y="105" text-anchor="middle">achievement</text>
+  <text class="edge-role" x="1150" y="389.5" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="1135" y="706" text-anchor="middle">videogame</text>
+  <text class="edge-role" x="1145" y="1104" text-anchor="middle">pokemon</text>
+  <text class="edge-role" x="640" y="706" text-anchor="middle">teams</text>
+  <a class="class-box" href="#type-trainer" aria-label="Ver ficha de Trainer">
+    <rect x="56" y="252" width="370" height="303" rx="6"/>
+    <text class="class-name" x="241" y="267">Trainer</text>
+    <line x1="56" x2="426" y1="282" y2="282"/>
+    <text class="class-member" x="67" y="293">- id: Long</text>
+    <text class="class-member" x="67" y="309">- username: String</text>
+    <text class="class-member" x="67" y="325">- email: String</text>
+    <text class="class-member" x="67" y="341">- profilePictureUrl: String</text>
+    <text class="class-member" x="67" y="357">- passwordHash: String</text>
+    <text class="class-member" x="67" y="373">- realName: String</text>
+    <text class="class-member" x="67" y="389">- region: Region</text>
+    <text class="class-member" x="67" y="405">- favoriteGame: Videogame</text>
+    <text class="class-member" x="67" y="421">- favoritePokemon: Pokedex</text>
+    <text class="class-member" x="67" y="437">- bestFriend: Trainer</text>
+    <text class="class-member" x="67" y="453">- friendCode: String</text>
+    <text class="class-member" x="67" y="469">- trainerClass: TrainerClass</text>
+    <text class="class-member" x="67" y="485">- teams: List&lt;Team&gt;</text>
+    <text class="class-member" x="67" y="501">- trainerAchievements: List&lt;TrainerAchievement&gt;</text>
+    <text class="class-member" x="67" y="517">- gamePossessions: List&lt;GamePossession&gt;</text>
+    <line x1="56" x2="426" y1="525" y2="525"/>
+    <text class="class-member" x="67" y="537">+ Trainer()</text>
+  </a>
+  <a class="class-box" href="#type-trainer-achievement" aria-label="Ver ficha de TrainerAchievement">
+    <rect x="696" y="56" width="327" height="126" rx="6"/>
+    <text class="class-name" x="859.5" y="71">TrainerAchievement</text>
+    <line x1="696" x2="1023" y1="86" y2="86"/>
+    <text class="class-member" x="707" y="97">- id: Long</text>
+    <text class="class-member" x="707" y="113">- trainer: Trainer</text>
+    <text class="class-member" x="707" y="129">- achievement: Achievement</text>
+    <text class="class-member" x="707" y="145">- dateObtained: LocalDateTime</text>
+    <line x1="696" x2="1023" y1="153" y2="153"/>
+    <text class="class-member" x="707" y="165">+ TrainerAchievement()</text>
+  </a>
+  <a class="class-box" href="#type-achievement" aria-label="Ver ficha de Achievement">
+    <rect x="1293" y="56" width="223" height="126" rx="6"/>
+    <text class="class-name" x="1404.5" y="71">Achievement</text>
+    <line x1="1293" x2="1516" y1="86" y2="86"/>
+    <text class="class-member" x="1304" y="97">- id: Long</text>
+    <text class="class-member" x="1304" y="113">- name: String</text>
+    <text class="class-member" x="1304" y="129">- description: String</text>
+    <text class="class-member" x="1304" y="145">- isHidden: boolean</text>
+    <line x1="1293" x2="1516" y1="153" y2="153"/>
+    <text class="class-member" x="1304" y="165">+ Achievement()</text>
+  </a>
+  <a class="class-box" href="#type-game-possession" aria-label="Ver ficha de GamePossession">
+    <rect x="712" y="316" width="295" height="175" rx="6"/>
+    <text class="class-name" x="859.5" y="331">GamePossession</text>
+    <line x1="712" x2="1007" y1="346" y2="346"/>
+    <text class="class-member" x="723" y="357">- id: Long</text>
+    <text class="class-member" x="723" y="373">- trainer: Trainer</text>
+    <text class="class-member" x="723" y="389">- videogame: Videogame</text>
+    <line x1="712" x2="1007" y1="397" y2="397"/>
+    <text class="class-member" x="723" y="409">+ GamePossession()</text>
+  </a>
+  <a class="class-box" href="#type-videogame" aria-label="Ver ficha de Videogame">
+    <rect x="1293" y="316" width="223" height="175" rx="6"/>
+    <text class="class-name" x="1404.5" y="331">Videogame</text>
+    <line x1="1293" x2="1516" y1="346" y2="346"/>
+    <text class="class-member" x="1304" y="357">- id: Long</text>
+    <text class="class-member" x="1304" y="373">- name: String</text>
+    <text class="class-member" x="1304" y="389">- generation: Generation</text>
+    <text class="class-member" x="1304" y="405">- region: Region</text>
+    <line x1="1293" x2="1516" y1="413" y2="413"/>
+    <text class="class-member" x="1304" y="425">+ Videogame()</text>
+  </a>
+  <a class="class-box focal" href="#type-team" aria-label="Ver ficha de Team">
+    <rect x="726" y="633" width="267" height="174" rx="6"/>
+    <text class="class-name" x="859.5" y="648">Team</text>
+    <line x1="726" x2="993" y1="663" y2="663"/>
+    <text class="class-member" x="737" y="674">- id: Long</text>
+    <text class="class-member" x="737" y="690">- trainer: Trainer</text>
+    <text class="class-member" x="737" y="706">- videogame: Videogame</text>
+    <text class="class-member" x="737" y="722">- name: String</text>
+    <text class="class-member" x="737" y="738">- modality: TeamModality</text>
+    <text class="class-member" x="737" y="754">- isHidden: boolean</text>
+    <text class="class-member" x="737" y="770">- pokemonTeams: List&lt;PokemonTeam&gt;</text>
+    <line x1="726" x2="993" y1="778" y2="778"/>
+    <text class="class-member" x="737" y="790">+ Team()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon-team" aria-label="Ver ficha de PokemonTeam">
+    <rect x="722" y="927" width="275" height="382" rx="6"/>
+    <text class="class-name" x="859.5" y="942">PokemonTeam</text>
+    <line x1="722" x2="997" y1="957" y2="957"/>
+    <text class="class-member" x="733" y="968">- id: Long</text>
+    <text class="class-member" x="733" y="984">- team: Team</text>
+    <text class="class-member" x="733" y="1000">- pokemon: Pokemon</text>
+    <text class="class-member" x="733" y="1016">- position: int</text>
+    <line x1="722" x2="997" y1="1024" y2="1024"/>
+    <text class="class-member" x="733" y="1036">+ PokemonTeam()</text>
+  </a>
+  <a class="class-box" href="#type-pokemon" aria-label="Ver ficha de Pokemon">
+    <rect x="1293" y="927" width="223" height="382" rx="6"/>
+    <text class="class-name" x="1404.5" y="942">Pokemon</text>
+    <line x1="1293" x2="1516" y1="957" y2="957"/>
+    <text class="class-member" x="1304" y="968">- id: Long</text>
+    <text class="class-member" x="1304" y="984">- species: Pokedex</text>
+    <text class="class-member" x="1304" y="1000">- nickname: String</text>
+    <text class="class-member" x="1304" y="1016">- locationFound: String</text>
+    <text class="class-member" x="1304" y="1032">- level: int</text>
+    <text class="class-member" x="1304" y="1048">- shiny: boolean</text>
+    <text class="class-member" x="1304" y="1064">- gender: Gender</text>
+    <text class="class-member" x="1304" y="1080">- ability: Ability</text>
+    <text class="class-member" x="1304" y="1096">- move1: Move</text>
+    <text class="class-member" x="1304" y="1112">- move2: Move</text>
+    <text class="class-member" x="1304" y="1128">- move3: Move</text>
+    <text class="class-member" x="1304" y="1144">- move4: Move</text>
+    <text class="class-member" x="1304" y="1160">- equippedItem: PokemonItem</text>
+    <text class="class-member" x="1304" y="1176">- nature: Nature</text>
+    <text class="class-member" x="1304" y="1192">- hpEv: int</text>
+    <text class="class-member" x="1304" y="1208">- attackEv: int</text>
+    <text class="class-member" x="1304" y="1224">- defenseEv: int</text>
+    <text class="class-member" x="1304" y="1240">- specialAttackEv: int</text>
+    <text class="class-member" x="1304" y="1256">- specialDefenseEv: int</text>
+    <text class="class-member" x="1304" y="1272">- speedEv: int</text>
+    <line x1="1293" x2="1516" y1="1280" y2="1280"/>
+    <text class="class-member" x="1304" y="1292">+ Pokemon()</text>
+  </a>
+</svg>
+  </div>
+<p class="note">El rombo relleno marca la clase propietaria. Las cuatro colecciones se configuran con eliminación de huérfanos. El límite de seis plazas por equipo viene de la migración V11.</p>
+</section>
+<section class="chapter" id="enumeraciones" aria-labelledby="heading-enumeraciones">
+  <h2 id="heading-enumeraciones">Enumeraciones</h2>
+  <div class="type-cards">
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-battle-simulator-mode">BattleSimulatorMode</a></h3>
+      <ul><li><code>ONE_VS_ONE</code></li><li><code>TWO_VS_TWO</code></li><li><code>TEAM_VS_TEAM</code></li></ul>
+      <p>Simulador de combates</p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-battle-simulator-winner">BattleSimulatorWinner</a></h3>
+      <ul><li><code>PLAYER</code></li><li><code>OPPONENT</code></li><li><code>DRAW</code></li></ul>
+      <p>Simulador de combates</p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-gender">Gender</a></h3>
+      <ul><li><code>MALE</code></li><li><code>FEMALE</code></li><li><code>GENDERLESS</code></li></ul>
+      <p><a href="#type-pokemon">Pokemon</a> · <code>gender</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-item-relationship">ItemRelationship</a></h3>
+      <ul><li><code>EVOLUTION</code></li><li><code>MEGASTONE</code></li><li><code>Z_CRYSTAL</code></li><li><code>ASSOCIATED</code></li><li><code>… (+2)</code></li></ul>
+      <p><a href="#type-pokedex-item">PokedexItem</a> · <code>relationship</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-item-type">ItemType</a></h3>
+      <ul><li><code>HELD_ITEM</code></li><li><code>BATTLE_ITEM</code></li><li><code>KEY_ITEM</code></li><li><code>EVOLUTION_ITEM</code></li><li><code>… (+3)</code></li></ul>
+      <p><a href="#type-pokemon-item">PokemonItem</a> · <code>type</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-learning-method">LearningMethod</a></h3>
+      <ul><li><code>LEVEL</code></li><li><code>MT_MO</code></li><li><code>EGG</code></li><li><code>TUTOR</code></li><li><code>… (+1)</code></li></ul>
+      <p><a href="#type-move-pokedex">MovePokedex</a> · <code>learningMethod</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-move-class">MoveClass</a></h3>
+      <ul><li><code>PHYSICAL</code></li><li><code>SPECIAL</code></li><li><code>STATUS</code></li></ul>
+      <p><a href="#type-move">Move</a> · <code>moveClass</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-nature-rise-lower">NatureRiseLower</a></h3>
+      <ul><li><code>ATTACK</code></li><li><code>DEFENSE</code></li><li><code>SPECIAL_ATTACK</code></li><li><code>SPECIAL_DEFENSE</code></li><li><code>… (+1)</code></li></ul>
+      <p><a href="#type-nature">Nature</a> · <code>rise, lower</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-pokemon-class">PokemonClass</a></h3>
+      <ul><li><code>COMMON</code></li><li><code>LEGENDARY</code></li><li><code>MYTHICAL</code></li><li><code>ULTRABEAST</code></li><li><code>… (+1)</code></li></ul>
+      <p><a href="#type-pokedex">Pokedex</a> · <code>pokemonClass</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-team-modality">TeamModality</a></h3>
+      <ul><li><code>NORMAL</code></li><li><code>NUZLOCKE</code></li><li><code>MONOTYPE</code></li><li><code>THEMED</code></li></ul>
+      <p><a href="#type-team">Team</a> · <code>modality</code></p>
+    </article>
+    <article class="type-card">
+      <h3><span>«enumeration»</span><a href="#type-trainer-class">TrainerClass</a></h3>
+      <ul><li><code>NOVICE</code></li><li><code>CHAMPION</code></li><li><code>ACE_TRAINER</code></li><li><code>GYM_LEADER</code></li><li><code>… (+40)</code></li></ul>
+      <p><a href="#type-trainer">Trainer</a> · <code>trainerClass</code></p>
+    </article>
+  </div>
+</section>
+<section class="chapter" id="fichas" aria-labelledby="heading-fichas">
+  <h2 id="heading-fichas">Fichas UML</h2>
+<h3 class="package-title"><code>dev.trainerforge.model.entities</code></h3>
+<details class="type-details">
+  <summary><span>Ability</span></summary>
+  <div class="detail-panel" id="type-ability">
+    <div class="class-title">Ability</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- description: String</code></li>
+        <li><code>- generation: Generation</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Ability()</code></li>
+        <li><code>+ Ability(name: String, description: String, generation: Generation)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getDescription(): String</code></li>
+        <li><code>+ setDescription(description: String): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Ability.java">Ver Ability.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Achievement</span></summary>
+  <div class="detail-panel" id="type-achievement">
+    <div class="class-title">Achievement</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- description: String</code></li>
+        <li><code>- isHidden: boolean</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Achievement()</code></li>
+        <li><code>+ Achievement(name: String, description: String, isHidden: boolean)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getDescription(): String</code></li>
+        <li><code>+ setDescription(description: String): void</code></li>
+        <li><code>+ isHidden(): boolean</code></li>
+        <li><code>+ setHidden(isHidden: boolean): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Achievement.java">Ver Achievement.java</a>
+</details>
+<details class="type-details">
+  <summary><span>GamePossession</span></summary>
+  <div class="detail-panel" id="type-game-possession">
+    <div class="class-title">GamePossession</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- trainer: Trainer</code></li>
+        <li><code>- videogame: Videogame</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ GamePossession()</code></li>
+        <li><code>+ GamePossession(trainer: Trainer, videogame: Videogame)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getTrainer(): Trainer</code></li>
+        <li><code>+ setTrainer(trainer: Trainer): void</code></li>
+        <li><code>+ getVideogame(): Videogame</code></li>
+        <li><code>+ setVideogame(videogame: Videogame): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/GamePossession.java">Ver GamePossession.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Generation</span></summary>
+  <div class="detail-panel" id="type-generation">
+    <div class="class-title">Generation</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Generation()</code></li>
+        <li><code>+ Generation(name: String)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Generation.java">Ver Generation.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Move</span></summary>
+  <div class="detail-panel" id="type-move">
+    <div class="class-title">Move</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- type: PokemonType</code></li>
+        <li><code>- moveClass: MoveClass</code></li>
+        <li><code>- power: Integer</code></li>
+        <li><code>- accuracy: Integer</code></li>
+        <li><code>- contact: boolean</code></li>
+        <li><code>- priority: int</code></li>
+        <li><code>- target: MoveTarget</code></li>
+        <li><code>- secondaryEffect: MoveSecondaryEffect</code></li>
+        <li><code>- secondaryEffectChance: Integer</code></li>
+        <li><code>- pp: int</code></li>
+        <li><code>- generation: Generation</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Move()</code></li>
+        <li><code>+ Move(id: Long, name: String, type: PokemonType, moveClass: MoveClass, power: Integer, accuracy: Integer, contact: boolean, priority: int, target: MoveTarget, secondaryEffect: MoveSecondaryEffect, secondaryEffectChance: Integer, pp: int, generation: Generation)</code></li>
+        <li><code>+ Move(name: String, type: PokemonType, moveClass: MoveClass, power: Integer, accuracy: Integer, contact: boolean, priority: int, target: MoveTarget, secondaryEffect: MoveSecondaryEffect, secondaryEffectChance: Integer, pp: int, generation: Generation)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getType(): PokemonType</code></li>
+        <li><code>+ setType(type: PokemonType): void</code></li>
+        <li><code>+ getMoveClass(): MoveClass</code></li>
+        <li><code>+ setMoveClass(moveClass: MoveClass): void</code></li>
+        <li><code>+ getPower(): Integer</code></li>
+        <li><code>+ setPower(power: Integer): void</code></li>
+        <li><code>+ getAccuracy(): Integer</code></li>
+        <li><code>+ setAccuracy(accuracy: Integer): void</code></li>
+        <li><code>+ isContact(): boolean</code></li>
+        <li><code>+ setContact(contact: boolean): void</code></li>
+        <li><code>+ getPriority(): int</code></li>
+        <li><code>+ setPriority(priority: int): void</code></li>
+        <li><code>+ getTarget(): MoveTarget</code></li>
+        <li><code>+ setTarget(target: MoveTarget): void</code></li>
+        <li><code>+ getSecondaryEffect(): MoveSecondaryEffect</code></li>
+        <li><code>+ setSecondaryEffect(secondaryEffect: MoveSecondaryEffect): void</code></li>
+        <li><code>+ getPp(): int</code></li>
+        <li><code>+ setPp(pp: int): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+        <li><code>+ getSecondaryEffectChance(): Integer</code></li>
+        <li><code>+ setSecondaryEffectChance(secondaryEffectChance: Integer): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Move.java">Ver Move.java</a>
+</details>
+<details class="type-details">
+  <summary><span>MovePokedex</span></summary>
+  <div class="detail-panel" id="type-move-pokedex">
+    <div class="class-title">MovePokedex</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- pokedex: Pokedex</code></li>
+        <li><code>- move: Move</code></li>
+        <li><code>- videogame: Videogame</code></li>
+        <li><code>- learningMethod: LearningMethod</code></li>
+        <li><code>- level: Integer</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ MovePokedex()</code></li>
+        <li><code>+ MovePokedex(pokedex: Pokedex, move: Move, videogame: Videogame, learningMethod: LearningMethod, level: Integer)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getPokedex(): Pokedex</code></li>
+        <li><code>+ setPokedex(pokedex: Pokedex): void</code></li>
+        <li><code>+ getMove(): Move</code></li>
+        <li><code>+ setMove(move: Move): void</code></li>
+        <li><code>+ getVideogame(): Videogame</code></li>
+        <li><code>+ setVideogame(videogame: Videogame): void</code></li>
+        <li><code>+ getLearningMethod(): LearningMethod</code></li>
+        <li><code>+ setLearningMethod(learningMethod: LearningMethod): void</code></li>
+        <li><code>+ getLevel(): Integer</code></li>
+        <li><code>+ setLevel(level: Integer): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MovePokedex.java">Ver MovePokedex.java</a>
+</details>
+<details class="type-details">
+  <summary><span>MoveSecondaryEffect</span></summary>
+  <div class="detail-panel" id="type-move-secondary-effect">
+    <div class="class-title">MoveSecondaryEffect</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- secondaryEffect: String</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ MoveSecondaryEffect()</code></li>
+        <li><code>+ MoveSecondaryEffect(secondaryEffect: String)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getSecondaryEffect(): String</code></li>
+        <li><code>+ setSecondaryEffect(secondaryEffect: String): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MoveSecondaryEffect.java">Ver MoveSecondaryEffect.java</a>
+</details>
+<details class="type-details">
+  <summary><span>MoveTarget</span></summary>
+  <div class="detail-panel" id="type-move-target">
+    <div class="class-title">MoveTarget</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- target: String</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ MoveTarget()</code></li>
+        <li><code>+ MoveTarget(target: String)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getTarget(): String</code></li>
+        <li><code>+ setTarget(target: String): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MoveTarget.java">Ver MoveTarget.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Nature</span></summary>
+  <div class="detail-panel" id="type-nature">
+    <div class="class-title">Nature</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- rise: NatureRiseLower</code></li>
+        <li><code>- lower: NatureRiseLower</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Nature()</code></li>
+        <li><code>+ Nature(name: String, rise: NatureRiseLower, lower: NatureRiseLower)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getRise(): NatureRiseLower</code></li>
+        <li><code>+ setRise(rise: NatureRiseLower): void</code></li>
+        <li><code>+ getLower(): NatureRiseLower</code></li>
+        <li><code>+ setLower(lower: NatureRiseLower): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Nature.java">Ver Nature.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Pokedex</span></summary>
+  <div class="detail-panel" id="type-pokedex">
+    <div class="class-title">Pokedex</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- nationalPokedex: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- imageUrl: String</code></li>
+        <li><code>- generation: Generation</code></li>
+        <li><code>- region: Region</code></li>
+        <li><code>- pokemonClass: PokemonClass</code></li>
+        <li><code>- type1: PokemonType</code></li>
+        <li><code>- type2: PokemonType</code></li>
+        <li><code>- ability1: Ability</code></li>
+        <li><code>- ability2: Ability</code></li>
+        <li><code>- hiddenAbility: Ability</code></li>
+        <li><code>- description: String</code></li>
+        <li><code>- category: String</code></li>
+        <li><code>- weight: BigDecimal</code></li>
+        <li><code>- height: BigDecimal</code></li>
+        <li><code>- hpBase: int</code></li>
+        <li><code>- attackBase: int</code></li>
+        <li><code>- defenseBase: int</code></li>
+        <li><code>- specialAttackBase: int</code></li>
+        <li><code>- specialDefenseBase: int</code></li>
+        <li><code>- speedBase: int</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Pokedex()</code></li>
+        <li><code>+ Pokedex(nationalPokedex: Long, name: String, imageUrl: String, generation: Generation, region: Region, pokemonClass: PokemonClass, type1: PokemonType, type2: PokemonType, ability1: Ability, ability2: Ability, hiddenAbility: Ability, description: String, category: String, weight: BigDecimal, height: BigDecimal, hpBase: int, attackBase: int, defenseBase: int, specialAttackBase: int, specialDefenseBase: int, speedBase: int)</code></li>
+        <li><code>+ Pokedex(id: Long, nationalPokedex: Long, name: String, imageUrl: String, generation: Generation, region: Region, pokemonClass: PokemonClass, type1: PokemonType, type2: PokemonType, ability1: Ability, ability2: Ability, hiddenAbility: Ability, description: String, category: String, weight: BigDecimal, height: BigDecimal, hpBase: int, attackBase: int, defenseBase: int, specialAttackBase: int, specialDefenseBase: int, speedBase: int)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getNationalPokedex(): Long</code></li>
+        <li><code>+ setNationalPokedex(nationalPokedex: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getImageUrl(): String</code></li>
+        <li><code>+ setImageUrl(imageUrl: String): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+        <li><code>+ getRegion(): Region</code></li>
+        <li><code>+ setRegion(region: Region): void</code></li>
+        <li><code>+ getPokemonClass(): PokemonClass</code></li>
+        <li><code>+ setPokemonClass(pokemonClass: PokemonClass): void</code></li>
+        <li><code>+ getType1(): PokemonType</code></li>
+        <li><code>+ setType1(type1: PokemonType): void</code></li>
+        <li><code>+ getType2(): PokemonType</code></li>
+        <li><code>+ setType2(type2: PokemonType): void</code></li>
+        <li><code>+ getAbility1(): Ability</code></li>
+        <li><code>+ setAbility1(ability1: Ability): void</code></li>
+        <li><code>+ getAbility2(): Ability</code></li>
+        <li><code>+ setAbility2(ability2: Ability): void</code></li>
+        <li><code>+ getHiddenAbility(): Ability</code></li>
+        <li><code>+ setHiddenAbility(hiddenAbility: Ability): void</code></li>
+        <li><code>+ getDescription(): String</code></li>
+        <li><code>+ setDescription(description: String): void</code></li>
+        <li><code>+ getCategory(): String</code></li>
+        <li><code>+ setCategory(category: String): void</code></li>
+        <li><code>+ getWeight(): BigDecimal</code></li>
+        <li><code>+ setWeight(weight: BigDecimal): void</code></li>
+        <li><code>+ getHeight(): BigDecimal</code></li>
+        <li><code>+ setHeight(height: BigDecimal): void</code></li>
+        <li><code>+ getHpBase(): int</code></li>
+        <li><code>+ setHpBase(hpBase: int): void</code></li>
+        <li><code>+ getAttackBase(): int</code></li>
+        <li><code>+ setAttackBase(attackBase: int): void</code></li>
+        <li><code>+ getDefenseBase(): int</code></li>
+        <li><code>+ setDefenseBase(defenseBase: int): void</code></li>
+        <li><code>+ getSpecialAttackBase(): int</code></li>
+        <li><code>+ setSpecialAttackBase(specialAttackBase: int): void</code></li>
+        <li><code>+ getSpecialDefenseBase(): int</code></li>
+        <li><code>+ setSpecialDefenseBase(specialDefenseBase: int): void</code></li>
+        <li><code>+ getSpeedBase(): int</code></li>
+        <li><code>+ setSpeedBase(speedBase: int): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokedex.java">Ver Pokedex.java</a>
+</details>
+<details class="type-details">
+  <summary><span>PokedexItem</span></summary>
+  <div class="detail-panel" id="type-pokedex-item">
+    <div class="class-title">PokedexItem</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- pokedex: Pokedex</code></li>
+        <li><code>- item: PokemonItem</code></li>
+        <li><code>- relationship: ItemRelationship</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ PokedexItem()</code></li>
+        <li><code>+ PokedexItem(pokedex: Pokedex, item: PokemonItem, relationship: ItemRelationship)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getPokedex(): Pokedex</code></li>
+        <li><code>+ setPokedex(pokedex: Pokedex): void</code></li>
+        <li><code>+ getItem(): PokemonItem</code></li>
+        <li><code>+ setItem(item: PokemonItem): void</code></li>
+        <li><code>+ getRelationship(): ItemRelationship</code></li>
+        <li><code>+ setRelationship(relationship: ItemRelationship): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokedexItem.java">Ver PokedexItem.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Pokemon</span></summary>
+  <div class="detail-panel" id="type-pokemon">
+    <div class="class-title">Pokemon</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- species: Pokedex</code></li>
+        <li><code>- nickname: String</code></li>
+        <li><code>- locationFound: String</code></li>
+        <li><code>- level: int</code></li>
+        <li><code>- shiny: boolean</code></li>
+        <li><code>- gender: Gender</code></li>
+        <li><code>- ability: Ability</code></li>
+        <li><code>- move1: Move</code></li>
+        <li><code>- move2: Move</code></li>
+        <li><code>- move3: Move</code></li>
+        <li><code>- move4: Move</code></li>
+        <li><code>- equippedItem: PokemonItem</code></li>
+        <li><code>- nature: Nature</code></li>
+        <li><code>- hpEv: int</code></li>
+        <li><code>- attackEv: int</code></li>
+        <li><code>- defenseEv: int</code></li>
+        <li><code>- specialAttackEv: int</code></li>
+        <li><code>- specialDefenseEv: int</code></li>
+        <li><code>- speedEv: int</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Pokemon()</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getSpecies(): Pokedex</code></li>
+        <li><code>+ setSpecies(species: Pokedex): void</code></li>
+        <li><code>+ getNickname(): String</code></li>
+        <li><code>+ setNickname(nickname: String): void</code></li>
+        <li><code>+ getLocationFound(): String</code></li>
+        <li><code>+ setLocationFound(locationFound: String): void</code></li>
+        <li><code>+ getLevel(): int</code></li>
+        <li><code>+ setLevel(level: int): void</code></li>
+        <li><code>+ isShiny(): boolean</code></li>
+        <li><code>+ setShiny(shiny: boolean): void</code></li>
+        <li><code>+ getGender(): Gender</code></li>
+        <li><code>+ setGender(gender: Gender): void</code></li>
+        <li><code>+ getAbility(): Ability</code></li>
+        <li><code>+ setAbility(ability: Ability): void</code></li>
+        <li><code>+ getMove1(): Move</code></li>
+        <li><code>+ setMove1(move1: Move): void</code></li>
+        <li><code>+ getMove2(): Move</code></li>
+        <li><code>+ setMove2(move2: Move): void</code></li>
+        <li><code>+ getMove3(): Move</code></li>
+        <li><code>+ setMove3(move3: Move): void</code></li>
+        <li><code>+ getMove4(): Move</code></li>
+        <li><code>+ setMove4(move4: Move): void</code></li>
+        <li><code>+ getEquippedItem(): PokemonItem</code></li>
+        <li><code>+ setEquippedItem(equippedItem: PokemonItem): void</code></li>
+        <li><code>+ getNature(): Nature</code></li>
+        <li><code>+ setNature(nature: Nature): void</code></li>
+        <li><code>+ getHpEv(): int</code></li>
+        <li><code>+ setHpEv(hpEv: int): void</code></li>
+        <li><code>+ getAttackEv(): int</code></li>
+        <li><code>+ setAttackEv(attackEv: int): void</code></li>
+        <li><code>+ getDefenseEv(): int</code></li>
+        <li><code>+ setDefenseEv(defenseEv: int): void</code></li>
+        <li><code>+ getSpecialAttackEv(): int</code></li>
+        <li><code>+ setSpecialAttackEv(specialAttackEv: int): void</code></li>
+        <li><code>+ getSpecialDefenseEv(): int</code></li>
+        <li><code>+ setSpecialDefenseEv(specialDefenseEv: int): void</code></li>
+        <li><code>+ getSpeedEv(): int</code></li>
+        <li><code>+ setSpeedEv(speedEv: int): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokemon.java">Ver Pokemon.java</a>
+</details>
+<details class="type-details">
+  <summary><span>PokemonItem</span></summary>
+  <div class="detail-panel" id="type-pokemon-item">
+    <div class="class-title">PokemonItem</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- description: String</code></li>
+        <li><code>- type: ItemType</code></li>
+        <li><code>- generation: Generation</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ PokemonItem()</code></li>
+        <li><code>+ PokemonItem(name: String, description: String, type: ItemType, generation: Generation)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getDescription(): String</code></li>
+        <li><code>+ setDescription(description: String): void</code></li>
+        <li><code>+ getType(): ItemType</code></li>
+        <li><code>+ setType(type: ItemType): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonItem.java">Ver PokemonItem.java</a>
+</details>
+<details class="type-details">
+  <summary><span>PokemonTeam</span></summary>
+  <div class="detail-panel" id="type-pokemon-team">
+    <div class="class-title">PokemonTeam</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- team: Team</code></li>
+        <li><code>- pokemon: Pokemon</code></li>
+        <li><code>- position: int</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ PokemonTeam()</code></li>
+        <li><code>+ PokemonTeam(team: Team, pokemon: Pokemon, position: int)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getTeam(): Team</code></li>
+        <li><code>+ setTeam(team: Team): void</code></li>
+        <li><code>+ getPokemon(): Pokemon</code></li>
+        <li><code>+ setPokemon(pokemon: Pokemon): void</code></li>
+        <li><code>+ getPosition(): int</code></li>
+        <li><code>+ setPosition(position: int): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonTeam.java">Ver PokemonTeam.java</a>
+</details>
+<details class="type-details">
+  <summary><span>PokemonType</span></summary>
+  <div class="detail-panel" id="type-pokemon-type">
+    <div class="class-title">PokemonType</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- generation: Generation</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ PokemonType()</code></li>
+        <li><code>+ PokemonType(name: String, generation: Generation)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonType.java">Ver PokemonType.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Region</span></summary>
+  <div class="detail-panel" id="type-region">
+    <div class="class-title">Region</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- generation: Generation</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Region()</code></li>
+        <li><code>+ Region(name: String, generation: Generation)</code></li>
+        <li><code>+ Region(id: Long, name: String, generation: Generation)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Region.java">Ver Region.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Team</span></summary>
+  <div class="detail-panel" id="type-team">
+    <div class="class-title">Team</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- trainer: Trainer</code></li>
+        <li><code>- videogame: Videogame</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- modality: TeamModality</code></li>
+        <li><code>- isHidden: boolean</code></li>
+        <li><code>- pokemonTeams: List&lt;PokemonTeam&gt;</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Team()</code></li>
+        <li><code>+ Team(trainer: Trainer, videogame: Videogame, name: String, modality: TeamModality)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getTrainer(): Trainer</code></li>
+        <li><code>+ setTrainer(trainer: Trainer): void</code></li>
+        <li><code>+ getVideogame(): Videogame</code></li>
+        <li><code>+ setVideogame(videogame: Videogame): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getModality(): TeamModality</code></li>
+        <li><code>+ setModality(modality: TeamModality): void</code></li>
+        <li><code>+ isHidden(): boolean</code></li>
+        <li><code>+ setHidden(isHidden: boolean): void</code></li>
+        <li><code>+ getPokemonTeams(): List&lt;PokemonTeam&gt;</code></li>
+        <li><code>+ setPokemonTeams(pokemonTeams: List&lt;PokemonTeam&gt;): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Team.java">Ver Team.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Trainer</span></summary>
+  <div class="detail-panel" id="type-trainer">
+    <div class="class-title">Trainer</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- username: String</code></li>
+        <li><code>- email: String</code></li>
+        <li><code>- profilePictureUrl: String</code></li>
+        <li><code>- passwordHash: String</code></li>
+        <li><code>- realName: String</code></li>
+        <li><code>- region: Region</code></li>
+        <li><code>- favoriteGame: Videogame</code></li>
+        <li><code>- favoritePokemon: Pokedex</code></li>
+        <li><code>- bestFriend: Trainer</code></li>
+        <li><code>- friendCode: String</code></li>
+        <li><code>- trainerClass: TrainerClass</code></li>
+        <li><code>- teams: List&lt;Team&gt;</code></li>
+        <li><code>- trainerAchievements: List&lt;TrainerAchievement&gt;</code></li>
+        <li><code>- gamePossessions: List&lt;GamePossession&gt;</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Trainer()</code></li>
+        <li><code>+ Trainer(username: String, email: String, profilePictureUrl: String, passwordHash: String, realName: String, region: Region, favoriteGame: Videogame, favoritePokemon: Pokedex, bestFriend: Trainer, friendCode: String, trainerClass: TrainerClass)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getUsername(): String</code></li>
+        <li><code>+ setUsername(username: String): void</code></li>
+        <li><code>+ getEmail(): String</code></li>
+        <li><code>+ setEmail(email: String): void</code></li>
+        <li><code>+ getProfilePictureUrl(): String</code></li>
+        <li><code>+ setProfilePictureUrl(profilePictureUrl: String): void</code></li>
+        <li><code>+ getPasswordHash(): String</code></li>
+        <li><code>+ setPasswordHash(passwordHash: String): void</code></li>
+        <li><code>+ getRealName(): String</code></li>
+        <li><code>+ setRealName(realName: String): void</code></li>
+        <li><code>+ getRegion(): Region</code></li>
+        <li><code>+ setRegion(region: Region): void</code></li>
+        <li><code>+ getFavoriteGame(): Videogame</code></li>
+        <li><code>+ setFavoriteGame(favoriteGame: Videogame): void</code></li>
+        <li><code>+ getFavoritePokemon(): Pokedex</code></li>
+        <li><code>+ setFavoritePokemon(favoritePokemon: Pokedex): void</code></li>
+        <li><code>+ getBestFriend(): Trainer</code></li>
+        <li><code>+ setBestFriend(bestFriend: Trainer): void</code></li>
+        <li><code>+ getFriendCode(): String</code></li>
+        <li><code>+ setFriendCode(friendCode: String): void</code></li>
+        <li><code>+ getTrainerClass(): TrainerClass</code></li>
+        <li><code>+ setTrainerClass(trainerClass: TrainerClass): void</code></li>
+        <li><code>+ getTeams(): List&lt;Team&gt;</code></li>
+        <li><code>+ setTeams(teams: List&lt;Team&gt;): void</code></li>
+        <li><code>+ getTrainerAchievements(): List&lt;TrainerAchievement&gt;</code></li>
+        <li><code>+ setTrainerAchievements(trainerAchievements: List&lt;TrainerAchievement&gt;): void</code></li>
+        <li><code>+ getGamePossessions(): List&lt;GamePossession&gt;</code></li>
+        <li><code>+ setGamePossessions(gamePossessions: List&lt;GamePossession&gt;): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Ver Trainer.java</a>
+</details>
+<details class="type-details">
+  <summary><span>TrainerAchievement</span></summary>
+  <div class="detail-panel" id="type-trainer-achievement">
+    <div class="class-title">TrainerAchievement</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- trainer: Trainer</code></li>
+        <li><code>- achievement: Achievement</code></li>
+        <li><code>- dateObtained: LocalDateTime</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ TrainerAchievement()</code></li>
+        <li><code>+ TrainerAchievement(trainer: Trainer, achievement: Achievement, dateObtained: LocalDateTime)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getTrainer(): Trainer</code></li>
+        <li><code>+ setTrainer(trainer: Trainer): void</code></li>
+        <li><code>+ getAchievement(): Achievement</code></li>
+        <li><code>+ setAchievement(achievement: Achievement): void</code></li>
+        <li><code>+ getDateObtained(): LocalDateTime</code></li>
+        <li><code>+ setDateObtained(dateObtained: LocalDateTime): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/TrainerAchievement.java">Ver TrainerAchievement.java</a>
+</details>
+<details class="type-details">
+  <summary><span>TypeEffectiveness</span></summary>
+  <div class="detail-panel" id="type-type-effectiveness">
+    <div class="class-title">TypeEffectiveness</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- attackingType: PokemonType</code></li>
+        <li><code>- defendingType: PokemonType</code></li>
+        <li><code>- multiplier: BigDecimal</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ TypeEffectiveness()</code></li>
+        <li><code>+ TypeEffectiveness(attackingType: PokemonType, defendingType: PokemonType, multiplier: BigDecimal)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getAttackingType(): PokemonType</code></li>
+        <li><code>+ setAttackingType(attackingType: PokemonType): void</code></li>
+        <li><code>+ getDefendingType(): PokemonType</code></li>
+        <li><code>+ setDefendingType(defendingType: PokemonType): void</code></li>
+        <li><code>+ getMultiplier(): BigDecimal</code></li>
+        <li><code>+ setMultiplier(multiplier: BigDecimal): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/TypeEffectiveness.java">Ver TypeEffectiveness.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Videogame</span></summary>
+  <div class="detail-panel" id="type-videogame">
+    <div class="class-title">Videogame</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- name: String</code></li>
+        <li><code>- generation: Generation</code></li>
+        <li><code>- region: Region</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ Videogame()</code></li>
+        <li><code>+ Videogame(name: String, generation: Generation, region: Region)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getName(): String</code></li>
+        <li><code>+ setName(name: String): void</code></li>
+        <li><code>+ getGeneration(): Generation</code></li>
+        <li><code>+ setGeneration(generation: Generation): void</code></li>
+        <li><code>+ getRegion(): Region</code></li>
+        <li><code>+ setRegion(region: Region): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Videogame.java">Ver Videogame.java</a>
+</details>
+<details class="type-details">
+  <summary><span>VideogamePokedex</span></summary>
+  <div class="detail-panel" id="type-videogame-pokedex">
+    <div class="class-title">VideogamePokedex</div>
+    <div class="compartment">
+      <h4>Atributos</h4>
+      <ul class="signatures">
+        <li><code>- id: Long</code></li>
+        <li><code>- pokedex: Pokedex</code></li>
+        <li><code>- videogame: Videogame</code></li>
+      </ul>
+    </div>
+    <div class="compartment">
+      <h4>Constructores</h4>
+      <ul class="signatures">
+        <li><code>+ VideogamePokedex()</code></li>
+        <li><code>+ VideogamePokedex(pokedex: Pokedex, videogame: Videogame)</code></li>
+      </ul>
+      <h4>Operaciones</h4>
+      <ul class="signatures">
+        <li><code>+ getId(): Long</code></li>
+        <li><code>+ setId(id: Long): void</code></li>
+        <li><code>+ getPokedex(): Pokedex</code></li>
+        <li><code>+ setPokedex(pokedex: Pokedex): void</code></li>
+        <li><code>+ getVideogame(): Videogame</code></li>
+        <li><code>+ setVideogame(videogame: Videogame): void</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/VideogamePokedex.java">Ver VideogamePokedex.java</a>
+</details>
+<h3 class="package-title"><code>dev.trainerforge.model.enumerated</code></h3>
+<details class="type-details">
+  <summary><span>BattleSimulatorMode</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-battle-simulator-mode">
+    <div class="class-title"><small>«enumeration»</small>BattleSimulatorMode</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>ONE_VS_ONE</code></li>
+        <li><code>TWO_VS_TWO</code></li>
+        <li><code>TEAM_VS_TEAM</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/BattleSimulatorMode.java">Ver BattleSimulatorMode.java</a>
+</details>
+<details class="type-details">
+  <summary><span>BattleSimulatorWinner</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-battle-simulator-winner">
+    <div class="class-title"><small>«enumeration»</small>BattleSimulatorWinner</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>PLAYER</code></li>
+        <li><code>OPPONENT</code></li>
+        <li><code>DRAW</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/BattleSimulatorWinner.java">Ver BattleSimulatorWinner.java</a>
+</details>
+<details class="type-details">
+  <summary><span>Gender</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-gender">
+    <div class="class-title"><small>«enumeration»</small>Gender</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>MALE</code></li>
+        <li><code>FEMALE</code></li>
+        <li><code>GENDERLESS</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/Gender.java">Ver Gender.java</a>
+</details>
+<details class="type-details">
+  <summary><span>ItemRelationship</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-item-relationship">
+    <div class="class-title"><small>«enumeration»</small>ItemRelationship</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>EVOLUTION</code></li>
+        <li><code>MEGASTONE</code></li>
+        <li><code>Z_CRYSTAL</code></li>
+        <li><code>ASSOCIATED</code></li>
+        <li><code>WILD_HELD</code></li>
+        <li><code>OTHER</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/ItemRelationship.java">Ver ItemRelationship.java</a>
+</details>
+<details class="type-details">
+  <summary><span>ItemType</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-item-type">
+    <div class="class-title"><small>«enumeration»</small>ItemType</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>HELD_ITEM</code></li>
+        <li><code>BATTLE_ITEM</code></li>
+        <li><code>KEY_ITEM</code></li>
+        <li><code>EVOLUTION_ITEM</code></li>
+        <li><code>MEGASTONE</code></li>
+        <li><code>Z_CRYSTAL</code></li>
+        <li><code>OTHER</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/ItemType.java">Ver ItemType.java</a>
+</details>
+<details class="type-details">
+  <summary><span>LearningMethod</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-learning-method">
+    <div class="class-title"><small>«enumeration»</small>LearningMethod</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>LEVEL</code></li>
+        <li><code>MT_MO</code></li>
+        <li><code>EGG</code></li>
+        <li><code>TUTOR</code></li>
+        <li><code>OTHER</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/LearningMethod.java">Ver LearningMethod.java</a>
+</details>
+<details class="type-details">
+  <summary><span>MoveClass</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-move-class">
+    <div class="class-title"><small>«enumeration»</small>MoveClass</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>PHYSICAL</code></li>
+        <li><code>SPECIAL</code></li>
+        <li><code>STATUS</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/MoveClass.java">Ver MoveClass.java</a>
+</details>
+<details class="type-details">
+  <summary><span>NatureRiseLower</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-nature-rise-lower">
+    <div class="class-title"><small>«enumeration»</small>NatureRiseLower</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>ATTACK</code></li>
+        <li><code>DEFENSE</code></li>
+        <li><code>SPECIAL_ATTACK</code></li>
+        <li><code>SPECIAL_DEFENSE</code></li>
+        <li><code>SPEED</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/NatureRiseLower.java">Ver NatureRiseLower.java</a>
+</details>
+<details class="type-details">
+  <summary><span>PokemonClass</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-pokemon-class">
+    <div class="class-title"><small>«enumeration»</small>PokemonClass</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>COMMON</code></li>
+        <li><code>LEGENDARY</code></li>
+        <li><code>MYTHICAL</code></li>
+        <li><code>ULTRABEAST</code></li>
+        <li><code>PARADOX</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/PokemonClass.java">Ver PokemonClass.java</a>
+</details>
+<details class="type-details">
+  <summary><span>TeamModality</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-team-modality">
+    <div class="class-title"><small>«enumeration»</small>TeamModality</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>NORMAL</code></li>
+        <li><code>NUZLOCKE</code></li>
+        <li><code>MONOTYPE</code></li>
+        <li><code>THEMED</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/TeamModality.java">Ver TeamModality.java</a>
+</details>
+<details class="type-details">
+  <summary><span>TrainerClass</span><code>enum</code></summary>
+  <div class="detail-panel" id="type-trainer-class">
+    <div class="class-title"><small>«enumeration»</small>TrainerClass</div>
+    <div class="compartment">
+      <h4>Literales</h4>
+      <ul class="signatures literals">
+        <li><code>NOVICE</code></li>
+        <li><code>CHAMPION</code></li>
+        <li><code>ACE_TRAINER</code></li>
+        <li><code>GYM_LEADER</code></li>
+        <li><code>ELITE_FOUR</code></li>
+        <li><code>RIVAL</code></li>
+        <li><code>PROFESSOR</code></li>
+        <li><code>HIKER</code></li>
+        <li><code>BIKE_RIDER</code></li>
+        <li><code>SWIMMER</code></li>
+        <li><code>BLACK_BELT</code></li>
+        <li><code>BEAUTY</code></li>
+        <li><code>COOLTRAINER</code></li>
+        <li><code>LASS</code></li>
+        <li><code>CAMPER</code></li>
+        <li><code>POKEMON_BREEDER</code></li>
+        <li><code>POKEMON_RANGER</code></li>
+        <li><code>POKEMON_SCHOOL_TEACHER</code></li>
+        <li><code>POKEMON_FAN</code></li>
+        <li><code>POKEMON_COLLECTOR</code></li>
+        <li><code>POKEMON_RIDER</code></li>
+        <li><code>DRAGON_TAMER</code></li>
+        <li><code>FISHERMAN</code></li>
+        <li><code>GENTLEMAN</code></li>
+        <li><code>LADY</code></li>
+        <li><code>NINJA</code></li>
+        <li><code>PARASOL_LADY</code></li>
+        <li><code>PICNICKER</code></li>
+        <li><code>POLICEMAN</code></li>
+        <li><code>PSYCHIC</code></li>
+        <li><code>SAILOR</code></li>
+        <li><code>SCHOOL_KID</code></li>
+        <li><code>SENIOR</code></li>
+        <li><code>SWIMSUIT</code></li>
+        <li><code>TUBER</code></li>
+        <li><code>YOUNGSTER</code></li>
+        <li><code>WORKER</code></li>
+        <li><code>JUGGLER</code></li>
+        <li><code>KIMONO_GIRL</code></li>
+        <li><code>KIMONO_BOY</code></li>
+        <li><code>KAHUNA</code></li>
+        <li><code>CAPTAIN</code></li>
+        <li><code>COORDINATOR</code></li>
+        <li><code>ADVENTURER</code></li>
+      </ul>
+    </div>
+  </div>
+  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/TrainerClass.java">Ver TrainerClass.java</a>
+</details>
+</section>
+</main>
+<footer>
+  <p>Fuente · Paquete <code>dev.trainerforge.model</code> del backend.</p>
+  <p>Referencias · <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">UML 2.5.1</a> · <a href="https://diagramdesign.dev/">Diagram Design</a></p>
+  <a href="#inicio">Volver arriba ↑</a>
+</footer>
+</div>
+</body>
+</html>

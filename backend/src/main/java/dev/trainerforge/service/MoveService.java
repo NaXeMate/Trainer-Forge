@@ -17,19 +17,16 @@ import dev.trainerforge.repository.MoveSecondaryEffectRepository;
 import dev.trainerforge.repository.MoveTargetRepository;
 import dev.trainerforge.validator.MoveValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class MoveService {
 
     private final MoveRepository moveRepo;
     private final MoveTargetRepository moveTargetRepo;
     private final MoveSecondaryEffectRepository moveSecondaryEffectRepo;
-
-    public MoveService(MoveRepository moveRepo, MoveTargetRepository moveTargetRepo, MoveSecondaryEffectRepository moveSecondaryEffectRepo) {
-        this.moveRepo = moveRepo;
-        this.moveTargetRepo = moveTargetRepo;
-        this.moveSecondaryEffectRepo = moveSecondaryEffectRepo;
-    }
 
     public List<Move> findAll() {
         return moveRepo.findAll();

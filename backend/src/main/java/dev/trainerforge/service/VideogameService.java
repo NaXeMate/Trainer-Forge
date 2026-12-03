@@ -12,17 +12,15 @@ import dev.trainerforge.repository.VideogamePokedexRepository;
 import dev.trainerforge.repository.VideogameRepository;
 import dev.trainerforge.validator.VideogameValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class VideogameService {
 
     private final VideogameRepository videogameRepo;
     private final VideogamePokedexRepository videogamePokedexRepo;
-
-    public VideogameService(VideogameRepository videogameRepo, VideogamePokedexRepository videogamePokedexRepo) {
-        this.videogameRepo = videogameRepo;
-        this.videogamePokedexRepo = videogamePokedexRepo;
-    }
 
     public List<Videogame> findAll() {
         return videogameRepo.findAll();

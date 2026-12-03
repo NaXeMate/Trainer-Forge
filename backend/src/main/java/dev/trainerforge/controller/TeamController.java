@@ -14,22 +14,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import dev.trainerforge.dto.response.TeamDto;
+import dev.trainerforge.dto.response.TeamDto.Complete;
+import dev.trainerforge.dto.response.TeamDto.Lineup;
 import dev.trainerforge.mapper.TeamMapper;
 import dev.trainerforge.model.entities.Team;
 import dev.trainerforge.model.enumerated.TeamModality;
 import dev.trainerforge.service.TeamService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/teams")
+@RequiredArgsConstructor
 public class TeamController {
 
     private final TeamService teamService;
     private final TeamMapper teamMapper;
-
-    public TeamController(TeamService teamService, TeamMapper teamMapper) {
-        this.teamService = teamService;
-        this.teamMapper = teamMapper;
-    }
 
     @GetMapping
     public ResponseEntity<List<TeamDto>> getAllTeams() {
@@ -44,6 +44,11 @@ public class TeamController {
     public ResponseEntity<TeamDto> getTeamById(@PathVariable Long id) {
         TeamDto team = teamMapper.toDto(teamService.findById(id));
         return ResponseEntity.ok(team);
+    }
+
+    @GetMapping("/{id}/complete")
+    public ResponseEntity<Complete> getCompleteTeam(@PathVariable Long id) {
+        return ResponseEntity.ok(teamService.getCompleteTeam(id));
     }
 
     @GetMapping("/trainer/{trainerId}")
@@ -92,6 +97,16 @@ public class TeamController {
     public ResponseEntity<TeamDto> updateTeam(@PathVariable Long id, @RequestBody TeamDto dto) {
         Team updated = teamService.updateTeam(id, dto);
         return ResponseEntity.ok(teamMapper.toDto(updated));
+    }
+
+    @PostMapping("/complete")
+    public ResponseEntity<Complete> createCompleteTeam(@RequestBody Lineup lineup) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(teamService.saveCompleteTeam(null, lineup));
+    }
+
+    @PutMapping("/{id}/complete")
+    public ResponseEntity<Complete> updateCompleteTeam(@PathVariable Long id, @RequestBody Lineup lineup) {
+        return ResponseEntity.ok(teamService.saveCompleteTeam(id, lineup));
     }
 
     @DeleteMapping("/{id}")

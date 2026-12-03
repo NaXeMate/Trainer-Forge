@@ -1,0 +1,150 @@
+.simulator-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.simulator-page > .site-header {
+  flex: 0 0 auto;
+  margin-top: 0.625rem;
+  width: min(calc(100% - (2 * var(--content-gutter))), 87.5rem);
+}
+
+.simulator-page__main {
+  display: grid;
+  flex: 1 0 auto;
+  place-items: center;
+  padding: var(--space-10) var(--content-gutter);
+}
+
+.simulator-arena {
+  display: grid;
+  grid-template:
+    ". title ." auto
+    "one battle two" auto
+    / minmax(0, 21.875rem) minmax(0, 1fr) minmax(0, 21.875rem);
+  align-items: start;
+  column-gap: var(--space-6);
+  row-gap: var(--space-2);
+  width: min(100%, 74.375rem);
+}
+
+.simulator-arena h1 {
+  grid-area: title;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: var(--line-height-tight);
+  text-align: center;
+}
+
+.simulator-arena h1 span { color: var(--color-accent); }
+
+.simulator-arena__team--one { grid-area: one; }
+.simulator-arena__team--two { grid-area: two; }
+
+.simulator-arena__battle {
+  grid-area: battle;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.simulator-arena__start {
+  width: min(100%, 16.25rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-pill);
+}
+
+.simulator-arena__start img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.simulator-arena__difference {
+  color: var(--color-body-text);
+  color: light-dark(#000, var(--color-body-text));
+}
+
+.simulator-arena__difference--placeholder { display: none; }
+
+.simulator-arena__status {
+  color: var(--color-secondary-text);
+  overflow-wrap: anywhere;
+}
+.simulator-arena__error { color: var(--color-body-text); }
+
+.simulator-arena__error button {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 64rem) {
+  .simulator-arena {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+}
+
+@media (max-width: 48rem) {
+  .simulator-arena {
+    grid-template-areas:
+      "one two"
+      "start start"
+      "title title";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .simulator-arena h1 {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+    justify-self: center;
+  }
+
+  .simulator-arena:has(.simulator-arena__difference) {
+    grid-template-areas:
+      "one two"
+      "difference difference"
+      "start start"
+      "title title";
+  }
+
+  .simulator-arena__difference {
+    grid-area: difference;
+    justify-self: center;
+    min-block-size: 1.5em;
+  }
+
+  .simulator-arena__difference--placeholder { display: block; }
+
+  .simulator-arena__pending {
+    grid-area: difference;
+    justify-self: center;
+  }
+
+  .simulator-arena:has(.simulator-arena__difference) .team-panel__name-and-score {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7ch;
+    font-size: var(--font-size-sm);
+  }
+
+  .simulator-arena .team-panel__score { text-align: end; }
+
+  .simulator-arena:has(.simulator-arena__battle[data-battle-pending]) :is(.simulator-arena__start, .team-panel__roster) {
+    opacity: 1;
+  }
+
+  .simulator-arena__battle { display: contents; }
+
+  .simulator-arena__start {
+    grid-area: start;
+    justify-self: center;
+    margin-block-start: var(--space-6);
+    max-width: 10rem;
+  }
+
+  .simulator-arena__battle > :not(.simulator-arena__start, .simulator-arena__difference, .simulator-arena__pending) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}

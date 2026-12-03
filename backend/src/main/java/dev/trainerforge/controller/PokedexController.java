@@ -14,17 +14,15 @@ import dev.trainerforge.mapper.PokedexMapper;
 import dev.trainerforge.model.enumerated.PokemonClass;
 import dev.trainerforge.service.PokedexService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/pokedex")
+@RequiredArgsConstructor
 public class PokedexController {
 
     private final PokedexService pokedexService;
     private final PokedexMapper pokedexMapper;
-
-    public PokedexController(PokedexService pokedexService, PokedexMapper pokedexMapper) {
-        this.pokedexService = pokedexService;
-        this.pokedexMapper = pokedexMapper;
-    }
 
     @GetMapping
     public ResponseEntity<List<PokedexDto>> getAllPokedexEntries() {
