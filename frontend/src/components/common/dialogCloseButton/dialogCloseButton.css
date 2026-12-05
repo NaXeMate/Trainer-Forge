@@ -1,0 +1,14 @@
+.dialog-close-button {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-secondary-text);
+}
+
+.dialog-close-button:hover {
+  background: var(--color-surface);
+  color: var(--color-status-error);
+}

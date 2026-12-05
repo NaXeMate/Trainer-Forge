@@ -17,6 +17,7 @@ import Footer from "../../components/layout/footer";
 import TeamCard, { type ItemCatalogue } from "../../components/cards/teamCard";
 import AccentCheckbox from "../../components/common/accentCheckbox";
 import Combobox from "../../components/common/combobox";
+import DialogCloseButton from "../../components/common/dialogCloseButton";
 import type { MoveLoadState } from "../../components/common/movePicker";
 import PokemonPicker, { type PickerPanel } from "../../components/common/pokemonPicker";
 import { gameCatalogue, teamNatures } from "../../constants/teamCatalogue";
@@ -973,29 +974,7 @@ function TeamEditor({ token, username }: { token: string; username: string }) {
               </span>
             )}
           </h2>
-          {!isConfirmation && (
-            <button
-              type="button"
-              className={isPicker ? "team-dialog__picker-close" : undefined}
-              aria-label="Close dialog"
-              onClick={closeDialog}
-            >
-              {isPicker ? (
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                >
-                  <path d="m4 4 8 8M12 4l-8 8" />
-                </svg>
-              ) : "×"}
-            </button>
-          )}
+          {!isConfirmation && <DialogCloseButton onClick={closeDialog} />}
         </div>
         {isConfirmation && <>
           <p id="team-erase-description">{dialog?.kind === "delete"

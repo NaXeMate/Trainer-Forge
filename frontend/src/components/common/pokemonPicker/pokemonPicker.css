@@ -22,12 +22,6 @@
   margin-bottom: 1rem;
 }
 
-.team-dialog__header button {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 2rem;
-}
-
 .team-dialog__search {
   display: grid;
   gap: 0.5rem;
@@ -46,21 +40,9 @@
   padding-inline-end: 2rem;
 }
 
-.team-dialog__header .team-dialog__picker-close {
+.team-dialog--picker .team-dialog__header .dialog-close-button {
   position: absolute;
   inset: 0.2rem 0.35rem auto auto;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border-radius: var(--radius-pill);
-  color: var(--color-secondary-text);
-}
-
-.team-dialog__picker-close:hover {
-  background: var(--color-surface);
-  color: var(--color-status-error);
 }
 
 .team-dialog__search-row--tools {

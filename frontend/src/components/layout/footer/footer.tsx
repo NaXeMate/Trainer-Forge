@@ -1,11 +1,13 @@
 import { useId, useRef, type MouseEvent } from "react";
 
 import { trainerSpriteCredits } from "../../../utils/trainerSpriteCredits";
+import DialogCloseButton from "../../common/dialogCloseButton";
 import ThemeButton from "../../common/themeButton";
 
 import "./footer.css";
 
 const repositoryUrl = "https://github.com/NaXeMate/Trainer-Forge";
+const diagramsUrl = `${import.meta.env.BASE_URL}diagrams`;
 const spriteArtists = [...new Set(Object.values(trainerSpriteCredits))]
   .sort((first, second) => first.localeCompare(second, "en"))
   .join(", ");
@@ -13,7 +15,7 @@ const spriteArtists = [...new Set(Object.values(trainerSpriteCredits))]
 type FooterTopic = {
   title: string;
   description: string;
-  resources?: { label: string; href: string }[];
+  resources?: { label: string; href: string; openInNewTab?: boolean }[];
 };
 
 const footerTopics: FooterTopic[] = [
@@ -23,11 +25,31 @@ const footerTopics: FooterTopic[] = [
   },
   {
     title: "Contact and Contributions",
-    description: "The project README explains how to support TrainerForge and when external contributions are planned to open.",
+    description: "The project's README explains how to support TrainerForge and when external contributions are planned to open. Here are some related links:",
     resources: [
       {
-        label: "Contribution information on GitHub",
+        label: "GitHub repository",
         href: `${repositoryUrl}#how-to-contribute-to-trainerforge`,
+      },
+      {
+        label: "Entity-Relationship Diagram",
+        href: `${diagramsUrl}/e-r/index.html`,
+        openInNewTab: true,
+      },
+      {
+        label: "Class Diagram",
+        href: `${diagramsUrl}/classes/index.html`,
+        openInNewTab: true,
+      },
+      {
+        label: "Activity Diagram",
+        href: `${diagramsUrl}/flux/index.html`,
+        openInNewTab: true,
+      },
+      {
+        label: "Use-Case Diagram",
+        href: `${diagramsUrl}/use-casses/index.html`,
+        openInNewTab: true,
       },
     ],
   },
@@ -88,17 +110,23 @@ function FooterTopicLink({ title, description, resources }: FooterTopic) {
         aria-describedby={descriptionId}
         {...{ closedby: "any" }}
       >
-        <div className="site-footer__dialog-header">
-          <h1 id={titleId}>{title}</h1>
-          <form method="dialog">
-            <button type="submit" className="site-footer__close">Close</button>
-          </form>
-        </div>
+        <form className="site-footer__dialog-close" method="dialog">
+          <DialogCloseButton type="submit" />
+        </form>
+        <h1 id={titleId}>{title}</h1>
         <p id={descriptionId}>{description}</p>
         {resources && (
           <ul className="site-footer__resources">
-            {resources.map(({ label, href }) => (
-              <li key={href}><a href={href}>{label}</a></li>
+            {resources.map(({ label, href, openInNewTab }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  target={openInNewTab ? "_blank" : undefined}
+                  rel={openInNewTab ? "noopener" : undefined}
+                >
+                  {label}{openInNewTab && " (opens in a new tab)"}
+                </a>
+              </li>
             ))}
           </ul>
         )}

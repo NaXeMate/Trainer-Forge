@@ -88,6 +88,8 @@
 }
 
 .site-footer__dialog {
+  --dialog-padding: clamp(var(--space-4), 4vw, var(--space-8));
+
   background-color: var(--color-background);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
@@ -97,7 +99,7 @@
   margin: auto;
   max-block-size: calc(100dvb - var(--space-8));
   overflow: auto;
-  padding: clamp(var(--space-4), 4vw, var(--space-8));
+  padding: var(--dialog-padding);
 }
 
 .site-footer__dialog:modal {
@@ -110,17 +112,17 @@
   overscroll-behavior: contain;
 }
 
-.site-footer__dialog-header {
-  align-items: flex-start;
-  display: flex;
-  gap: var(--space-3);
-  justify-content: space-between;
-  margin-block-end: var(--space-3);
+.site-footer__dialog-close {
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  position: absolute;
 }
 
 .site-footer__dialog h1 {
   font-size: var(--font-size-section);
   line-height: 1.25;
+  margin-block-end: var(--space-3);
+  padding-inline-start: calc(var(--space-2) + var(--space-8) + var(--space-3) - var(--dialog-padding));
 }
 
 .site-footer__dialog p {
@@ -143,20 +145,8 @@
   text-underline-offset: 0.2em;
 }
 
-.site-footer__close {
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-size-sm);
-  min-block-size: 2rem;
-  padding-inline: var(--space-3);
-}
-
-.site-footer__close:hover {
-  background-color: var(--color-surface);
-}
-
 .site-footer__link:focus-visible,
-.site-footer__dialog :focus-visible {
+.site-footer__dialog a:focus-visible {
   outline-color: currentColor;
 }
 

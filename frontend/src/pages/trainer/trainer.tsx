@@ -7,6 +7,7 @@ import favoritePokemon from "../../assets/icons/favorite-pokemon.svg";
 import pokeBallSeparator from "../../assets/icons/poke-ball-separator.svg";
 import { trainerSpriteCredits } from "../../utils/trainerSpriteCredits";
 import Combobox from "../../components/common/combobox";
+import DialogCloseButton from "../../components/common/dialogCloseButton";
 import SearchResultStatus from "../../components/common/searchResultStatus";
 import PokemonPicker, { type PickerPanel } from "../../components/common/pokemonPicker";
 import Footer from "../../components/layout/footer";
@@ -597,25 +598,7 @@ function TrainerCard({ profile, token, updateProfile }: {
       >
         <div className="team-dialog__header">
           <h2 id="trainer-picker-title">{picker && PICKER_TITLES[picker]}</h2>
-          <button
-            type="button"
-            className="team-dialog__picker-close"
-            aria-label="Close dialog"
-            onClick={closePicker}
-          >
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            >
-              <path d="m4 4 8 8M12 4l-8 8" />
-            </svg>
-          </button>
+          <DialogCloseButton onClick={closePicker} />
         </div>
 
         {picker && (picker === "pokemon" ? displayedProfile.favoritePokemonId !== null : pickerValue !== null) && (
