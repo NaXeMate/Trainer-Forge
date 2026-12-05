@@ -42,7 +42,7 @@ const footerTopics: FooterTopic[] = [
         openInNewTab: true,
       },
       {
-        label: "Activity Diagram",
+        label: "Flow Diagram",
         href: `${diagramsUrl}/flux/index.html`,
         openInNewTab: true,
       },
@@ -124,7 +124,7 @@ function FooterTopicLink({ title, description, resources }: FooterTopic) {
                   target={openInNewTab ? "_blank" : undefined}
                   rel={openInNewTab ? "noopener" : undefined}
                 >
-                  {label}{openInNewTab && " (opens in a new tab)"}
+                  {label}
                 </a>
               </li>
             ))}

@@ -12,7 +12,6 @@
 <header>
   <p class="brand">TrainerForge</p>
   <h1>Diagrama de clases</h1>
-  <p class="scope"><strong>22 clases</strong> · <strong>11 enumeraciones</strong> · Modelo Java del backend</p>
 </header>
 <nav aria-label="Vistas del diagrama">
   <a href="#vista-global">Vista global</a>
@@ -34,9 +33,7 @@
     <li><svg viewBox="0 0 40 18" aria-hidden="true"><path d="M2 9H24"/><path class="hollow" d="M24 3 38 9 24 15Z"/></svg> Herencia</li>
     <li><svg viewBox="0 0 40 18" aria-hidden="true"><path class="dependency" d="M2 9H24"/><path class="hollow" d="M24 3 38 9 24 15Z"/></svg> Realización</li>
   </ul>
-  <p><code>+</code> público · <code>-</code> privado · <code>#</code> protegido · <code>~</code> acceso de paquete. Los atributos siguen la forma <code>visibilidad nombre: Tipo</code> y las operaciones, <code>visibilidad nombre(parámetro: Tipo): Retorno</code>.</p>
-  <p>La multiplicidad indica cuántas instancias del extremo rotulado pueden vincularse con una del otro extremo. La flecha abierta de una asociación indica el sentido navegable. En las composiciones, el rombo negro toca la clase que contiene la colección y ambos extremos son navegables.</p>
-  <p>Las cajas muestran los atributos declarados en Java. Selecciona un tipo para ver todos sus constructores y operaciones.</p>
+  <p><code>+</code> público · <code>-</code> privado · <code>#</code> protegido · <code>~</code> acceso de paquete</p>
 </aside>
 <main>
 <section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
@@ -51,7 +48,7 @@
       <button type="button" data-download="trainerforge-clases.png">Descargar PNG</button>
     </div>
   </div>
-  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del modelo Java completo">
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del modelo Java completo" aria-describedby="global-hint">
 <svg id="global-svg" width="4567" height="3437" xmlns="http://www.w3.org/2000/svg" viewBox="-150 0 4567 3437" role="group" aria-labelledby="global-title" aria-describedby="global-desc">
   <title id="global-title">Diagrama de clases completo de TrainerForge</title>
   <desc id="global-desc">Modelo Java con 22 clases, 11 enumeraciones y 55 vínculos. Cada clase muestra todos sus atributos declarados con visibilidad y tipo. Las fichas contienen las firmas Java completas.</desc>
@@ -634,8 +631,8 @@
   </a>
 </svg>
   </div>
-  <p class="note" id="global-hint" hidden>Amplía el lienzo y arrástralo para desplazarte. Con el lienzo enfocado, usa las flechas para recorrerlo.</p>
-  <p class="note" id="download-status" role="status"></p>
+  <p id="global-hint" hidden>Al ampliar, usa las flechas del teclado para desplazar el lienzo.</p>
+  <p id="download-status" role="status"></p>
 </section>
 <section class="chapter" id="catalogo" aria-labelledby="heading-catalogo">
   <h2 id="heading-catalogo">Generaciones y regiones</h2>
@@ -1536,7 +1533,6 @@
   </a>
 </svg>
   </div>
-<p class="note">El rombo relleno marca la clase propietaria. Las cuatro colecciones se configuran con eliminación de huérfanos. El límite de seis plazas por equipo viene de la migración V11.</p>
 </section>
 <section class="chapter" id="enumeraciones" aria-labelledby="heading-enumeraciones">
   <h2 id="heading-enumeraciones">Enumeraciones</h2>
@@ -1633,7 +1629,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Ability.java">Ver Ability.java</a>
 </details>
 <details class="type-details">
   <summary><span>Achievement</span></summary>
@@ -1667,7 +1662,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Achievement.java">Ver Achievement.java</a>
 </details>
 <details class="type-details">
   <summary><span>GamePossession</span></summary>
@@ -1698,7 +1692,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/GamePossession.java">Ver GamePossession.java</a>
 </details>
 <details class="type-details">
   <summary><span>Generation</span></summary>
@@ -1726,7 +1719,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Generation.java">Ver Generation.java</a>
 </details>
 <details class="type-details">
   <summary><span>Move</span></summary>
@@ -1788,7 +1780,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Move.java">Ver Move.java</a>
 </details>
 <details class="type-details">
   <summary><span>MovePokedex</span></summary>
@@ -1828,7 +1819,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MovePokedex.java">Ver MovePokedex.java</a>
 </details>
 <details class="type-details">
   <summary><span>MoveSecondaryEffect</span></summary>
@@ -1856,7 +1846,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MoveSecondaryEffect.java">Ver MoveSecondaryEffect.java</a>
 </details>
 <details class="type-details">
   <summary><span>MoveTarget</span></summary>
@@ -1884,7 +1873,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/MoveTarget.java">Ver MoveTarget.java</a>
 </details>
 <details class="type-details">
   <summary><span>Nature</span></summary>
@@ -1918,7 +1906,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Nature.java">Ver Nature.java</a>
 </details>
 <details class="type-details">
   <summary><span>Pokedex</span></summary>
@@ -2007,7 +1994,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokedex.java">Ver Pokedex.java</a>
 </details>
 <details class="type-details">
   <summary><span>PokedexItem</span></summary>
@@ -2041,7 +2027,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokedexItem.java">Ver PokedexItem.java</a>
 </details>
 <details class="type-details">
   <summary><span>Pokemon</span></summary>
@@ -2122,7 +2107,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokemon.java">Ver Pokemon.java</a>
 </details>
 <details class="type-details">
   <summary><span>PokemonItem</span></summary>
@@ -2159,7 +2143,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonItem.java">Ver PokemonItem.java</a>
 </details>
 <details class="type-details">
   <summary><span>PokemonTeam</span></summary>
@@ -2193,7 +2176,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonTeam.java">Ver PokemonTeam.java</a>
 </details>
 <details class="type-details">
   <summary><span>PokemonType</span></summary>
@@ -2224,7 +2206,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonType.java">Ver PokemonType.java</a>
 </details>
 <details class="type-details">
   <summary><span>Region</span></summary>
@@ -2256,7 +2237,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Region.java">Ver Region.java</a>
 </details>
 <details class="type-details">
   <summary><span>Team</span></summary>
@@ -2299,7 +2279,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Team.java">Ver Team.java</a>
 </details>
 <details class="type-details">
   <summary><span>Trainer</span></summary>
@@ -2366,7 +2345,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Ver Trainer.java</a>
 </details>
 <details class="type-details">
   <summary><span>TrainerAchievement</span></summary>
@@ -2400,7 +2378,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/TrainerAchievement.java">Ver TrainerAchievement.java</a>
 </details>
 <details class="type-details">
   <summary><span>TypeEffectiveness</span></summary>
@@ -2434,7 +2411,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/TypeEffectiveness.java">Ver TypeEffectiveness.java</a>
 </details>
 <details class="type-details">
   <summary><span>Videogame</span></summary>
@@ -2468,7 +2444,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/Videogame.java">Ver Videogame.java</a>
 </details>
 <details class="type-details">
   <summary><span>VideogamePokedex</span></summary>
@@ -2499,7 +2474,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/entities/VideogamePokedex.java">Ver VideogamePokedex.java</a>
 </details>
 <h3 class="package-title"><code>dev.trainerforge.model.enumerated</code></h3>
 <details class="type-details">
@@ -2515,7 +2489,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/BattleSimulatorMode.java">Ver BattleSimulatorMode.java</a>
 </details>
 <details class="type-details">
   <summary><span>BattleSimulatorWinner</span><code>enum</code></summary>
@@ -2530,7 +2503,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/BattleSimulatorWinner.java">Ver BattleSimulatorWinner.java</a>
 </details>
 <details class="type-details">
   <summary><span>Gender</span><code>enum</code></summary>
@@ -2545,7 +2517,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/Gender.java">Ver Gender.java</a>
 </details>
 <details class="type-details">
   <summary><span>ItemRelationship</span><code>enum</code></summary>
@@ -2563,7 +2534,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/ItemRelationship.java">Ver ItemRelationship.java</a>
 </details>
 <details class="type-details">
   <summary><span>ItemType</span><code>enum</code></summary>
@@ -2582,7 +2552,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/ItemType.java">Ver ItemType.java</a>
 </details>
 <details class="type-details">
   <summary><span>LearningMethod</span><code>enum</code></summary>
@@ -2599,7 +2568,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/LearningMethod.java">Ver LearningMethod.java</a>
 </details>
 <details class="type-details">
   <summary><span>MoveClass</span><code>enum</code></summary>
@@ -2614,7 +2582,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/MoveClass.java">Ver MoveClass.java</a>
 </details>
 <details class="type-details">
   <summary><span>NatureRiseLower</span><code>enum</code></summary>
@@ -2631,7 +2598,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/NatureRiseLower.java">Ver NatureRiseLower.java</a>
 </details>
 <details class="type-details">
   <summary><span>PokemonClass</span><code>enum</code></summary>
@@ -2648,7 +2614,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/PokemonClass.java">Ver PokemonClass.java</a>
 </details>
 <details class="type-details">
   <summary><span>TeamModality</span><code>enum</code></summary>
@@ -2664,7 +2629,6 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/TeamModality.java">Ver TeamModality.java</a>
 </details>
 <details class="type-details">
   <summary><span>TrainerClass</span><code>enum</code></summary>
@@ -2720,15 +2684,9 @@
       </ul>
     </div>
   </div>
-  <a class="java-source" href="../../../backend/src/main/java/dev/trainerforge/model/enumerated/TrainerClass.java">Ver TrainerClass.java</a>
 </details>
 </section>
 </main>
-<footer>
-  <p>Fuente · Paquete <code>dev.trainerforge.model</code> del backend.</p>
-  <p>Referencias · <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">UML 2.5.1</a> · <a href="https://diagramdesign.dev/">Diagram Design</a></p>
-  <a href="#inicio">Volver arriba ↑</a>
-</footer>
 </div>
 </body>
 </html>

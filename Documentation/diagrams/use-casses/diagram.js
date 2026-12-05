@@ -63,9 +63,8 @@
     const zoomOut = controls?.querySelector('[data-zoom="out"]');
     const zoomIn = controls?.querySelector('[data-zoom="in"]');
     const save = controls?.querySelector("[data-download]");
-    const hint = document.querySelector("#global-hint");
     const status = document.querySelector("#download-status");
-    if (!viewport || !svg || !controls || !readout || !zoomOut || !zoomIn || !save || !hint || !status) return;
+    if (!viewport || !svg || !controls || !readout || !zoomOut || !zoomIn || !save || !status) return;
 
     const { width, height } = svg.viewBox.baseVal;
     const fitScale = () => {
@@ -102,7 +101,6 @@
 
     zoom(scale, true);
     controls.hidden = false;
-    hint.hidden = false;
 
     controls.addEventListener("click", ({ target }) => {
       if (!(target instanceof Element)) return;

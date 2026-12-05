@@ -13,7 +13,6 @@
 <header>
   <p class="brand">TrainerForge</p>
   <h1>Diagrama de casos de uso</h1>
-  <p class="scope">UML · Usuario invitado y usuario autenticado</p>
 </header>
 <nav aria-label="Vistas del diagrama">
   <a href="#vista-global">Vista global</a>
@@ -30,8 +29,8 @@
     <li><svg viewBox="0 0 36 24" aria-hidden="true"><ellipse class="case-shape" cx="18" cy="12" rx="15" ry="8"/></svg> Caso de uso</li>
     <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="association" d="M3 12H33"/></svg> Participación del actor</li>
     <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="association extension" d="M3 12H33"/><path class="association" d="M27 8L33 12 27 16"/></svg> Extensión opcional</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><rect class="boundary" x="3" y="4" width="30" height="16"/></svg> Límite del sistema</li>
   </ul>
-  <p>El rectángulo delimita TrainerForge. Selecciona un óvalo de la vista global para abrir su detalle.</p>
 </aside>
 <main id="contenido">
 <section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
@@ -46,7 +45,7 @@
       <button type="button" data-download="trainerforge-casos-de-uso.png">Descargar PNG</button>
     </div>
   </div>
-  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo de casos de uso">
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo de casos de uso" aria-describedby="global-hint">
 <svg id="global-svg" viewBox="0 0 1240 840" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="general-title" aria-describedby="general-desc">
   <title id="general-title">Casos de uso generales de TrainerForge</title>
   <desc id="general-desc">El invitado y el usuario autenticado pueden explorar la Pokédex. El invitado puede crear cuenta o iniciar sesión. El autenticado puede consultar y editar el perfil, consultar logros, gestionar equipos, simular combates, cerrar sesión y usar operaciones autenticadas de la API. Cada óvalo enlaza a sus detalles.</desc>
@@ -75,16 +74,8 @@
   <g class="actor"><g class="actor-figure" transform="translate(1135 483)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="1135" y="545">Usuario</text><text class="actor-label" x="1135" y="563">autenticado</text></g>
 </svg>
   </div>
-  <p class="note" id="global-hint" hidden>Al ampliar puedes arrastrar el lienzo o recorrerlo con las flechas del teclado cuando está enfocado.</p>
-  <p class="note" id="download-status" role="status"></p>
-  <details>
-    <summary>Leer la vista global</summary>
-    <dl class="case-list">
-      <dt>Ambos actores</dt><dd>Pueden <a href="#pokedex">explorar la Pokédex</a> y consultar la ficha de una especie.</dd>
-      <dt>Usuario invitado</dt><dd>Puede <a href="#invitado">crear una cuenta o iniciar sesión</a>.</dd>
-      <dt>Usuario autenticado</dt><dd>Puede <a href="#cuenta">consultar o editar su perfil, ver sus logros y cerrar sesión</a>, <a href="#equipos">gestionar equipos</a>, <a href="#simulador">simular combates</a> y usar <a href="#api">operaciones autenticadas de la API</a>.</dd>
-    </dl>
-  </details>
+  <p id="global-hint" hidden>Al ampliar, usa las flechas del teclado para desplazar el lienzo.</p>
+  <p id="download-status" role="status"></p>
 </section>
 <section class="chapter" id="pokedex" aria-labelledby="heading-pokedex">
   <h2 id="heading-pokedex">Pokédex pública</h2>
@@ -110,16 +101,7 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 225)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="287">Usuario</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../frontend/src/pages/pokedex/pokedex.tsx">Página Pokédex</a> · <a href="../../../frontend/src/pages/pokedexDetail/pokedexDetail.tsx">Ficha de especie</a> · <a href="../../../backend/src/main/java/dev/trainerforge/controller/PokedexController.java">PokedexController.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Pokédex pública</summary>
-    <dl class="case-list">
-    <dt>Explorar y buscar</dt><dd>Recorrer la lista de especies y buscar por nombre desde la Pokédex.</dd>
-    <dt>Aplicar filtros</dt><dd>Acotar la consulta por tipos, generación, región, habilidad o estadísticas base. Es una extensión opcional mientras se explora el catálogo.</dd>
-    <dt>Consultar una ficha</dt><dd>Abrir una especie y consultar sus tipos, habilidades y estadísticas. Ambas sesiones pueden acceder a la lista y a la ficha.</dd>
-    </dl>
-  </details>
 </section>
 <section class="chapter" id="invitado" aria-labelledby="heading-invitado">
   <h2 id="heading-invitado">Acceso del invitado</h2>
@@ -138,15 +120,7 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 185)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="247">Usuario</text><text class="actor-label" x="143" y="265">invitado</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../frontend/src/components/layout/authForm/authForm.tsx">Formulario de acceso</a> · <a href="../../../backend/src/main/java/dev/trainerforge/controller/AuthController.java">AuthController.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Acceso del invitado</summary>
-    <dl class="case-list">
-    <dt>Crear una cuenta</dt><dd>Registrar un entrenador nuevo. Si el alta es válida, la aplicación inicia la sesión con el token devuelto.</dd>
-    <dt>Iniciar sesión</dt><dd>Presentar las credenciales de una cuenta existente para acceder a las funciones privadas.</dd>
-    </dl>
-  </details>
 </section>
 <section class="chapter" id="cuenta" aria-labelledby="heading-cuenta">
   <h2 id="heading-cuenta">Perfil, logros y sesión</h2>
@@ -169,16 +143,7 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 289)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="351">Usuario</text><text class="actor-label" x="143" y="369">autenticado</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../frontend/src/pages/trainer/trainer.tsx">Tarjeta de entrenador</a> · <a href="../../../frontend/src/pages/trainer/trainerAchievements.tsx">Vista de logros</a> · <a href="../../../frontend/src/context/AuthContext.tsx">Sesión</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Perfil, logros y sesión</summary>
-    <dl class="case-list">
-    <dt>Consultar o editar el perfil</dt><dd>Ver la tarjeta propia y guardar cambios, como región, clase de entrenador, juego y especie favoritos.</dd>
-    <dt>Consultar logros</dt><dd>Ver el progreso y los requisitos disponibles. La tarjeta refleja los desbloqueos y mantiene ocultos el nombre y el requisito de los logros secretos pendientes.</dd>
-    <dt>Cerrar sesión</dt><dd>Volver al estado de invitado desde la cabecera.</dd>
-    </dl>
-  </details>
 </section>
 <section class="chapter" id="equipos" aria-labelledby="heading-equipos">
   <h2 id="heading-equipos">Equipos propios</h2>
@@ -207,18 +172,7 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 445)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="507">Usuario</text><text class="actor-label" x="143" y="525">autenticado</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../frontend/src/pages/teams/teams.tsx">Editor de equipos</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TeamService.java">TeamService.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Equipos propios</summary>
-    <dl class="case-list">
-    <dt>Consultar y abrir equipos propios</dt><dd>Elegir un equipo guardado y cargarlo en el editor.</dd>
-    <dt>Crear o editar un equipo</dt><dd>Configurar nombre, juego, modalidad y visibilidad. El editor permite añadir, sustituir, configurar o quitar Pokémon en hasta seis plazas.</dd>
-    <dt>Eliminar un equipo</dt><dd>Confirmar la eliminación de un equipo propio que ya está guardado.</dd>
-    <dt>Importar o exportar JSON</dt><dd>Cargar un archivo de TrainerForge al borrador o descargar la alineación actual. Guardar en la cuenta es una acción separada.</dd>
-    <dt>Analizar la cobertura de tipos</dt><dd>Consultar el análisis ofensivo y defensivo a partir de la alineación configurada.</dd>
-    </dl>
-  </details>
 </section>
 <section class="chapter" id="simulador" aria-labelledby="heading-simulador">
   <h2 id="heading-simulador">Simulador de combates</h2>
@@ -237,19 +191,10 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 185)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="247">Usuario</text><text class="actor-label" x="143" y="265">autenticado</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../frontend/src/pages/simulator/simulator.tsx">Página del simulador</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/BattleSimulatorService.java">BattleSimulatorService.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Simulador de combates</summary>
-    <dl class="case-list">
-    <dt>Elegir alineaciones</dt><dd>Seleccionar un equipo propio o el borrador de la sesión para P1 o P2 cuando estén disponibles. P2 ofrece además rivales de demostración y predefinidos.</dd>
-    <dt>Simular y consultar el resultado</dt><dd>Comparar dos alineaciones con el mismo número de Pokémon y ver ganador o empate, puntuaciones y confianza.</dd>
-    </dl>
-  </details>
 </section>
 <section class="chapter" id="api" aria-labelledby="heading-api">
   <h2 id="heading-api">Operaciones por API</h2>
-  <p class="note">Estos casos se muestran como operaciones de la API autenticada. La API también expone catálogos públicos de movimientos y objetos equipables.</p>
   <figure>
     <div class="canvas" tabindex="0" role="region" aria-label="Operaciones por API">
 <svg viewBox="0 0 1040 569" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="api-only-title" aria-describedby="api-only-desc">
@@ -268,23 +213,9 @@
   <g class="actor"><g class="actor-figure" transform="translate(143 289)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="351">Usuario</text><text class="actor-label" x="143" y="369">autenticado</text></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/security/core/SecurityConfig.java">SecurityConfig.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TrainerController.java">TrainerController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TeamController.java">TeamController.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer los casos · Operaciones por API</summary>
-    <dl class="case-list">
-    <dt>Consultar juegos registrados</dt><dd>Consultar los videojuegos asociados al entrenador indicado.</dd>
-    <dt>Buscar entrenadores</dt><dd>Consultar el directorio o buscar por datos como nombre de usuario o código de amigo.</dd>
-    <dt>Consultar equipos accesibles</dt><dd>Consultar los equipos propios y los visibles para el usuario, con filtros de videojuego, modalidad o visibilidad.</dd>
-    <dt>Eliminar la cuenta propia</dt><dd>Solicitar la eliminación autenticada únicamente para la cuenta del entrenador que hace la petición.</dd>
-    </dl>
-  </details>
 </section>
 </main>
-<footer>
-  <p>Referencias · <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">UML 2.5.1</a> · <a href="https://diagramdesign.dev/">Diagram Design</a></p>
-  <a href="#inicio">Volver arriba ↑</a>
-</footer>
 </div>
 </body>
 </html>

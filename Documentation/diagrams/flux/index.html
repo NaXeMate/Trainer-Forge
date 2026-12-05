@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrainerForge · Diagrama de actividades</title>
+<title>TrainerForge · Diagrama de flujo</title>
 <link rel="stylesheet" href="./styles.css">
 <script defer src="./diagram.js"></script>
 </head>
@@ -12,8 +12,7 @@
 <div class="wrap" id="inicio">
 <header>
   <p class="brand">TrainerForge</p>
-  <h1>Diagrama de actividades</h1>
-  <p class="scope">UML · Flujos del modelo Java y de la API</p>
+  <h1>Diagrama de flujo</h1>
 </header>
 <nav aria-label="Actividades del diagrama">
   <a href="#vista-global">Vista global</a>
@@ -31,7 +30,6 @@
     <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="shape" d="M18 3 32 12 18 21 4 12Z"/></svg> Decisión o unión de alternativas</li>
     <li><code>[condición]</code> Guarda de una rama</li>
   </ul>
-  <p>En la vista global, selecciona una acción ramificada para abrir su actividad. Cada actividad incluye una versión en texto y enlaces a su código.</p>
 </aside>
 <main id="contenido">
 <section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
@@ -43,10 +41,10 @@
       <button type="button" data-zoom="in" aria-label="Acercar">+</button>
       <button type="button" data-zoom="fit">Encajar</button>
       <button type="button" data-zoom="actual">100 %</button>
-      <button type="button" data-download="trainerforge-actividades.png">Descargar PNG</button>
+      <button type="button" data-download="trainerforge-flujo.png">Descargar PNG</button>
     </div>
   </div>
-  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del flujo general">
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del flujo general" aria-describedby="global-hint">
 <svg id="global-svg" width="1240" height="845" viewBox="0 0 1240 845" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="global-title" aria-describedby="global-desc">
   <title id="global-title">Vista global de TrainerForge</title>
   <desc id="global-desc">La Pokédex es pública. Para entrar al área privada se requiere una sesión. Desde ella puedes consultar la cuenta, gestionar equipos o simular un combate.</desc>
@@ -101,16 +99,8 @@
   <text class="guard" x="871" y="543" text-anchor="middle">[equipos]</text>
 </svg>
   </div>
-  <p class="note" id="global-hint" hidden>Al ampliar puedes arrastrar el lienzo o recorrerlo con las flechas del teclado cuando está enfocado.</p>
-  <p class="note" id="download-status" role="status"></p>
-  <details>
-    <summary>Leer el flujo general</summary>
-    <ol class="steps">
-      <li>Al abrir TrainerForge, puedes <a href="#pokedex">explorar la Pokédex pública</a> o entrar en el área privada.</li>
-      <li>Para entrar en el área privada necesitas una sesión. Si aún no tienes una, puedes <a href="#acceso">identificarte o registrarte</a>. Si no obtienes acceso, finaliza ese recorrido.</li>
-      <li>Con una sesión activa, puedes <a href="#cuenta">consultar la cuenta</a>, <a href="#equipos">gestionar equipos</a> o <a href="#combate">simular un combate</a>.</li>
-    </ol>
-  </details>
+  <p id="global-hint" hidden>Al ampliar, usa las flechas del teclado para desplazar el lienzo.</p>
+  <p id="download-status" role="status"></p>
 </section>
 <section class="chapter" id="acceso" aria-labelledby="heading-acceso">
   <h2 id="heading-acceso">Acceso y registro</h2>
@@ -154,16 +144,7 @@
   <text class="guard" x="905" y="449" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/AuthController.java">AuthController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Trainer.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Registro e inicio de sesión</summary>
-    <ol class="steps">
-    <li>Si ya tiene cuenta, el entrenador envía sus credenciales. Si se registra, el backend valida los datos y crea el <code>Trainer</code>.</li>
-    <li>El servidor genera un JWT al iniciar sesión o completar el registro. Si falla la autenticación o el alta, devuelve un error que permite corregir los datos.</li>
-    <li>Cerrar sesión elimina la sesión en el cliente.</li>
-    </ol>
-  </details>
 </section>
 <section class="chapter" id="pokedex" aria-labelledby="heading-pokedex">
   <h2 id="heading-pokedex">Pokédex pública</h2>
@@ -192,15 +173,7 @@
   <text class="guard" x="436" y="315" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/PokedexController.java">PokedexController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Pokedex.java">Pokedex.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Consulta de la Pokédex</summary>
-    <ol class="steps">
-    <li>Consulta el catálogo con o sin filtros, como tipo, generación o región. Si no hay coincidencias, el usuario puede ajustar la búsqueda.</li>
-    <li>Al elegir un resultado, el cliente consulta la especie por ID y muestra sus datos, incluidos tipos, habilidades y estadísticas base.</li>
-    </ol>
-  </details>
 </section>
 <section class="chapter" id="cuenta" aria-labelledby="heading-cuenta">
   <h2 id="heading-cuenta">Perfil, logros y juegos</h2>
@@ -236,15 +209,7 @@
   <text class="guard" x="436" y="503" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TrainerController.java">TrainerController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/Trainer.java">Trainer.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Consultar y editar el perfil</summary>
-    <ol class="steps">
-    <li>Con una sesión activa, el cliente recupera el perfil mediante <code>GET /api/trainers/me</code>.</li>
-    <li>Si el usuario guarda, <code>PATCH /api/trainers/me</code> recibe los campos modificados. Devuelve el perfil actualizado si los acepta y un error si los rechaza.</li>
-    </ol>
-  </details>
   <h3 class="panel-heading">Consulta y registro de logros</h3>
   <figure>
     <div class="canvas" tabindex="0" role="region" aria-label="Consulta y registro de logros">
@@ -283,15 +248,7 @@
   <text class="guard" x="916" y="419" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/AchievementController.java">AchievementController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TrainerAchievementService.java">TrainerAchievementService.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Consulta y registro de logros</summary>
-    <ol class="steps">
-    <li>La consulta cruza el catálogo <code>Achievement</code> con los registros <code>TrainerAchievement</code> del entrenador. Los logros secretos pendientes se muestran como <code>???</code>.</li>
-    <li>El registro recibe IDs de logros, rechaza IDs desconocidos y omite los ya obtenidos. Para cada nuevo logro guarda la fecha y devuelve los desbloqueos registrados.</li>
-    </ol>
-  </details>
   <h3 class="panel-heading">Consultar videojuegos registrados</h3>
   <figure>
     <div class="canvas" tabindex="0" role="region" aria-label="Consultar videojuegos registrados">
@@ -310,14 +267,7 @@
   <g class="node end"><circle class="shape" cx="560" cy="408" r="14"/><circle class="activity-dot" cx="560" cy="408" r="8"/></g>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TrainerController.java">TrainerController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/GamePossession.java">GamePossession.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Consultar videojuegos registrados</summary>
-    <ol class="steps">
-    <li>La API autenticada recibe el ID del entrenador y consulta sus registros <code>GamePossession</code>, vinculados a <code>Videogame</code>.</li>
-    </ol>
-  </details>
 </section>
 <section class="chapter" id="equipos" aria-labelledby="heading-equipos">
   <h2 id="heading-equipos">Gestión de equipos</h2>
@@ -351,16 +301,7 @@
   <text class="guard" x="436" y="503" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TeamController.java">TeamController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TeamService.java">TeamService.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/PokemonTeam.java">PokemonTeam.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Guardar un equipo completo</summary>
-    <ol class="steps">
-    <li>El alta usa <code>POST /api/teams/complete</code> y la edición <code>PUT /api/teams/{id}/complete</code>. Para editar, el equipo debe pertenecer al entrenador autenticado.</li>
-    <li>Se envían seis posiciones que pueden estar vacías. El backend valida el nombre, el videojuego, la modalidad y cada Pokémon configurado. En monotipo, los integrantes deben compartir al menos un tipo.</li>
-    <li>Una transacción guarda <code>Team</code> y sincroniza las posiciones de <code>PokemonTeam</code> con los ejemplares <code>Pokemon</code>. Ante un error de validación, el editor recibe el motivo.</li>
-    </ol>
-  </details>
   <h3 class="panel-heading">Eliminar un equipo</h3>
   <figure>
     <div class="canvas" tabindex="0" role="region" aria-label="Eliminar un equipo">
@@ -391,15 +332,7 @@
   <text class="guard" x="435" y="419" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/controller/TeamController.java">TeamController.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/service/TeamService.java">TeamService.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Eliminar un equipo</summary>
-    <ol class="steps">
-    <li>El usuario puede cancelar antes de enviar la solicitud. Si confirma, <code>DELETE /api/teams/{id}</code> comprueba que el equipo sea suyo.</li>
-    <li>El backend elimina el equipo y sus plazas asociadas. Si el equipo no existe o no pertenece al entrenador, devuelve un error.</li>
-    </ol>
-  </details>
 </section>
 <section class="chapter" id="combate" aria-labelledby="heading-combate">
   <h2 id="heading-combate">Simulador de combates</h2>
@@ -439,23 +372,9 @@
   <text class="guard" x="636" y="618" text-anchor="start">[sí]</text>
 </svg>
     </div>
-    <figcaption class="sources">Código · <a href="../../../backend/src/main/java/dev/trainerforge/service/BattleSimulatorService.java">BattleSimulatorService.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/validator/BattleSimulatorValidator.java">BattleSimulatorValidator.java</a> · <a href="../../../backend/src/main/java/dev/trainerforge/model/entities/TypeEffectiveness.java">TypeEffectiveness.java</a></figcaption>
   </figure>
-  <details>
-    <summary>Leer el flujo · Simular un combate</summary>
-    <ol class="steps">
-    <li>La petición autenticada selecciona un equipo guardado o un borrador por lado. Los equipos guardados deben ser propios, salvo los equipos públicos de demostración permitidos para P2. Los borradores se preparan en memoria.</li>
-    <li>Ambas alineaciones tienen que contener el mismo número de Pokémon, entre uno y seis por lado. Una selección inválida devuelve un error.</li>
-    <li>El simulador compara las posiciones equivalentes y calcula la puntuación media de cada lado usando estadísticas base, nivel, EV y efectividad de tipos.</li>
-    <li>Si la diferencia de puntuación es menor que 0,01, devuelve un empate. En el resto de casos gana la puntuación mayor. El resultado incluye puntuaciones, confianza y resumen.</li>
-    </ol>
-  </details>
 </section>
 </main>
-<footer>
-  <p>Referencias · <a href="https://www.omg.org/spec/UML/2.5.1/PDF">UML 2.5.1</a> · <a href="https://diagramdesign.dev/">Diagram Design</a></p>
-  <a href="#inicio">Volver arriba ↑</a>
-</footer>
 </div>
 </body>
 </html>

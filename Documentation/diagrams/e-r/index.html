@@ -12,7 +12,6 @@
 <header>
   <p class="brand">TrainerForge</p>
   <h1>Diagrama Entidad-Relación</h1>
-  <p class="scope"><strong>22 entidades</strong> · <strong>46 relaciones</strong></p>
 </header>
 <nav aria-label="Vistas del diagrama">
   <a href="#vista-global">Vista global</a>
@@ -32,7 +31,6 @@
     <li><code><u>id</u></code> Clave primaria</li>
     <li><code>?</code> Atributo opcional</li>
   </ul>
-  <p>Selecciona una entidad para consultar sus atributos. Las entidades que aparecen en varias vistas conservan el mismo nombre de clase Java.</p>
 </aside>
 <main>
 <section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
@@ -47,7 +45,7 @@
       <button type="button" data-download="trainerforge-entidad-relacion.png">Descargar PNG</button>
     </div>
   </div>
-  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del modelo completo">
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo del modelo completo" aria-describedby="global-hint">
     <svg id="global-svg" width="4100" height="2460" viewBox="0 0 4100 2460" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="global-title" aria-describedby="global-desc">
       <title id="global-title">Modelo entidad-relación completo de TrainerForge</title>
       <desc id="global-desc">Las 22 entidades, las 46 relaciones y los 88 atributos persistentes en un único lienzo. Seleccionar una entidad abre su ficha.</desc>
@@ -861,8 +859,8 @@
       </g>
     </svg>
   </div>
-  <p class="note" id="global-hint" hidden>Amplía el lienzo y arrástralo para desplazarte. Con el lienzo enfocado, usa las flechas para recorrerlo.</p>
-  <p class="note" id="download-status" role="status"></p>
+  <p id="global-hint" hidden>Al ampliar, usa las flechas del teclado para desplazar el lienzo.</p>
+  <p id="download-status" role="status"></p>
 </section>
 <section class="chapter" id="generaciones" aria-labelledby="heading-generaciones">
 <h2 id="heading-generaciones">Generaciones y regiones</h2>
@@ -1334,11 +1332,9 @@
   <a class="entity" href="#attr-pokemon" aria-label="Ver atributos de Pokemon"><rect x="1008" y="584" width="176" height="56"/><text x="1096" y="612">Pokemon</text></a>
 </svg>
 </div>
-<p class="note">Cada equipo admite hasta seis plazas. La posición es única dentro del equipo y un mismo ejemplar solo puede figurar una vez por equipo. La obtención de un logro es única por pareja de entrenador y logro.</p>
 </section>
 <section class="chapter" id="atributos" aria-labelledby="heading-atributos">
   <h2 id="heading-atributos">Atributos</h2>
-  <p class="note">Cada ficha muestra la clase Java, su tabla y los nombres de los atributos persistentes. Las asociaciones aparecen como relaciones en las vistas anteriores.</p>
 <h3 class="attribute-group">Catálogo</h3>
 <details>
   <summary><span>Generation</span><code>generations</code></summary>
@@ -1783,10 +1779,6 @@
 </details>
 </section>
 </main>
-<footer>
-  <p>Basado en el esquema de entidades JPA de <code>dev.trainerforge.model.entities</code> y las migraciones de Flyway de la base de datos.</p>
-  <a href="#inicio">Volver arriba ↑</a>
-</footer>
 </div>
 </body>
 </html>
