@@ -1,0 +1,4 @@
+#!/bin/sh
+
+java_home=$(/usr/libexec/java_home -F -v 27) || exit 1
+exec "$java_home/bin/java" "$@"

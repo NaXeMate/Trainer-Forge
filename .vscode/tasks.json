@@ -1,0 +1,26 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "backend: compile (Maven)",
+            "type": "process",
+            "command": "./mvnw",
+            "args": ["clean", "compile"],
+            "osx": {
+                "command": "/bin/sh",
+                "args": [
+                    "-c",
+                    "JAVA_HOME=$(/usr/libexec/java_home -F -v 27) && export JAVA_HOME && exec ./mvnw clean compile"
+                ]
+            },
+            "windows": {
+                "command": "mvnw.cmd"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "problemMatcher": ["$javac"],
+            "group": "build"
+        }
+    ]
+}

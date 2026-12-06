@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-TrainerForgeApplication<trainerForge>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/backend",
+            "mainClass": "dev.trainerforge.TrainerForgeApplication",
+            "osx": {
+                "javaExec": "${workspaceFolder}/.vscode/java27-macos"
+            },
+            "preLaunchTask": "backend: compile (Maven)",
+            "vmArgs": "-Dspring.profiles.active=dev",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

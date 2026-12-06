@@ -59,9 +59,10 @@ frontend/.nyc_output/
 # ========== IDEs ==========
 
 # VS Code
-.vscode/
-!.vscode/extensions.json
-!.vscode/settings.json
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/java27-macos
 
 # IntelliJ IDEA
 .idea
