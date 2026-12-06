@@ -601,21 +601,6 @@ function TrainerCard({ profile, token, updateProfile }: {
           <DialogCloseButton onClick={closePicker} />
         </div>
 
-        {picker && (picker === "pokemon" ? displayedProfile.favoritePokemonId !== null : pickerValue !== null) && (
-          <button
-            className="trainer-picker__clear"
-            type="button"
-            onClick={() => {
-              if (picker === "pokemon") updateDraft({ favoritePokemonId: null });
-              else if (picker === "game") updateDraft({ favoriteGameName: null });
-              else updateDraft({ profilePictureUrl: null });
-              closePicker();
-            }}
-          >
-            {picker === "sprite" ? "Remove sprite" : "Clear favorite"}
-          </button>
-        )}
-
         <PokemonPicker
           active={picker === "pokemon"}
           entries={entries}
@@ -638,9 +623,9 @@ function TrainerCard({ profile, token, updateProfile }: {
         {(picker === "game" || picker === "sprite") && (
           <>
             <div className="team-dialog__search">
-              <label htmlFor="trainer-image-search">{picker === "game" ? "Search games by name" : "Search trainer sprites by name"}</label>
               <input
                 id="trainer-image-search"
+                aria-label={picker === "game" ? "Search games by name" : "Search trainer sprites by name"}
                 value={query}
                 onChange={event => setQuery(event.target.value)}
                 placeholder={picker === "game" ? "Search games…" : "Search trainer sprites…"}

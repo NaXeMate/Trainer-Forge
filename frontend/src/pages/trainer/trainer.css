@@ -197,14 +197,9 @@
   overflow-wrap: anywhere;
 }
 
-.trainer-page__session-error button,
-.trainer-picker__clear {
+.trainer-page__session-error button {
   color: var(--color-accent-hover);
   text-decoration: underline;
-}
-
-.trainer-picker__clear {
-  justify-self: start;
 }
 
 .trainer-card__save-error {
