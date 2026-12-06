@@ -1,0 +1,3 @@
+.pokedex-type-filter {
+  --combobox-text: var(--color-secondary-text);
+}

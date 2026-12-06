@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      {
+        let savedPreference;
+        try {
+          savedPreference = localStorage.getItem("trainerforge.theme");
+        } catch {
+          savedPreference = null;
+        }
+
+        const hasOverride = savedPreference === "light" || savedPreference === "dark";
+        const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const effectiveTheme = hasOverride ? savedPreference : systemTheme;
+        document.documentElement.dataset.theme = effectiveTheme;
+
+        if (hasOverride) {
+          document.querySelector('meta[name="color-scheme"]').content = savedPreference;
+        }
+      }
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/icons/theme/pokeball-change-theme.gif"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrainerForge</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

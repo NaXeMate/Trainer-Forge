@@ -13,19 +13,16 @@ import dev.trainerforge.model.entities.Team;
 import dev.trainerforge.repository.PokemonTeamRepository;
 import dev.trainerforge.validator.PokemonTeamValidator;
 
+import lombok.RequiredArgsConstructor;
+
 @Transactional(readOnly = true)
 @Service
+@RequiredArgsConstructor
 public class PokemonTeamService {
 
     private final PokemonTeamRepository pokemonTeamRepo;
     private final TeamService teamService;
     private final PokemonService pokemonService;
-
-    public PokemonTeamService(PokemonTeamRepository pokemonTeamRepo, TeamService teamService, PokemonService pokemonService) {
-        this.pokemonTeamRepo = pokemonTeamRepo;
-        this.teamService = teamService;
-        this.pokemonService = pokemonService;
-    }
 
     /**
      * Creates a team slot association after validating identifiers, ownership constraints, and slot availability.

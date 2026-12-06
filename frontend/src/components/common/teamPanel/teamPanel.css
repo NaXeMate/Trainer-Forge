@@ -1,0 +1,172 @@
+.team-panel {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.team-panel__outcome {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  width: 100%;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
+.team-panel__outcome--win {
+  color: color-mix(in srgb, var(--color-status-success) 55%, var(--color-body-text));
+}
+.team-panel__outcome--win,
+.team-panel__outcome--loss {
+  text-transform: uppercase;
+}
+.team-panel__outcome--loss { color: var(--color-status-error); }
+.team-panel__outcome--draw { color: var(--color-secondary-text); }
+
+.team-panel__roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12% var(--space-2);
+  width: 100%;
+  aspect-ratio: 350 / 254;
+  padding: var(--space-2);
+  overflow: hidden;
+  border: var(--border-width-thick) solid transparent;
+  border-radius: var(--radius-card);
+  background: var(--color-glass-tint);
+  transition: background var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.team-panel__roster--winner { border-color: var(--color-status-success); }
+
+.team-panel__roster:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-glass-tint-base) 30%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.team-panel__confetti { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-panel__confetti {
+    --confetti-spread: clamp(3.5rem, 12vw, 10.5rem);
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: var(--space-2);
+    left: 50%;
+    pointer-events: none;
+  }
+
+  .team-panel__confetti > span {
+    position: absolute;
+    width: 0.45rem;
+    height: 0.64rem;
+    border-radius: 1px;
+    background: var(--color-accent);
+    opacity: 0;
+    animation: team-panel-confetti-burst var(--confetti-duration) linear var(--confetti-delay);
+  }
+
+  .team-panel__confetti > span:nth-child(4n + 2) { background: var(--color-status-success); }
+  .team-panel__confetti > span:nth-child(4n + 3) { background: var(--color-status-warning); }
+  .team-panel__confetti > span:nth-child(4n + 4) { background: var(--color-status-error); }
+
+  .team-panel__confetti > span:nth-child(3n) {
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius: 50%;
+  }
+}
+
+@keyframes team-panel-confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.16, 0.75, 0.33, 1);
+  }
+
+  8%, 58% { opacity: 1; }
+
+  36% {
+    transform: translate(calc(var(--confetti-direction) * var(--confetti-spread) * 0.6), var(--confetti-peak))
+      rotate(calc(var(--confetti-spin) * 0.4)) rotateX(165deg);
+    animation-timing-function: cubic-bezier(0.38, 0.02, 0.71, 0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--confetti-direction) * var(--confetti-spread)), var(--confetti-drop))
+      rotate(var(--confetti-spin)) rotateX(515deg);
+  }
+}
+
+.team-panel__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.team-panel__slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.team-panel__empty-slot { color: var(--color-secondary-text); }
+
+.team-panel__identity {
+  display: grid;
+  margin-top: var(--space-1);
+  gap: var(--space-1);
+}
+
+.team-panel__role {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-label);
+}
+
+.team-panel__name-and-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.team-panel__name,
+.team-panel__score {
+  color: var(--color-body-text);
+  color: light-dark(#000, var(--color-body-text));
+}
+
+.team-panel__name {
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-label);
+  overflow-wrap: anywhere;
+}
+
+.team-panel__score {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.team-panel__edit {
+  justify-self: end;
+  text-align: end;
+  font-size: 1.25rem;
+}
+
+@media (max-width: 48rem) {
+  .team-panel__name { font-size: var(--font-size-md); }
+  .team-panel__score { font-size: var(--font-size-sm); }
+  .team-panel__edit { font-size: var(--font-size-sm); }
+}

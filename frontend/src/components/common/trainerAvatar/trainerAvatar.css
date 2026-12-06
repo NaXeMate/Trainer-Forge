@@ -1,0 +1,34 @@
+.trainer-avatar {
+  border-radius: 50%;
+}
+
+.trainer-avatar__artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-accent);
+  border-radius: inherit;
+  background: var(--color-page-background);
+  color: var(--color-body-text);
+}
+
+.trainer-avatar:hover .trainer-avatar__artwork {
+  border-color: var(--color-on-dark);
+}
+
+.trainer-avatar__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.trainer-avatar__image--framed {
+  position: absolute;
+  block-size: auto;
+  max-width: none;
+  image-rendering: pixelated;
+}

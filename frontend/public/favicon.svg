@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 512 512"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">TrainerForge</title>
+
+  <!-- Upper half of the Poké Ball, with space reserved for its centre ring. -->
+  <path
+    fill="#8b5afa"
+    d="M64 218A192 167 0 0 1 448 218H318A62 44 0 0 0 194 218Z"
+  />
+
+  <!-- Poké Ball band and button. -->
+  <g fill="#171d2e">
+    <rect x="64" y="233" width="143" height="24" rx="1" />
+    <rect x="305" y="233" width="143" height="24" rx="1" />
+    <path
+      fill-rule="evenodd"
+      d="M256 197A49 49 0 1 1 256 295A49 49 0 1 1 256 197Z
+         M256 217A29 29 0 1 0 256 275A29 29 0 1 0 256 217Z"
+    />
+  </g>
+
+  <!-- Lower Poké Ball arc behind the anvil. -->
+  <path fill="#8b5afa" d="M112 420H400A144 44 0 0 1 112 420Z" />
+
+  <!-- Anvil silhouette. -->
+  <path
+    fill="#171d2e"
+    d="M68 270H202
+       A61 61 0 0 0 310 270
+       H350V276H444
+       C434 293 416 304 390 311
+       C381 313 371 315 360 316
+       C343 318 333 329 333 345
+       V358
+       C333 376 342 386 359 386
+       C365 386 368 390 368 397
+       V410H301
+       C299 399 294 393 283 393
+       H229
+       C218 393 213 399 211 410
+       H144V397
+       C144 390 148 386 154 386
+       C172 386 183 376 190 359
+       C198 340 190 326 174 316
+       C157 305 136 301 114 296
+       C90 290 73 281 68 270Z"
+  />
+</svg>

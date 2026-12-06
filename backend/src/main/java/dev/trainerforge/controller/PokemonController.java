@@ -19,16 +19,14 @@ import dev.trainerforge.mapper.PokemonMapper;
 import dev.trainerforge.model.enumerated.Gender;
 import dev.trainerforge.service.PokemonService;
 
+import lombok.RequiredArgsConstructor;
+
 @RestController
 @RequestMapping("/api/pokemon")
+@RequiredArgsConstructor
 public class PokemonController {
     private final PokemonService pokemonService;
     private final PokemonMapper pokemonMapper;
-
-    public PokemonController(PokemonService pokemonService, PokemonMapper pokemonMapper) {
-        this.pokemonService = pokemonService;
-        this.pokemonMapper = pokemonMapper;
-    }
 
     // CRUD
 

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainerForge · Casos de uso</title>
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./diagram.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al diagrama</a>
+<div class="wrap" id="inicio">
+<header>
+  <p class="brand">TrainerForge</p>
+  <h1>Diagrama de casos de uso</h1>
+</header>
+<nav aria-label="Vistas del diagrama">
+  <a href="#vista-global">Vista global</a>
+  <a href="#pokedex">Pokédex pública</a>
+  <a href="#invitado">Acceso del invitado</a>
+  <a href="#cuenta">Perfil, logros y sesión</a>
+  <a href="#equipos">Equipos propios</a>
+  <a href="#simulador">Simulador de combates</a>
+  <a href="#api">Operaciones por API</a>
+</nav>
+<aside class="reading-key" aria-label="Leyenda UML">
+  <ul class="symbols">
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><g class="actor-figure"><circle cx="18" cy="5" r="3"/><path d="M18 8V15 M12 10H24 M18 15L13 22 M18 15L23 22"/></g></svg> Actor</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><ellipse class="case-shape" cx="18" cy="12" rx="15" ry="8"/></svg> Caso de uso</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="association" d="M3 12H33"/></svg> Participación del actor</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><path class="association extension" d="M3 12H33"/><path class="association" d="M27 8L33 12 27 16"/></svg> Extensión opcional</li>
+    <li><svg viewBox="0 0 36 24" aria-hidden="true"><rect class="boundary" x="3" y="4" width="30" height="16"/></svg> Límite del sistema</li>
+  </ul>
+</aside>
+<main id="contenido">
+<section class="chapter" id="vista-global" aria-labelledby="heading-vista-global">
+  <div class="global-header">
+    <h2 id="heading-vista-global">Vista global</h2>
+    <div class="global-controls" role="group" aria-label="Controles de la vista global" hidden>
+      <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+      <output aria-label="Nivel de zoom"></output>
+      <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+      <button type="button" data-zoom="fit">Encajar</button>
+      <button type="button" data-zoom="actual">100 %</button>
+      <button type="button" data-download="trainerforge-casos-de-uso.png">Descargar PNG</button>
+    </div>
+  </div>
+  <div class="canvas global-canvas" tabindex="0" role="region" aria-label="Lienzo de casos de uso" aria-describedby="global-hint">
+<svg id="global-svg" viewBox="0 0 1240 840" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="general-title" aria-describedby="general-desc">
+  <title id="general-title">Casos de uso generales de TrainerForge</title>
+  <desc id="general-desc">El invitado y el usuario autenticado pueden explorar la Pokédex. El invitado puede crear cuenta o iniciar sesión. El autenticado puede consultar y editar el perfil, consultar logros, gestionar equipos, simular combates, cerrar sesión y usar operaciones autenticadas de la API. Cada óvalo enlaza a sus detalles.</desc>
+  <rect class="boundary" x="222" y="47" width="793" height="770"/>
+  <text class="boundary-label" x="241" y="75">TrainerForge</text>
+  <path class="association" d="M110,338 L160,338 Q168,338 168,330 L168,143 Q168,135 176,135 L470,135"/>
+  <path class="association" d="M110,346 L175,346 Q183,346 183,338 L183,310 Q183,302 191,302 L294,302"/>
+  <path class="association" d="M110,354 L160,354 Q168,354 168,362 L168,414 Q168,422 176,422 L294,422"/>
+  <path class="association" d="M1135,468 L1095,468 Q1087,468 1087,460 L1087,143 Q1087,135 1079,135 L770,135"/>
+  <path class="association" d="M1135,473 L1080,473 Q1072,473 1072,465 L1072,238 Q1072,230 1064,230 L951,230"/>
+  <path class="association" d="M1135,478 L1065,478 Q1057,478 1057,470 L1057,344 Q1057,336 1049,336 L951,336"/>
+  <path class="association" d="M1135,483 L1050,483 Q1042,483 1042,475 L1042,450 Q1042,442 1034,442 L951,442"/>
+  <path class="association" d="M1135,488 L1065,488 Q1057,488 1057,496 L1057,540 Q1057,548 1049,548 L951,548"/>
+  <path class="association" d="M1135,493 L1080,493 Q1072,493 1072,501 L1072,646 Q1072,654 1064,654 L951,654"/>
+  <path class="association" d="M1135,498 L1095,498 Q1087,498 1087,506 L1087,752 Q1087,760 1079,760 L951,760"/>
+  <a class="case" href="#pokedex" aria-label="Ver casos de Explorar la Pokédex"><ellipse class="case-shape" cx="620" cy="135" rx="150" ry="34"/><text class="case-label" x="620" y="135">Explorar la Pokédex</text></a>
+  <a class="case" href="#invitado" aria-label="Ver casos de Crear una cuenta"><ellipse class="case-shape" cx="414" cy="302" rx="120" ry="34"/><text class="case-label" x="414" y="302">Crear una cuenta</text></a>
+  <a class="case" href="#invitado" aria-label="Ver casos de Iniciar sesión"><ellipse class="case-shape" cx="414" cy="422" rx="120" ry="34"/><text class="case-label" x="414" y="422">Iniciar sesión</text></a>
+  <a class="case" href="#cuenta" aria-label="Ver casos de Consultar y editar el perfil propio"><ellipse class="case-shape" cx="800" cy="230" rx="151" ry="34"/><text class="case-label" x="800" y="220">Consultar y editar</text><text class="case-label" x="800" y="240">el perfil propio</text></a>
+  <a class="case" href="#cuenta" aria-label="Ver casos de Consultar logros"><ellipse class="case-shape" cx="800" cy="336" rx="151" ry="34"/><text class="case-label" x="800" y="336">Consultar logros</text></a>
+  <a class="case" href="#equipos" aria-label="Ver casos de Gestionar equipos propios"><ellipse class="case-shape" cx="800" cy="442" rx="151" ry="34"/><text class="case-label" x="800" y="442">Gestionar equipos propios</text></a>
+  <a class="case focal" href="#simulador" aria-label="Ver casos de Simular un combate"><ellipse class="case-shape" cx="800" cy="548" rx="151" ry="34"/><text class="case-label" x="800" y="548">Simular un combate</text></a>
+  <a class="case" href="#cuenta" aria-label="Ver casos de Cerrar sesión"><ellipse class="case-shape" cx="800" cy="654" rx="151" ry="34"/><text class="case-label" x="800" y="654">Cerrar sesión</text></a>
+  <a class="case" href="#api" aria-label="Ver casos de Consultar datos y gestionar la cuenta por API"><ellipse class="case-shape" cx="800" cy="760" rx="151" ry="34"/><text class="case-label" x="800" y="750">Consultar datos y gestionar</text><text class="case-label" x="800" y="770">la cuenta por API</text></a>
+  <g class="actor"><g class="actor-figure" transform="translate(110 346)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="110" y="408">Usuario</text><text class="actor-label" x="110" y="426">invitado</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(1135 483)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="1135" y="545">Usuario</text><text class="actor-label" x="1135" y="563">autenticado</text></g>
+</svg>
+  </div>
+  <p id="global-hint" hidden>Al ampliar, usa las flechas del teclado para desplazar el lienzo.</p>
+  <p id="download-status" role="status"></p>
+</section>
+<section class="chapter" id="pokedex" aria-labelledby="heading-pokedex">
+  <h2 id="heading-pokedex">Pokédex pública</h2>
+  
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Pokédex pública">
+<svg viewBox="0 0 1040 527" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="catalogue-title" aria-describedby="catalogue-desc">
+  <title id="catalogue-title">Casos de uso de la Pokédex</title>
+  <desc id="catalogue-desc">Ambos actores pueden explorar la Pokédex, buscar por nombre, aplicar filtros durante la consulta y abrir la ficha de una especie. Filtrar especies extiende la exploración.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="469"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <defs><marker id="catalogue-extend" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path class="association" d="M2 2 L10 6 L2 10"/></marker></defs>
+  <path class="association" d="M143,213 L204,213 Q212,213 212,205 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,221 L225,221 Q227,221 227,219 L227,218 Q227,216 229,216 L436,216"/>
+  <path class="association" d="M143,229 L219,229 Q227,229 227,237 L227,312 Q227,320 235,320 L436,320"/>
+  <path class="association" d="M143,237 L204,237 Q212,237 212,245 L212,416 Q212,424 220,424 L436,424"/>
+  <path class="association extension" d="M806,320 L894,320 Q902,320 902,312 L902,120 Q902,112 894,112 L806,112" marker-end="url(#catalogue-extend)"/>
+  <text class="relation-label" x="941" y="203">«extend»</text>
+  <g class="case focal"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="112">Explorar la Pokédex</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Buscar especies por nombre</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="320" rx="185" ry="34"/><text class="case-label" x="621" y="320">Filtrar especies</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="424" rx="185" ry="34"/><text class="case-label" x="621" y="424">Consultar la ficha de una especie</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 225)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="287">Usuario</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+<section class="chapter" id="invitado" aria-labelledby="heading-invitado">
+  <h2 id="heading-invitado">Acceso del invitado</h2>
+  
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Acceso del invitado">
+<svg viewBox="0 0 1040 361" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guest-title" aria-describedby="guest-desc">
+  <title id="guest-title">Casos de acceso del invitado</title>
+  <desc id="guest-desc">Usuario invitado · Crear una cuenta. Iniciar sesión.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="303"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <path class="association" d="M143,181 L204,181 Q212,181 212,173 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,189 L204,189 Q212,189 212,197 L212,208 Q212,216 220,216 L436,216"/>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="112">Crear una cuenta</text></g>
+  <g class="case focal"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Iniciar sesión</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 185)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="247">Usuario</text><text class="actor-label" x="143" y="265">invitado</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+<section class="chapter" id="cuenta" aria-labelledby="heading-cuenta">
+  <h2 id="heading-cuenta">Perfil, logros y sesión</h2>
+  
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Perfil, logros y sesión">
+<svg viewBox="0 0 1040 569" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="profile-title" aria-describedby="profile-desc">
+  <title id="profile-title">Casos de la cuenta del entrenador</title>
+  <desc id="profile-desc">Usuario autenticado · Consultar el perfil propio. Editar el perfil propio. Consultar logros y su progreso. Cerrar sesión.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="511"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <path class="association" d="M143,277 L204,277 Q212,277 212,269 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,285 L219,285 Q227,285 227,277 L227,224 Q227,216 235,216 L436,216"/>
+  <path class="association" d="M143,293 L219,293 Q227,293 227,301 L227,312 Q227,320 235,320 L436,320"/>
+  <path class="association" d="M143,301 L204,301 Q212,301 212,309 L212,416 Q212,424 220,424 L436,424"/>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="112">Consultar el perfil propio</text></g>
+  <g class="case focal"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Editar el perfil propio</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="320" rx="185" ry="34"/><text class="case-label" x="621" y="320">Consultar logros y su progreso</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="424" rx="185" ry="34"/><text class="case-label" x="621" y="424">Cerrar sesión</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 289)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="351">Usuario</text><text class="actor-label" x="143" y="369">autenticado</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+<section class="chapter" id="equipos" aria-labelledby="heading-equipos">
+  <h2 id="heading-equipos">Equipos propios</h2>
+  
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Equipos propios">
+<svg viewBox="0 0 1040 881" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-title" aria-describedby="team-desc">
+  <title id="team-title">Casos del editor de equipos</title>
+  <desc id="team-desc">Usuario autenticado · Consultar y abrir equipos propios. Crear un equipo. Editar un equipo propio. Eliminar un equipo propio. Importar una alineación JSON. Exportar una alineación JSON. Analizar la cobertura de tipos.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="823"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <path class="association" d="M143,430 L204,430 Q212,430 212,422 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,435 L219,435 Q227,435 227,427 L227,224 Q227,216 235,216 L436,216"/>
+  <path class="association" d="M143,440 L234,440 Q242,440 242,432 L242,328 Q242,320 250,320 L436,320"/>
+  <path class="association" d="M143,445 L249,445 Q257,445 257,437 L257,432 Q257,424 265,424 L436,424"/>
+  <path class="association" d="M143,450 L234,450 Q242,450 242,458 L242,520 Q242,528 250,528 L436,528"/>
+  <path class="association" d="M143,455 L219,455 Q227,455 227,463 L227,624 Q227,632 235,632 L436,632"/>
+  <path class="association" d="M143,460 L204,460 Q212,460 212,468 L212,728 Q212,736 220,736 L436,736"/>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="112">Consultar y abrir equipos propios</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Crear un equipo</text></g>
+  <g class="case focal"><ellipse class="case-shape" cx="621" cy="320" rx="185" ry="34"/><text class="case-label" x="621" y="320">Editar un equipo propio</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="424" rx="185" ry="34"/><text class="case-label" x="621" y="424">Eliminar un equipo propio</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="528" rx="185" ry="34"/><text class="case-label" x="621" y="528">Importar una alineación JSON</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="632" rx="185" ry="34"/><text class="case-label" x="621" y="632">Exportar una alineación JSON</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="736" rx="185" ry="34"/><text class="case-label" x="621" y="736">Analizar la cobertura de tipos</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 445)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="507">Usuario</text><text class="actor-label" x="143" y="525">autenticado</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+<section class="chapter" id="simulador" aria-labelledby="heading-simulador">
+  <h2 id="heading-simulador">Simulador de combates</h2>
+  
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Simulador de combates">
+<svg viewBox="0 0 1040 361" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="battle-title" aria-describedby="battle-desc">
+  <title id="battle-title">Casos del simulador de combates</title>
+  <desc id="battle-desc">Usuario autenticado · Elegir las alineaciones de P1 y P2. Simular un combate.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="303"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <path class="association" d="M143,181 L204,181 Q212,181 212,173 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,189 L204,189 Q212,189 212,197 L212,208 Q212,216 220,216 L436,216"/>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="112">Elegir las alineaciones de P1 y P2</text></g>
+  <g class="case focal"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Simular un combate</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 185)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="247">Usuario</text><text class="actor-label" x="143" y="265">autenticado</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+<section class="chapter" id="api" aria-labelledby="heading-api">
+  <h2 id="heading-api">Operaciones por API</h2>
+  <figure>
+    <div class="canvas" tabindex="0" role="region" aria-label="Operaciones por API">
+<svg viewBox="0 0 1040 569" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="api-only-title" aria-describedby="api-only-desc">
+  <title id="api-only-title">Casos de la API autenticada</title>
+  <desc id="api-only-desc">Usuario autenticado · Consultar juegos registrados de un entrenador. Buscar entrenadores. Consultar equipos accesibles. Eliminar la cuenta propia.</desc>
+  <rect class="boundary" x="273" y="32" width="723" height="511"/>
+  <text class="boundary-label" x="292" y="60">TrainerForge</text>
+  <path class="association" d="M143,277 L204,277 Q212,277 212,269 L212,120 Q212,112 220,112 L436,112"/>
+  <path class="association" d="M143,285 L219,285 Q227,285 227,277 L227,224 Q227,216 235,216 L436,216"/>
+  <path class="association" d="M143,293 L219,293 Q227,293 227,301 L227,312 Q227,320 235,320 L436,320"/>
+  <path class="association" d="M143,301 L204,301 Q212,301 212,309 L212,416 Q212,424 220,424 L436,424"/>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="112" rx="185" ry="34"/><text class="case-label" x="621" y="102">Consultar juegos registrados</text><text class="case-label" x="621" y="122">de un entrenador</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="216" rx="185" ry="34"/><text class="case-label" x="621" y="216">Buscar entrenadores</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="320" rx="185" ry="34"/><text class="case-label" x="621" y="320">Consultar equipos accesibles</text></g>
+  <g class="case"><ellipse class="case-shape" cx="621" cy="424" rx="185" ry="34"/><text class="case-label" x="621" y="424">Eliminar la cuenta propia</text></g>
+  <g class="actor"><g class="actor-figure" transform="translate(143 289)"><circle cy="-29" r="9"/><path d="M0 -20V16 M-19 -8H19 M0 16L-16 38 M0 16L16 38"/></g><text class="actor-label" x="143" y="351">Usuario</text><text class="actor-label" x="143" y="369">autenticado</text></g>
+</svg>
+    </div>
+  </figure>
+</section>
+</main>
+</div>
+</body>
+</html>
