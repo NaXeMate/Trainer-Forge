@@ -1,28 +1,20 @@
-
 # TrainerForge (English)
 
 ## Introduction and motivations
 
-TrainerForge is my final project for the Web Application Development Course. When I first started learning development, one of the first ideas I wanted to build was the one that TrainerForge now aims to become. Besides being a programmer, I am a passionate and seasoned video game player and, as such, one of the franchises to which I have devoted the most time has been Pokémon.
+TrainerForge is my final project (TFC) for the Web Application Development Course. When I first started learning development, one of the first ideas I wanted to build was the one that TrainerForge now aims to become. Besides being a programmer, I am a passionate and seasoned video game player and, as such, one of the franchises to which I have devoted the most time has been Pokémon.
 
 Those who share this passion with me will know that, when you become an advanced player, you end up managing multiple Pokémon teams, each with different mechanics and configurations, for different games and with various particularities. Faced with that situation, I soon began to see the need to create somewhere to store and relate all that information. Over time, I tried many options, but none fully convinced me. Therefore, I decided that, once I had the right technical knowledge, I should create the definitive tool I had always dreamed of. ***That is what TrainerForge is about.***
 
 ## Development and goals
 
-The development of this project officially began at the beginning of 2026. Since then, the project has been developed in a modular way, oriented towards working on updates to the main product, each adding new features and content on top of the previous one. In this way, an approximate schedule and a more or less closed set of features have been established and prepared for the end of the year, so that, towards December, the last version of the website that forms part of the TFC will be completed.
+I began developing TrainerForge at the start of 2026. The project took shape in stages, from the first REST API to the web application I’m submitting for my TFC.
 
-### Update *roadmap*
+### Version 1.0
 
-Below is the roadmap of planned updates, together with their approximate release dates. For each completed version, more information about the included features will be added in the release notes (`CHANGELOG.md`).
+Version 1.0 is the first release with a web interface. You can browse and filter the Pokédex, create an account and customise your Trainer Card, build and save Pokémon teams, and compare them in the Battle Simulator. You can also unlock achievements as you use the Team Editor and Simulator.
 
-* **0.9 (late July):** initial version with basic features and no graphical interface (*frontend*).
-
-* **0.9.5 (early August):** update including testing and performance improvements to the code.
-
-* **1.0 (October):** update incorporating the graphical interface (*frontend*).
-
-> [!NOTE]
-**More features and versions are on the way.** More information will be shared toward the end of the 1.0 development.
+Once the evaluation period ends, I’ll share the roadmap for future updates and open the project to community contributions (see [How to contribute to TrainerForge](#how-to-contribute-to-trainerforge) for more details).
 
 ### Technology stack
 
@@ -59,7 +51,7 @@ Below is a table with the main technologies used to build this project:
 			<td>Dependency and build management tool.</td>
 		</tr>
 		<tr>
-			<td rowspan="4">Frontend</td>
+			<td rowspan="3">Frontend</td>
 			<td>TypeScript</td>
 			<td>Main programming language.</td>
 		</tr>
@@ -72,10 +64,6 @@ Below is a table with the main technologies used to build this project:
 			<td>Frontend build tool and development server.</td>
 		</tr>
 		<tr>
-			<td>Tailwind CSS</td>
-			<td>Utility-first CSS framework.</td>
-		</tr>
-		<tr>
 			<td rowspan="2">Database</td>
 			<td>PostgreSQL</td>
 			<td>Open-source relational database management system.</td>
@@ -85,7 +73,7 @@ Below is a table with the main technologies used to build this project:
 			<td>Visual database diagramming tool.</td>
 		</tr>
 		<tr>
-			<td rowspan="4">DevOps and Deployment</td>
+			<td rowspan="3">DevOps and Version Control</td>
 			<td>Git</td>
 			<td>Version control system.</td>
 		</tr>
@@ -94,21 +82,13 @@ Below is a table with the main technologies used to build this project:
 			<td>Remote repository hosting platform.</td>
 		</tr>
 		<tr>
-			<td>Vercel</td>
-			<td>Web deployment platform.</td>
-		</tr>
-		<tr>
 			<td>Docker</td>
 			<td>Containerization platform.</td>
 		</tr>
 		<tr>
-			<td rowspan="3">Testing</td>
+			<td rowspan="2">Testing</td>
 			<td>JUnit 5</td>
 			<td>Backend testing framework.</td>
-		</tr>
-		<tr>
-			<td>Jest</td>
-			<td>Frontend testing framework.</td>
 		</tr>
 		<tr>
 			<td>Postman</td>
@@ -117,14 +97,14 @@ Below is a table with the main technologies used to build this project:
 		<tr>
 			<td rowspan="3">Other</td>
 			<td>Visual Studio Code</td>
-			<td>Main IDE.</td>
+			<td>IDE</td>
 		</tr>
 		<tr>
 			<td>Figma</td>
 			<td>Wireframing and mockup design tool.</td>
 		</tr>
 		<tr>
-			<td>draw.io</td>
+			<td>Diagram Design</td>
 			<td>Diagram creation tool.</td>
 		</tr>
 	</tbody>
@@ -132,13 +112,15 @@ Below is a table with the main technologies used to build this project:
 
 ## How to start TrainerForge
 
-The repository includes `quick_start.sh`, which prepares PostgreSQL and starts the backend with the required local profile. Create `.env` from `.env.example`, complete its values and run `./quick_start.sh` from the repository root.
+To run TrainerForge locally, you need JDK 27, Docker with Compose, OpenSSL, Bash, curl, Node.js 24 and pnpm 12.
 
-See the complete requirements, configuration and start instructions in [`START_SEQUENCE.md`](Documentation/START_SEQUENCE.md).
+1. Copy `.env.example` to `.env` and fill in the values for PostgreSQL and JWT. The [start guide](Documentation/START_SEQUENCE.md#environment-configuration) explains how to generate the signing secret.
+2. Run `./quick_start.sh` from the repository root. It installs the frontend dependencies, starts PostgreSQL with Docker Compose and launches Spring Boot and Vite locally. If the API is already running and responds to its health check, the script reuses it.
+3. When the script reports that TrainerForge is ready, open `http://127.0.0.1:5173`. You can create your own account or sign in with a local demo account. See the [complete start guide](Documentation/START_SEQUENCE.md#trainerforge-start-sequence-english) for demo credentials and configuration.
 
 ## How to contribute to TrainerForge
 
-At present, **external contributions will not be accepted,** as the project is still within the context of the TFC. Nevertheless, once that period has passed, anyone may feel free to contribute features and help fix errors or optimize the code through ***Pull Requests*** or ***Issues***, all through this same platform and using the templates that will be available in the repository when the time comes. In addition, the website itself will have a native contact section through which anyone can send opinions, suggestions, or any comment that could lead to an improvement to the available content or a new feature.
+External contributions will open once the TFC evaluation period ends. You’ll be able to suggest changes, report bugs and contribute through GitHub Issues and Pull Requests. To report a vulnerability privately, follow the [security policy](SECURITY.md).
 
 In the meantime, a good way to support TrainerForge is by giving it visibility, for example by starring this repository or talking about the website with anyone interested who might benefit from it. Thank you very much for any help, however small.
 
@@ -152,20 +134,13 @@ Quienes también compartan esta pasión conmigo sabrán que, cuando eres avanzad
 
 ## Desarrollo y objetivos
 
-El desarrollo de este proyecto comenzó oficialmente a inicios de 2026. Desde entonces, el proyecto se ha desarrollado de forma modular, orientado a trabajar sobre actualizaciones del producto principal, cada una añadiendo nuevas funciones y contenido sobre la anterior. De este modo, se ha establecido un calendario aproximado y un caudal de funcionalidades más o menos cerrado y preparado para el final del año, de forma que, hacia diciembre, esté finalizada la última versión de la web que forme parte del TFC.
+Comencé a desarrollar TrainerForge a principios de 2026. El proyecto fue hecho mediante etapas, de forma modular, comenzando por la primera API REST hasta la aplicación web que presento como TFC.
 
-### *Roadmap* de actualizaciones
+### Versión 1.0
 
-A continuación, se detalla el *roadmap* de actualizaciones previstas, junto a su fecha de salida aproximada. Por cada versión concluida, se incluirá más información acerca de las funciones incluidas en las notas de actualización (`CHANGELOG.md`).
+La 1.0 es la primera versión con interfaz web. Puedes consultar y filtrar la Pokédex, crear una cuenta y personalizar tu tarjeta de entrenador, crear y guardar equipos Pokémon y compararlos en el simulador de combates. También puedes desbloquear logros al usar el editor de equipos y el simulador.
 
-* **0.9 (finales de julio):** versión inicial con funciones básicas y sin interfaz gráfica (*frontend*).
-
-* **0.9.5 (principios de agosto):** actualización con testing y mejoras de rendimiento en el código.
-
-* **1.0 (Octubre):** actualización que incorpora la interfaz gráfica (*frontend*).
-
-> [!NOTE]
-**Hay más funciones y versiones en camino.** Se compartirá más información hacia el final del desarrollo de la 1.0.
+Cuando termine el período de evaluación, compartiré la hoja de ruta de las próximas actualizaciones y abriré el proyecto a las aportaciones de la comunidad (consulta [Cómo colaborar con TrainerForge](#cómo-colaborar-con-trainerforge) para más información).
 
 ### Stack tecnológico
 
@@ -202,7 +177,7 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 			<td>Herramienta de gestión de dependencias y compilación.</td>
 		</tr>
 		<tr>
-			<td rowspan="4">Frontend</td>
+			<td rowspan="3">Frontend</td>
 			<td>TypeScript</td>
 			<td>Lenguaje de programación principal.</td>
 		</tr>
@@ -215,10 +190,6 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 			<td>Herramienta de compilación y servidor de desarrollo para frontend.</td>
 		</tr>
 		<tr>
-			<td>Tailwind CSS</td>
-			<td>Framework CSS utilitario.</td>
-		</tr>
-		<tr>
 			<td rowspan="2">Base de Datos</td>
 			<td>PostgreSQL</td>
 			<td>Sistema de gestión de bases de datos relacional de código abierto.</td>
@@ -228,7 +199,7 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 			<td>Herramienta visual de diagramación de bases de datos.</td>
 		</tr>
 		<tr>
-			<td rowspan="4">DevOps y Despliegue</td>
+			<td rowspan="3">DevOps y control de versiones</td>
 			<td>Git</td>
 			<td>Sistema de control de versiones.</td>
 		</tr>
@@ -237,21 +208,13 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 			<td>Plataforma de alojamiento de repositorios remotos.</td>
 		</tr>
 		<tr>
-			<td>Vercel</td>
-			<td>Plataforma de despliegue web.</td>
-		</tr>
-		<tr>
 			<td>Docker</td>
 			<td>Plataforma de contenedorización.</td>
 		</tr>
 		<tr>
-			<td rowspan="3">Testing</td>
+			<td rowspan="2">Pruebas</td>
 			<td>JUnit 5</td>
 			<td>Framework de pruebas para backend.</td>
-		</tr>
-		<tr>
-			<td>Jest</td>
-			<td>Framework de pruebas para frontend.</td>
 		</tr>
 		<tr>
 			<td>Postman</td>
@@ -260,14 +223,14 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 		<tr>
 			<td rowspan="3">Otros</td>
 			<td>Visual Studio Code</td>
-			<td>IDE principal.</td>
+			<td>IDE</td>
 		</tr>
 		<tr>
 			<td>Figma</td>
 			<td>Herramienta para wireframes y mockups.</td>
 		</tr>
 		<tr>
-			<td>draw.io</td>
+			<td>Diagram Design</td>
 			<td>Herramienta para creación de diagramas.</td>
 		</tr>
 	</tbody>
@@ -275,12 +238,14 @@ A continuación, se presenta una tabla con las principales tecnologías utilizad
 
 ## Cómo iniciar TrainerForge
 
-El repositorio incluye `quick_start.sh`, que prepara PostgreSQL e inicia el backend con el perfil local necesario. Crea `.env` a partir de `.env.example`, completa sus valores y ejecuta `./quick_start.sh` desde la raíz del repositorio.
+Para ejecutar TrainerForge en local necesitas **JDK 27**, **Docker** con Compose, **OpenSSL**, **Bash**, **curl**, **Node.js 24** y **pnpm 12**.
 
-Consulta todos los requisitos, la configuración y las instrucciones de inicio en [`START_SEQUENCE.md`](Documentation/START_SEQUENCE.md).
+1. Copia `.env.example` como `.env` y rellena los valores de PostgreSQL y JWT. La [guía de inicio](Documentation/START_SEQUENCE.md#configuración-del-entorno) explica cómo generar el secreto de firma.
+2. Ejecuta `./quick_start.sh` desde la raíz del repositorio. El script instala las dependencias del frontend, inicia PostgreSQL con Docker Compose y arranca Spring Boot y Vite en local. Si la API ya está en ejecución y responde a la comprobación de estado, el script la reutiliza.
+3. Cuando el script indique que TrainerForge está listo, abre `http://127.0.0.1:5173`. Puedes crear tu propia cuenta o iniciar sesión con una cuenta de demostración local. Consulta la [guía de inicio completa](Documentation/START_SEQUENCE.md#secuencia-de-inicio-de-trainerforge-español) para ver las credenciales de demostración y la configuración.
 
 ## Cómo colaborar con TrainerForge
 
-Actualmente, **no se aceptarán aportaciones externas,** dado que el proyecto aún se encuentra bajo el contexto del TFC. No obstante, una vez haya pasado ese período, cualquiera puede sentirse libre de aportar funcionalidades y ayudar a resolver errores u optimizar el código, mediante ***Pull Requests*** o ***Issues***, todo ello mediante esta misma plataforma y utilizando las plantillas que estarán disponibles en el repositorio, llegado el momento. Además, la propia web contará con una sección de contacto nativa desde la que cualquier persona puede enviar opiniones, sugerencias o cualquier comentario que pueda resultar en una mejora del contenido disponible o una nueva función.
+Las aportaciones de la comunidad se abrirán cuando termine la evaluación del TFC. Podrás proponer cambios, comunicar errores y colaborar mediante Issues y Pull Requests vía GitHub. Para comunicar una vulnerabilidad de seguridad, por favor, sigue la [política de seguridad](SECURITY.md) con cuidado.
 
 Entretanto, una buena manera de colaborar con TrainerForge es dándole visibilidad, por ejemplo, marcando este repositorio con una estrella o hablando de la web con cualquier persona interesada y que le pueda sacar provecho. ¡Muchísimas gracias por cualquier ayuda, aunque sea mínima!
